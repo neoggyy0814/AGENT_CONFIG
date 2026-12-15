@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.2｜整理日期：2026-12-15
+版本：v1.3｜整理日期：2026-12-15
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。
 
@@ -84,7 +84,14 @@
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
 | [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選 | Edge 服務使用與發布權利另查；MMS 模型授權及腔口、發音需驗證 | C |
-| BlueMagpie-TTS、雅婷語音合成 | 台語候選 | 模型存取、服務金鑰、費用、授權與本機相容性另查 | C |
+| [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3 | 官方模型 Apache 2.0；文件估約 8 GB 顯存，主權重與 VAE 合計約 4.96 GB，另計相依。示範站回傳 48 kHz 單聲道 MP3，後端版本及種子未必公開；台灣腔、固定講者、離線品質與速度須各自驗證 | D |
+| [audio.cpp](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic)、[語音文件](https://github.com/0xShug0/audio.cpp/blob/v0.9.8-mr3-acemusic/docs/tts.md#voxcpm2)、[GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | 第三方 VoxCPM2 CPU 量化候選；該版有 Windows x64 可攜發行檔，Q8_0 約 2.96 GB | 配對引擎與轉換格式、核對雜湊及授權；不混用不同轉換器權重。未證明離線音質、速度或峰值記憶體 | D |
+| [VoxCPM2.cpp](https://github.com/DongyuAI/VoxCPM2.cpp) | 另一 GGUF 推論候選 | 初步支援，Windows 編譯及量化品質另驗；不假定與 audio.cpp 相容 | D |
+| [BlueMagpie-TTS V2](https://github.com/OpenFormosa/BlueMagpie-TTS-v2)、[模型卡](https://huggingface.co/OpenFormosa/BlueMagpie-TTS-v2)、[試音](https://tts.openformosa.com/) | 台灣華語／台語、聲音描述、[讀音與時長標記](https://github.com/OpenFormosa/BlueMagpie-TTS-v2/blob/main/docs/markup.md)；官網可下載 PCM WAV | V2 Apache 2.0，權重須登入同意使用政策，與免登入試音分開；保留浮水印及 AI 標示，第三方元件另查。官方 Linux 路線約 6 GB 顯存，模型與 Barbet 約 4.9 GB；Windows 原生相依待驗。區段時長不等於整檔時長 | D |
+| [雅婷 TTS](https://developer.yating.tw/)、[價格](https://developer.yating.tw/pricing) | 台灣華語及台語商業 REST API | 試用點數、音色、計費及發布權利依帳號與現行條款；公開試聽不等於免費 API | D |
+| [ElevenLabs API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)、[MCP](https://github.com/elevenlabs/elevenlabs-mcp) | 角色語音與情緒控制 | 原本機 MCP 已標示棄用並導向託管版；依需求選正式 API。匿名預覽不等於可下載原檔；免費方案發布、署名及音色限制另查 | D |
+| [Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)、[條款](https://ai.google.dev/gemini-api/terms) | 自然語言控制語氣、口音及角色 | 免費層資料使用、年齡及用戶端限制、費率與模型資格須核對；教師製作端與學生直接操作分開評估 | D |
+| [Azure Speech](https://learn.microsoft.com/azure/ai-services/speech-service/language-support?tabs=tts)、[定價](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) | 台灣華語標準神經語音、SSML；進階音色候選 | 標準免費額度不必然涵蓋進階音色；區域、音色、計費及發布權利另查，不以 Edge 朗讀替代正式 API 證據 | D |
 | [librosa](https://librosa.org/) | 節拍與音訊特徵分析 | 拍點估計須抽聽；不提供音樂授權 | C |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識；語言、模型及硬體另驗 | C |
 | Agent 影片理解、FFprobe | 參考影片分析、工程與觀賞品質檢查 | 依實際介面確認能否讀取運動與聲音；抽格可能漏掉快速動作 | C |
@@ -110,3 +117,5 @@
 新增候選來源來自角色動畫結案報告所列公開文件；本次未獨立重查原文或執行工具，故新增項目均標 C。
 
 本次新增 Spine 權重與 Stretchyman 的 D 標記依製作報告所載原始文件查閱及方法應用紀錄，非編輯器實測；未由編修者獨立重查原文。其餘既有標記保留。
+
+2026-12-15 語音候選更新：新增 D 標記依同稿試音及移植報告所載公開原始文件查閱紀錄；編修者未獨立重查全部原文。公開示範取檔經局部實證，但正式帳號 API、完整本機模型及 CPU 量化路線未實測。個人評分、設備數據及原始音檔留專案，不納入公開索引。服務條件以採用時核對為準。
