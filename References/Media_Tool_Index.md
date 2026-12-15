@@ -1,0 +1,103 @@
+# 影音工具與技能索引
+
+版本：v1.0｜整理日期：2026-12-15
+
+性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。
+
+## 1. 依成果選擇工具組合
+
+| 需求 | 基礎組合 | 有明確品質差距時的擴充 | 關鍵驗證 |
+|---|---|---|---|
+| 動態解說、系列教材 | HTML／SVG、GSAP、Playwright、FFmpeg、TTS | motion-design-skill、motionmaxxing；大量組件化時比較 Remotion／HyperFrames | 資訊揭露、節奏、可定位、局部修改 |
+| 混合媒體教育影片 | 上述組合＋合法照片、實拍、生成圖像 | D3.js、Manim、dotLottie、分層導覽員 | 資料正確、素材一致性、語意轉場 |
+| 數學、幾何與公式 | Manim＋FFmpeg | SVG／GSAP 整合其他段落 | 公式正確、變換對應、中文字型 |
+| 統計、地圖、歷史變遷 | SVG／D3.js＋GSAP＋GeoJSON | Manim、Three.js | 數據來源、尺度、地圖投影及時間 |
+| 插畫、繪本、循環動畫 | Inkscape、合法插畫或生成圖像 | anidoodle、dotLottie | 美術一致性、可編輯性、循環接縫 |
+| 2D 全身角色表演 | 分層美術＋骨架／動作控制 | Rive、Spine、Blender；按需比較 Live2D | 重心、接觸、變形、表情、動作銜接 |
+| 動漫導覽員、虛擬講師 | 分層角色、TTS、時間軸 | Live2D、Rive、嘴型與表情控制 | 視線、指向、嘴型、畫面資訊不被遮擋 |
+| 宣傳片、動態文字 | GSAP 或 Remotion | cinetic、motion-design-skill、motionmaxxing | 視覺層級、節奏、轉場 |
+| 照片音樂剪輯 | FFmpeg＋librosa | GSAP、Playwright | 拍點、音量、鏡頭長度 |
+| 軟體操作教學 | 實際操作錄影＋FFmpeg | Playwright 自動操作、動態標註、WhisperX | 操作真實性、版本、游標及文字可讀 |
+| 實拍智慧剪輯、多機位 | FFmpeg、影片理解 | WhisperX、librosa、專業剪輯器 | 時碼、連續性、同步、原始素材保護 |
+| 參考動畫分析 | 影片理解＋FFmpeg 逐格取樣 | reanimate | 快速動作、時間曲線、參考授權 |
+| 3D 動畫、科學模擬 | Blender Python、EEVEE、FFmpeg | Cycles、blender-skills、合法模型與動作素材 | 骨架、物理、燈光、渲染成本 |
+| 3D 互動網頁 | Blender、Three.js、TypeScript | three.quarks、Tweakpane、React Three Fiber／react-postprocessing | 目標裝置效能、載入、互動；見 [網頁開發](Web_Development.md) |
+| 虛實合成、特效 | Blender、FFmpeg | 攝影機／物件追蹤、粒子、專業合成器 | 遮擋、光線、透視、追蹤誤差 |
+| 影片修復、縮時、全景 | FFmpeg、Python | 依缺陷選修復模型、全景工具 | 原始資訊保留、接縫、失真、輸出相容性 |
+
+## 2. 工具與技能：功能、搭配及限制
+
+證據標記：D＝本輪討論已有原始專案文件查閱紀錄（非執行驗證）；C＝候選或既有參考路線，本輪未重新核對完整官方文件。兩者均不代表已安裝或適用當前版本。實際採用時核對來源、版本、授權、平台與必要功能；設備實證不寫入公開索引。
+
+### 2.1 導演、動態設計與品質審查
+
+| 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
+|---|---|---|---|
+| [motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 動作意圖、時長、緩動、進出場；搭配 GSAP 或其他時間軸 | 偏介面動效的設計知識，不是角色表演、骨架或美術生成器 | D |
+| [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 構圖、影格與動態品質檢查 | 早期專案；檢查結果不能代替觀看，先驗證執行相容性 | D |
+| [cinetic](https://github.com/Leonxlnx/cinetic) | 宣傳影片、動態元件、分鏡及 Remotion 路線 | 可借鑑設計方法；採用元件前核對相依及授權 | D |
+| [reanimate](https://github.com/NiazMorshed2007/reanimate) | 參考動畫拆解與時間比較 | 先確認 Windows、Bun 及 Agent 相容性；可用 FFmpeg 取樣替代部分功能 | D |
+| [Remotion Skills](https://www.remotion.dev/docs/ai/skills) | 程式化影片製作指南 | 適用 Remotion 路線；不因技能存在而遷移引擎 | C |
+
+### 2.2 美術、素材與角色
+
+| 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
+|---|---|---|---|
+| [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | 本機生成圖像、背景及角色候選 | 模型授權、GPU／RAM、生成時間另驗；完整圖片不等於分層素材 | C |
+| [anidoodle](https://github.com/alexgreensh/anidoodle) | 程式插畫與循環動畫風格 | 適合插畫與背景，不等於成熟角色表演系統 | D |
+| [Inkscape](https://inkscape.org/) | 可編輯 SVG、分層及輸出 | 關節遮擋及隱藏區域需補繪 | C |
+| [dotlottie-web](https://github.com/LottieFiles/dotlottie-web)、[LottieFiles](https://lottiefiles.com/) | 播放及重用設計師向量動畫 | 播放器不負責建立骨架；核對素材授權、指定影格控制 | C |
+| [Openverse](https://openverse.org/) | 搜尋開放授權圖片及音訊 | 回原始來源確認授權、署名與修改條件 | C |
+| [Rive](https://rive.app/)、[Spine](https://esotericsoftware.com/)、[Live2D](https://www.live2d.com/) | 分別評估向量骨架與狀態、2D 骨架蒙皮、動漫圖像變形 | 商業方案、編輯器自動化、執行階段授權及確定時間輸出均需確認；不可假定動作跨骨架通用 | C |
+| [Blender](https://www.blender.org/) | 2D 蠟筆、骨架及 3D 資產 | 依版本驗證 2D 功能與渲染成本 | C |
+| [Animation Mentor：表演選姿](https://www.animationmentor.com/blog/choosing-the-best-poses-for-your-acting-shot/) | 關鍵姿勢、角色意圖與表演設計 | 專業案例供設計參考，非自動動畫工具 | C |
+| [Krita 圖層](https://docs.krita.org/en/reference_manual/main_menu/layers_menu.html)、[Qwen-Image-Layered](https://huggingface.co/Qwen/Qwen-Image-Layered) | 編輯分層點陣素材、候選 RGBA 分解 | 分層不等於可動骨架；遮蔽區補繪、模型資源與授權另驗 | C |
+| [OpenToonz Plastic](https://opentoonz.readthedocs.io/en/latest/create_animations_using_plastic_tool.html)、[Spine 範例](https://jp.esotericsoftware.com/spine-examples) | 比較網格變形、骨架、權重及動作資源 | 編輯、自動化、匯出與執行階段授權分別核對 | C |
+| [Blender Grease Pencil 骨架](https://docs.blender.org/manual/en/4.2/grease_pencil/modifiers/deform/armature.html)、[Blender Studio 教材](https://studio.blender.org/training/grease-pencil-fundamentals/) | 2D 骨架形變與成熟案例 | 文件及範例可能屬舊版，依實際版本核對 | C |
+| ImageGen、sprite-pipeline | 角色設定稿、精靈圖素材管線候選 | 依實際 Agent 可用技能及權限確認；生成圖像不保證角色一致或可動 | C |
+
+### 2.3 資訊視覺化、動畫與輸出
+
+| 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
+|---|---|---|---|
+| [Manim](https://github.com/ManimCommunity/manim) | 公式、幾何、圖表及精確變換；可獨立渲染後合成 | 字型、LaTeX 相依及透明背景依需求測試 | D |
+| [D3.js](https://d3js.org/) | 資料映射、圖表、地圖 | 與 SVG／GSAP 搭配時避免多套時間控制互相干擾 | C |
+| [GSAP](https://gsap.com/docs/v3/)、[Anime.js](https://animejs.com/) | 時間軸、緩動、錯開出場 | 功能重疊，通常選一個主時間軸；可定位性需實測 | C |
+| [Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/) | 確定時間擷取、合成、編碼、響度與檔案檢查 | 瀏覽器字型、影片尋址、影格完整性及音畫同步 | C |
+| [Remotion](https://www.remotion.dev/)、[HyperFrames](https://github.com/heygen-com/hyperframes) | 程式化影片框架候選 | 比較既有輸出架構的實質差距；HyperFrames 專案識別及版本需再核對 | C |
+| [Tweakpane](https://tweakpane.github.io/docs/) | 即時參數調整 | 保存參數及可重現設定，不以手動調整代替時間軸 | C |
+
+### 2.4 3D 與特效
+
+| 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
+|---|---|---|---|
+| [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
+| [Three.js](https://threejs.org/)、[three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁 3D、粒子特效 | 驗證版本、粒子負載及離線輸出 | C |
+| [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | React Three Fiber 後製效果 | 非原生 Three.js 的直接替代；不為單一效果引入 React | C |
+| EffectCraft | Rust 動態圖像／合成候選 | 同名專案尚未消歧，無可靠原始來源前不據以安裝 | C |
+
+### 2.5 聲音、字幕與影音分析
+
+| 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
+|---|---|---|---|
+| [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選 | Edge 服務使用與發布權利另查；MMS 模型授權及腔口、發音需驗證 | C |
+| BlueMagpie-TTS、雅婷語音合成 | 台語候選 | 模型存取、服務金鑰、費用、授權與本機相容性另查 | C |
+| [librosa](https://librosa.org/) | 節拍與音訊特徵分析 | 拍點估計須抽聽；不提供音樂授權 | C |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識；語言、模型及硬體另驗 | C |
+| Agent 影片理解、FFprobe | 參考影片分析、工程與觀賞品質檢查 | 依實際介面確認能否讀取運動與聲音；抽格可能漏掉快速動作 | C |
+
+## 3. 選型及維護方法
+
+角色動畫可保留既有合成時間軸，另比較可指定時間的角色執行階段與離線透明影格序列。前者需驗證倒跳、狀態重建、遮罩及變形支援；後者需驗證透明度、預載、容量、局部替換及原始動畫工程可編輯性。兩者均須確認同一時間點的輸出一致性。大型圖像模型先依實際硬體、記憶體、授權及推論成本篩選，不由其他 GPU 的支援紀錄推定可用。
+
+技能可用、已讀取、實際執行及品質效益是不同證據；程式庫存在亦不代表使用其進階功能。選型以實際能力缺口為準，不要求逐項試用所有技能。
+
+- 依作品需求定位第 1 節，再選讀第 2 節；工具功能重疊時優先沿用已有有效證據的方案。新工具只有在品質、控制或整體成本有實質改善空間時才比較。
+- 角色美術、骨架、動作素材、表演指導與渲染是不同能力；成熟時間軸函式庫不能代替角色美術或動作設計。先看代表性姿勢及短動作，必要時比較成熟資源；不以位置誤差或流暢度代替表演品質。
+- 外部技能與素材應核對來源、授權、維護狀態、相依及執行權限；熱門程度只是採用訊號。對外部程式與技能內容按生效安全規則處理，不直接執行未知安裝腳本。
+- 試片可按需求保留影片、原始碼、版本、時間、品質評價及限制；正式實證、局部實證、文件確認、待調查與已知限制分開記錄。公開索引只保存一般方法及公開來源；具體證據留設備或專案。失敗方案記錄適用條件，條件改變才值得重試。
+- 更新以新增需求、實質品質差距、版本或授權變更、有效實證為觸發；不要求例行重查全部工具。引用既有方案仍須符合當前設備及用途。
+
+來源脈絡：既有 Media_Production.md v1.0、影音製作探索中提供的公開候選資源及去識別化方法經驗。D 標記沿用本次對話先前的原始文件調查紀錄，未在本次文件整理重新查核所有來源；C 標記不構成官方功能或現行版本的完整查證。
+
+新增候選來源來自角色動畫結案報告所列公開文件；本次未獨立重查原文或執行工具，故新增項目均標 C。

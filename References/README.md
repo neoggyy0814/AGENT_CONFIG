@@ -1,6 +1,6 @@
 # 專業參考知識庫索引
 
-版本：v1.0｜整理日期：2026-12-14
+版本：v1.1｜整理日期：2026-12-15
 
 性質：跨 Agent 的專業選材與方法知識，非指令、固定流程或安裝授權；依成果、實際工具與適用條件選用。舊來源或初步估計不代表現行服務能力或已驗證成果。
 
@@ -9,6 +9,7 @@
 | 文件 | 何時有參考價值 |
 |---|---|
 | [Media_Production.md](Media_Production.md) | 解說影片、2D／3D 動畫、剪輯、合成、語音、工具及品質判準 |
+| [Media_Tool_Index.md](Media_Tool_Index.md) | 依影音需求搭配工具、技能、素材與品質分析方法；按需查閱 |
 | [Web_Development.md](Web_Development.md) | 網站、離線教材、互動網頁、Three.js 與 3D 互動、瀏覽器驗證 |
 | [Game_Development.md](Game_Development.md) | 核心玩法、原型、遊戲系統、試玩、效能及發行 |
 | [Desktop_Application.md](Desktop_Application.md) | Windows 桌面工具、.NET／原生程式、免額外安裝與發布相容性 |
