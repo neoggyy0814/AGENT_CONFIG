@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.0｜整理日期：2026-12-15
+版本：v1.1｜整理日期：2026-12-15
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。
 
@@ -54,7 +54,8 @@
 | [Krita 圖層](https://docs.krita.org/en/reference_manual/main_menu/layers_menu.html)、[Qwen-Image-Layered](https://huggingface.co/Qwen/Qwen-Image-Layered) | 編輯分層點陣素材、候選 RGBA 分解 | 分層不等於可動骨架；遮蔽區補繪、模型資源與授權另驗 | C |
 | [OpenToonz Plastic](https://opentoonz.readthedocs.io/en/latest/create_animations_using_plastic_tool.html)、[Spine 範例](https://jp.esotericsoftware.com/spine-examples) | 比較網格變形、骨架、權重及動作資源 | 編輯、自動化、匯出與執行階段授權分別核對 | C |
 | [Blender Grease Pencil 骨架](https://docs.blender.org/manual/en/4.2/grease_pencil/modifiers/deform/armature.html)、[Blender Studio 教材](https://studio.blender.org/training/grease-pencil-fundamentals/) | 2D 骨架形變與成熟案例 | 文件及範例可能屬舊版，依實際版本核對 | C |
-| ImageGen、sprite-pipeline | 角色設定稿、精靈圖素材管線候選 | 依實際 Agent 可用技能及權限確認；生成圖像不保證角色一致或可動 | C |
+| [Spine Weights](https://esotericsoftware.com/spine-weights)、[Stretchyman](https://esotericsoftware.com/spine-examples-stretchyman) | 頂點權重、局部網格與多段形變案例；可借鑑至 Canvas 等既有引擎 | 閱讀案例不等於執行編輯器、引入執行庫或取得範例素材散布權 | D |
+| ImageGen、sprite-pipeline | 角色設定稿、精靈圖素材管線候選 | 依實際 Agent 可用技能及權限確認；生成圖像不保證角色一致或可動；核對透明圖集、格距、錨點及遮蔽區 | C |
 
 ### 2.3 資訊視覺化、動畫與輸出
 
@@ -86,9 +87,13 @@
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識；語言、模型及硬體另驗 | C |
 | Agent 影片理解、FFprobe | 參考影片分析、工程與觀賞品質檢查 | 依實際介面確認能否讀取運動與聲音；抽格可能漏掉快速動作 | C |
 
+角色資源可依可編輯單位（整張圖、分件、網格、骨架、動作或表情）、案例可借鑑的方法、實際整合限制比較。角色說話另依[影音製作方法](Media_Production.md)區分無台詞演出、嘴型同步及語言表演，不因有旁白即需要嘴型控制。
+
 ## 3. 選型及維護方法
 
 角色動畫可保留既有合成時間軸，另比較可指定時間的角色執行階段與離線透明影格序列。前者需驗證倒跳、狀態重建、遮罩及變形支援；後者需驗證透明度、預載、容量、局部替換及原始動畫工程可編輯性。兩者均須確認同一時間點的輸出一致性。大型圖像模型先依實際硬體、記憶體、授權及推論成本篩選，不由其他 GPU 的支援紀錄推定可用。
+
+成熟工具也可作為專業方法來源：若既有引擎足以實作所需的局部權重、網格形變或表演控制，可先借鑑原理並以代表性試片驗證，不必為此遷移整套工程。閱讀文件、執行工具、引入執行庫與重用素材的證據及授權各自區分。
 
 技能可用、已讀取、實際執行及品質效益是不同證據；程式庫存在亦不代表使用其進階功能。選型以實際能力缺口為準，不要求逐項試用所有技能。
 
@@ -101,3 +106,5 @@
 來源脈絡：既有 Media_Production.md v1.0、影音製作探索中提供的公開候選資源及去識別化方法經驗。D 標記沿用本次對話先前的原始文件調查紀錄，未在本次文件整理重新查核所有來源；C 標記不構成官方功能或現行版本的完整查證。
 
 新增候選來源來自角色動畫結案報告所列公開文件；本次未獨立重查原文或執行工具，故新增項目均標 C。
+
+本次新增 Spine 權重與 Stretchyman 的 D 標記依製作報告所載原始文件查閱及方法應用紀錄，非編輯器實測；未由編修者獨立重查原文。其餘既有標記保留。
