@@ -452,3 +452,17 @@ Claude 另引 Codex 原始碼提交 `640a5d9` 指出全域與專案合計超過 
 **未修改及候選：** `CODEX/AGENTS.md`、`AGENTS_CN.md` 本次未改。候選：步驟 1 規格引用須可由專案取得（同 `CLAUDE.md` v1.2 條文），以及「使用者告知額度偏低或長步驟前先寫接續點」，待使用者決定是否同步到 Codex 全域。
 
 **驗收狀態：** 修訂者自審，未經獨立審查。hook 腳本只在 Linux PowerShell 7.4 以模擬目錄測過四種情境（有新檔需更新、同回合第二次放行、開始時提示、紀錄已最新）；Windows PowerShell 5.1 實機行為、Codex hook 信任流程及大型 work 目錄的掃描耗時都還沒驗證。
+
+### 5.11 2026-12-16｜影音知識改為 Codex／Claude 通用版
+
+**起因：** 使用者指示 GitHub 內的影音資料文件應做成通用版本，讓 Codex 與 Claude 都能使用。同日另一工作發現外部 cpp-3d-styles 的 `code-to-video-cpp/SKILL.md` 寫死成片複審須由特定模型搭配特定外掛執行（固定提交 `839fc738` 原文核對），使用者認為參考資料不應指定模型。原文件已標「跨 Agent」，但仍以 Codex 技能名稱（ImageGen）為前提，且未說明技能在兩種 Agent 的放置方式及外部技能綁定模型時如何處理。
+
+**實際修改：**
+
+- `References/Media_Production.md` v1.8：開頭新增「跨 Agent 使用」四點：能力依當下 Agent 實際可用者確認；Agent Skills（`SKILL.md`）格式可共用，位置依官方文件（Claude Code `~/.claude/skills/`、`.claude/skills/`，2026-12-16 查閱 code.claude.com；Codex 專案層 `.agents/skills/`，依 openai/codex 原始碼測試確認，官方文件站本環境無法連線）；外部技能寫死模型、外掛或平台工具不照搬；「獨立審查」不指定模型。§3.3.1 混合列 ImageGen 改為 Agent 可用的圖像生成工具；§3.3 移除正文中的維護歷史句（已記於 v1.7 版本說明）。Git blob `29929ebc7ab751131e859b5272b717439cff9c60`→`1d7d554ab2a2ea495cca7905d976acff4ecba046`｜25,335 bytes。
+- `References/Media_Tool_Index.md` v1.6：開頭指向上述原則；§2.2 圖像生成列改為依 Agent 可用技能或服務，無則 ComfyUI 或授權服務；§2.4 Code to Video 列註明技能內指定的複審模型屬原作者環境、不照搬；§2.5 影片理解列補各 Agent 感知範圍不同及補足方式。Git blob `f6fbfceb2edb7dd577e85fbef3ad44de902c03e8`→`5a07ecb5dba8bbe78f47350f61eabc9e92c86356`｜21,986 bytes。
+- `References/README.md` v1.4：版本說明。Git blob `7fb1e4a116a6bc97ba2b5d59e6734b5804a0a0ee`→`69b84b6bf6e704554e2bda86c2a0cd3cf5dd08e6`｜3,544 bytes。
+
+**未修改：** 全域指令、種子及 Claude 技能不需改：`engineering-method`、`project-starter` 已以同一 `References/` 路徑引用。`Platform_Deployment.md` 內容以 Codex Cloud／ChatGPT 平台為主，非影音文件，本次未動，列為候選。
+
+**驗收狀態：** 修訂者自審，未經獨立審查。
