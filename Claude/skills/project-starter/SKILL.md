@@ -7,7 +7,7 @@ argument-hint: "[new | takeover | extend | diagnose] [project path or goal]"
 
 # Project Starter (Claude Code launcher)
 
-Version: v1.0 | Revised: 2026-12-16 | Seed basis: `CODEX/Project_Starter_Seed.md` v3.2
+Version: v1.0 | Revised: 2026-12-16 | Seed basis: `CODEX/Project_Starter_Seed.md` v3.3
 
 The seed is the single authoritative initialization specification; this skill only loads it and maps Codex-specific terms to Claude Code. Do not restate or override the seed here.
 
