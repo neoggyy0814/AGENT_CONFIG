@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.7｜整理日期：2026-12-16
+版本：v1.8｜整理日期：2026-12-16
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -22,7 +22,7 @@
 | 軟體操作教學 | 實際操作錄影＋FFmpeg | Playwright 自動操作、動態標註、WhisperX | 操作真實性、版本、游標及文字可讀 |
 | 實拍智慧剪輯、多機位 | FFmpeg、影片理解 | WhisperX、librosa、專業剪輯器 | 時碼、連續性、同步、原始素材保護 |
 | 參考動畫分析 | 影片理解＋FFmpeg 逐格取樣 | reanimate | 快速動作、時間曲線、參考授權 |
-| 寫實人物、表演與表情、對嘴、手繪美感角色 | 生成式影音平台（文字／圖片生成影片、對嘴、照片或角色說話） | 剪輯與後製疊字幕、標誌；可編輯重用需求改評估 Blender 成熟人體資產 | 跨鏡頭角色一致、手與文字、嘴型、商用權利與肖像同意；見[製作方法](Media_Production.md) §2.3 |
+| 寫實人物、表演與表情、對嘴、手繪美感角色 | 生成式影音平台（文字／圖片生成影片、對嘴、照片或角色說話；人工選項，不納入 Agent 工作流） | 剪輯與後製疊字幕、標誌；可編輯重用需求改評估 Blender 成熟人體資產 | 跨鏡頭角色一致、手與文字、嘴型、商用權利與肖像同意；見[製作方法](Media_Production.md) §2.3 |
 | 程序自然場景、抽象動態、硬表面、非寫實風格 | C++ 專用渲染 | §2.4 的技能、程式與編碼工具 | [製作方法](Media_Production.md) §3.3.1 |
 | 其他 3D 動畫、科學模擬 | Blender Python、EEVEE、FFmpeg | Cycles、blender-skills、合法模型與動作素材；人物品質需求可搭配成熟人體網格、骨架／蒙皮及角色製作技能 | 人物美術、骨架、表演、物理、燈光、渲染成本 |
 | 3D 互動網頁 | Blender、Three.js、TypeScript | three.quarks、Tweakpane、React Three Fiber／react-postprocessing | 目標裝置效能、載入、互動；見 [網頁開發](Web_Development.md) |
@@ -76,7 +76,7 @@
 
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
-| [Code to Video (C++)](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp) | Python 3 執行 scripts/styles.py，find／show／code 選例，extract 到專案副本 | 同庫 MIT。已用選例及抽取。技能原文指定以特定模型及外掛做成片視聽複審，屬原作者環境，不照搬；改用當前可用的獨立審查並記錄實際取得的畫面與聲音範圍 | U |
+| [Code to Video (C++)](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp) | Python 3 執行 scripts/styles.py，find／show／code 選例，extract 到專案副本 | 同庫 MIT。已用選例及抽取。技能原文指定以特定模型及外掛做成片視聽複審，屬原作者環境，不作必要條件；該模型可用時可採用，否則改用其他可用的獨立審查，並記錄實際取得的畫面與聲音範圍 | U |
 | [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) | 精簡技能含本機索引、配方與原碼，按需取用。已改編花卉網格及 CPU 光柵器 | [MIT](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/LICENSE)，保留聲明。影片未必隨附，Bash 腳本及編譯旗標需核對平台 | U |
 | [Zig](https://ziglang.org/download/)、[Clang](https://clang.llvm.org/)、[libc++](https://libcxx.llvm.org/) | Zig 驅動內附編譯器及標準庫，已在 Windows x64 建置 C++20。一般命令列程式亦可用 | Zig MIT，LLVM 元件依 Apache-2.0 與 LLVM exceptions，隨附系統庫另查。確認目標 ABI、快取寫入與二進位輸出，不能假定有 OpenMP 或 GPU | U |
 | [Zero Likes](https://github.com/simonw/zero-likes) | CPU 分層、預製字幕狀態、指定格及 RGB24 串流案例 | Linux、Bash、GCC、OpenMP、FFmpeg。未重跑。未確認整包程式與各素材的重用授權，僅參考方法 | D |
@@ -106,7 +106,7 @@
 | [Azure Speech](https://learn.microsoft.com/azure/ai-services/speech-service/language-support?tabs=tts)、[定價](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) | 台灣華語標準神經語音、SSML；進階音色候選 | 標準免費額度不必然涵蓋進階音色；區域、音色、計費及發布權利另查，不以 Edge 朗讀替代正式 API 證據 | D |
 | [librosa](https://librosa.org/) | 節拍與音訊特徵分析 | 拍點估計須抽聽；不提供音樂授權 | C |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識；語言、模型及硬體另驗 | C |
-| Agent 影片理解、FFprobe | 參考影片分析、工程與觀賞品質檢查 | 各 Agent 與模型能讀取的影格、運動與聲音不同，依實際介面確認，不足時以 FFmpeg 抽格、音訊分析或人工補足；抽格可能漏掉快速動作 | C |
+| Agent 影片理解、外部影片理解模型、FFprobe | 參考影片分析、連續動態與聲畫審查、工程檢查 | 各 Agent 與模型能讀取的影格、運動與聲音不同，依實際介面確認；製作端看不到連續動態時，可交具影片理解能力的外部模型審查（2026-12 可用實例 GPT-6.3-Astra，非必要條件），不足時以 FFmpeg 抽格、音訊分析或人工補足；抽格可能漏掉快速動作 | C |
 
 角色資源可依可編輯單位（整張圖、分件、網格、骨架、動作或表情）、案例可借鑑的方法、實際整合限制比較。角色說話另依[影音製作方法](Media_Production.md)區分無台詞演出、嘴型同步及語言表演，不因有旁白即需要嘴型控制。
 
@@ -139,3 +139,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-16 v1.6 更新｜改為跨 Agent 通用：圖像生成改列為依 Agent 可用的技能或服務；C++ 技能內指定的複審模型標為原作者環境設定，不照搬。
 
 2026-12-16 v1.7 更新｜第 1 節新增生成式影音平台列，並將 C++ 列改以擅長類型描述；完整類型對照見製作方法 §2.1。
+
+2026-12-16 v1.8 更新｜影片理解列補外部模型審查與目前可用實例；生成式平台列標為人工選項。
