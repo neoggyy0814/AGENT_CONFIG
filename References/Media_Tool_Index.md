@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.3｜整理日期：2026-12-15
+版本：v1.4｜整理日期：2026-12-16
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。
 
@@ -22,14 +22,15 @@
 | 軟體操作教學 | 實際操作錄影＋FFmpeg | Playwright 自動操作、動態標註、WhisperX | 操作真實性、版本、游標及文字可讀 |
 | 實拍智慧剪輯、多機位 | FFmpeg、影片理解 | WhisperX、librosa、專業剪輯器 | 時碼、連續性、同步、原始素材保護 |
 | 參考動畫分析 | 影片理解＋FFmpeg 逐格取樣 | reanimate | 快速動作、時間曲線、參考授權 |
-| 3D 動畫、科學模擬 | Blender Python、EEVEE、FFmpeg | Cycles、blender-skills、合法模型與動作素材；人物品質需求可搭配成熟人體網格、骨架／蒙皮及角色製作技能 | 人物美術、骨架、表演、物理、燈光、渲染成本 |
+| 靜態環境動畫 | C++ 專用渲染 | §2.4 的技能、程式與編碼工具 | [製作方法](Media_Production.md) §3.3.1 |
+| 其他 3D 動畫、科學模擬 | Blender Python、EEVEE、FFmpeg | Cycles、blender-skills、合法模型與動作素材；人物品質需求可搭配成熟人體網格、骨架／蒙皮及角色製作技能 | 人物美術、骨架、表演、物理、燈光、渲染成本 |
 | 3D 互動網頁 | Blender、Three.js、TypeScript | three.quarks、Tweakpane、React Three Fiber／react-postprocessing | 目標裝置效能、載入、互動；見 [網頁開發](Web_Development.md) |
 | 虛實合成、特效 | Blender、FFmpeg | 攝影機／物件追蹤、粒子、專業合成器 | 遮擋、光線、透視、追蹤誤差 |
 | 影片修復、縮時、全景 | FFmpeg、Python | 依缺陷選修復模型、全景工具 | 原始資訊保留、接縫、失真、輸出相容性 |
 
 ## 2. 工具與技能：功能、搭配及限制
 
-證據標記：D＝本輪討論已有原始專案文件查閱紀錄（非執行驗證）；C＝候選或既有參考路線，本輪未重新核對完整官方文件。兩者均不代表已安裝或適用當前版本。實際採用時核對來源、版本、授權、平台與必要功能；設備實證不寫入公開索引。
+證據標記：U＝已有實作使用紀錄，限表列功能；D＝本輪討論已有原始專案文件查閱紀錄（非執行驗證）；C＝候選或既有參考路線，本輪未重新核對完整官方文件。這些標記均不代表已安裝或適用當前版本。實際採用時核對來源、版本、授權、平台與必要功能；設備實證不寫入公開索引。
 
 ### 2.1 導演、動態設計與品質審查
 
@@ -74,6 +75,12 @@
 
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
+| [Code to Video (C++)](https://github.com/petergpt/cpp-3d-styles/tree/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp) | Python 3 執行 scripts/styles.py，find／show／code 選例，extract 到專案副本 | 同庫 MIT。已用選例及抽取，獨立視聽複審另需指定模型與影片工具，須確認實際可用 | U |
+| [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) | 精簡技能含本機索引、配方與原碼，按需取用。已改編花卉網格及 CPU 光柵器 | [MIT](https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/LICENSE)，保留聲明。影片未必隨附，Bash 腳本及編譯旗標需核對平台 | U |
+| [Zig](https://ziglang.org/download/)、[Clang](https://clang.llvm.org/)、[libc++](https://libcxx.llvm.org/) | Zig 驅動內附編譯器及標準庫，已在 Windows x64 建置 C++20。一般命令列程式亦可用 | Zig MIT，LLVM 元件依 Apache-2.0 與 LLVM exceptions，隨附系統庫另查。確認目標 ABI、快取寫入與二進位輸出，不能假定有 OpenMP 或 GPU | U |
+| [Zero Likes](https://github.com/simonw/zero-likes) | CPU 分層、預製字幕狀態、指定格及 RGB24 串流案例 | Linux、Bash、GCC、OpenMP、FFmpeg。未重跑。未確認整包程式與各素材的重用授權，僅參考方法 | D |
+| [pbrt-v4](https://github.com/mmp/pbrt-v4) | [C++ 光追及 CPU／GPU 架構](https://www.pbr-book.org/4ed/Introduction/pbrt_System_Overview)，供後續研究 | 程式 Apache-2.0，場景另查。GPU 要求相容後端，未建置或測速 | D |
+| [FFmpeg rawvideo](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) | 接收逐格像素，尺寸、格式與幀率由外部提供 | 已用 RGB24 管線。跨平台注意二進位模式，[授權依建置及連結元件](https://ffmpeg.org/legal.html)核對 | U |
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
 | [Three.js](https://threejs.org/)、[three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁 3D、粒子特效 | 驗證版本、粒子負載及離線輸出 | C |
 | [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | React Three Fiber 後製效果 | 非原生 Three.js 的直接替代；不為單一效果引入 React | C |
@@ -119,3 +126,5 @@
 本次新增 Spine 權重與 Stretchyman 的 D 標記依製作報告所載原始文件查閱及方法應用紀錄，非編輯器實測；未由編修者獨立重查原文。其餘既有標記保留。
 
 2026-12-15 語音候選更新：新增 D 標記依同稿試音及移植報告所載公開原始文件查閱紀錄；編修者未獨立重查全部原文。公開示範取檔經局部實證，但正式帳號 API、完整本機模型及 CPU 量化路線未實測。個人評分、設備數據及原始音檔留專案，不納入公開索引。服務條件以採用時核對為準。
+
+2026-12-16 v1.4 更新｜新增 U 與專用渲染資源。案例文件查閱、局部改編與完整重跑分開標示。
