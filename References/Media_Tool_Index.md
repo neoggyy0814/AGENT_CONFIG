@@ -6,7 +6,7 @@
 
 ## 1. 依影片類型選工具
 
-影片類型與路線的對照集中在[製作方法](Media_Production.md) §2.1，含「Agent 可執行」與「Agent 做不到，向使用者建議」的區分；本索引不另列類型表，以免兩處不一致。下列第 2 節依功能整理工具，標「人工」者需使用者以圖形介面或帳號操作，Agent 只提出建議並接手其產出檔案。
+影片類型與路線的對照集中在[製作方法](Media_Production.md) §2.1，分「程式路線」與「圖形介面、帳號或付費」；本索引不另列類型表，以免兩處不一致。下列第 2 節依功能整理工具，標「圖形介面」者需要操作圖形介面軟體或登入帳號：當下 Agent 具備該能力且使用者授權時可自行操作，否則提出建議交由使用者操作，再接手其產出檔案。
 
 ## 2. 工具與技能：功能、搭配及限制
 
@@ -51,7 +51,7 @@
 | [Remotion](https://www.remotion.dev/)、[HyperFrames](https://github.com/heygen-com/hyperframes) | 程式化影片框架候選 | 比較既有輸出架構的實質差距；HyperFrames 專案識別及版本需再核對 | C |
 | [Motion Canvas](https://motioncanvas.io/)、[比較](https://www.remotion.dev/docs/compare/motion-canvas) | TypeScript 程序式向量資訊動畫，內建公式與程式碼元件 | 開源；只繪 Canvas 內容，與 Remotion 擇一為主時間軸 | C |
 | [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | 以程式產生剪輯時間軸交換檔，供剪輯軟體匯入精修 | 各剪輯軟體支援的欄位不同，匯入後核對轉場、速度與音軌 | C |
-| [OBS Studio](https://obsproject.com/) | 人工：真人示範的桌面錄影 | Agent 可執行的替代是 FFmpeg 螢幕擷取 | C |
+| [OBS Studio](https://obsproject.com/) | 圖形介面：真人示範的桌面錄影 | 程式路線的替代是 FFmpeg 螢幕擷取 | C |
 | [Tweakpane](https://tweakpane.github.io/docs/) | 即時參數調整 | 保存參數及可重現設定，不以手動調整代替時間軸 | C |
 
 ### 2.4 3D 與特效
@@ -67,9 +67,11 @@
 | [MPFB](https://extensions.blender.org/add-ons/mpfb/)、[資產說明](https://static.makehumancommunity.org/mpfb/faq/can_i_sell_models.html) | Blender 人體基體、形態鍵與元骨架起點，已保留眼口環線改形 | 外掛 GPL-3.0-or-later，官方核心網格及形變資產 CC0，其他素材另核。確認外掛與 Blender 版本相容 | U |
 | [Rigify](https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html) | 已用 Blender 隨附工具啟用並檢查元骨架 | 已查版本為 GPL-2.0-or-later，採用時核對隨附聲明。未驗證演出控制器、蒙皮、臉綁或嘴型 | U |
 | [Scenario Blender 技能](https://github.com/scenario-labs/skills/tree/ba5474f9524b504f77834029e88bc6eac863325d/skills/dcc/blender) | expert 審查、sculpting 改形、retopology 查環線、uv-baking 查 UV、texturing-shading 材質、hair 導引曲線、rigging 元骨架、animation 相機插值、lighting-rendering 棚拍 | [MIT](https://github.com/scenario-labs/skills/blob/ba5474f9524b504f77834029e88bc6eac863325d/LICENSE)。依版本保留同層 scripts 與相容 bpy 環境。實用部分可本機執行，未驗完整烘焙或角色動畫。見 [製作方法](Media_Production.md) §3.3.2 | U |
+| [Filament](https://github.com/google/filament) | C++ 即時物理式渲染（PBR），glTF 2.0 載入、骨架蒙皮；後端 OpenGL、Vulkan、Metal。已用於通用骨架人物：骨架動畫、人物替換，並在整合式顯示晶片實測即時渲染 | [Apache-2.0](https://github.com/google/filament/blob/main/LICENSE)。暫列預選，最終裁決待交叉測試；具體效能數據留專案紀錄。需 GPU 驅動支援所選後端 | U |
+| [ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | C++ 骨架動畫執行階段：載入、取樣、混合，附 glTF／FBX 轉換工具；與渲染器無關，可接 CPU 光柵器 | MIT。FBX 轉換需另取 FBX SDK。未實測，待 CPU 骨架人物專項 | C |
 | [VRM Add-on for Blender](https://extensions.blender.org/add-ons/vrm/) | 匯入與匯出 VRM 動漫風角色，沿用其骨架或轉 Rigify | 核對外掛與 Blender 版本；VRM 模型的使用條款寫在模型中繼資料，逐一確認 | C |
-| [VRoid Studio](https://vroid.com/en/studio) | 人工：以圖形介面建立動漫風 3D 角色並輸出 VRM | Agent 接手輸出的 VRM 檔 | C |
-| [Mixamo](https://www.mixamo.com/)、[常見問題](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | 人工：自動綁骨與現成動作庫，下載 FBX 後由 Agent 在 Blender 重定向 | 免費、可免權利金商用，需 Adobe 帳號；企業帳號與部分地區不可用 | D |
+| [VRoid Studio](https://vroid.com/en/studio) | 圖形介面：建立動漫風 3D 角色並輸出 VRM | 輸出的 VRM 檔再進程式路線 | C |
+| [Mixamo](https://www.mixamo.com/)、[常見問題](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | 圖形介面與帳號：自動綁骨與現成動作庫，下載 FBX 後以 Blender 重定向 | 免費、可免權利金商用，需 Adobe 帳號；企業帳號與部分地區不可用 | D |
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
 | [Three.js](https://threejs.org/)、[three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁 3D、粒子特效 | 驗證版本、粒子負載及離線輸出 | C |
 | [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | React Three Fiber 後製效果 | 非原生 Three.js 的直接替代；不為單一效果引入 React | C |
@@ -129,3 +131,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-16 v1.8 更新｜影片理解列補外部模型審查與目前可用實例；生成式平台列標為人工選項。
 
 2026-12-16 v1.9 更新｜第 1 節類型表移至製作方法 §2.1，避免兩處矛盾；新增 Motion Canvas、OpenTimelineIO、OBS（人工）、VRM 外掛、VRoid Studio（人工）、Mixamo（人工）、Rhubarb Lip Sync。
+
+2026-12-16（同版修訂，未升版號）｜新增 Filament（U）與 ozz-animation（C）；「人工」改為依當下 Agent 圖形介面能力判斷。

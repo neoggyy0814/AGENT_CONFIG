@@ -8,7 +8,7 @@
 
 | 文件 | 何時有參考價值 |
 |---|---|
-| [Media_Production.md](Media_Production.md) | 依影片類型選路線並區分 Agent 可執行與向使用者建議（§2.1）、生成式影音平台（§2.3）、靜態環境動畫與 C++ 選型（§3.3.1）、人物造型與多視角驗證（§3.3.2）、離線注音（§3.4）、解說影片、2D／3D 動畫、剪輯、合成、語音、工具及品質判準 |
+| [Media_Production.md](Media_Production.md) | 依影片類型選路線，區分程式路線與圖形介面操作，人物路線依實測分級（§2.1）、生成式影音平台（§2.3）、靜態環境動畫與 C++ 選型（§3.3.1）、人物造型與多視角驗證（§3.3.2）、離線注音（§3.4）、解說影片、2D／3D 動畫、剪輯、合成、語音、工具及品質判準 |
 | [Media_Tool_Index.md](Media_Tool_Index.md) | C++ 技能、風格、編譯及案例、人物工具（§2.4）及 PrimeTTS（§2.5），依影音需求搭配工具、技能、素材與品質分析方法；按需查閱 |
 | [Web_Development.md](Web_Development.md) | 網站、離線教材、互動網頁、Three.js 與 3D 互動、瀏覽器驗證 |
 | [Game_Development.md](Game_Development.md) | 核心玩法、原型、遊戲系統、試玩、效能及發行 |
