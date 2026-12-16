@@ -491,3 +491,19 @@ Claude 另引 Codex 原始碼提交 `640a5d9` 指出全域與專案合計超過 
 - `References/Media_Tool_Index.md` v1.8：`b5cc3aa233fa87996ed932c663bdf791951880d9`→`da6563f77cc448d8ac76df9070a8f602e7e0d82f`｜22,963 bytes。
 
 **驗收狀態：** 修訂者自審。該模型的影片與音訊審查能力未在本次核對，依使用者說明記載。
+
+### 5.14 2026-12-16｜影片類型表完整化：Agent 可執行與向使用者建議分列
+
+**起因：** Claude 審查 21 種常見影片類型與文件選擇（正確 10、可議 5、錯誤 1、矛盾 1、缺漏 4）。使用者說明原文件以「Agent 可直接執行」為範圍，操控圖形介面軟體或平台的做法刻意未列，部分未考察完。使用者裁決：全部類型與做法都列出，區分 Agent 做得到與做不到，做不到的只寫成向使用者提示的建議方法；已實測可行的項目以實測為準，不因外部考察降級。
+
+**審查判斷的調整：** 原列「可議」的 2D 卡通（未列 Harmony、Moho）、軟體教學（未列 OBS）與實拍剪輯（未列 Resolve）屬範圍取向而非選錯，改為在建議欄補人工選項。維持「錯誤」：對嘴整類歸瓶頸，2D 換口型可由命令列完成，屬 Agent 範圍。維持「矛盾」：兩份文件各有類型表。
+
+**實際修改：**
+
+- `References/Media_Production.md` v1.11：§2.1 改為 23 列完整類型表，欄位為 Agent 可執行／做法要點與關鍵驗證／Agent 做不到、向使用者建議；開頭說明實測優先原則。對嘴分流（Rhubarb Lip Sync 換口型歸 Agent；寫實對嘴維持瓶頸），§3.2、§3.3.1 同步。新增白板、音樂視覺化、照片配樂、軟體教學、動漫風 3D（VRM）、一般角色動作、科學模擬、產品展示、直式畫幅。C++ 列保留實測結論，業界 GPU 路線僅列為不同取捨。`a13e5bc5892b5d619495f800854621bc02fd02c6`→`e783f9b00e81930790055c35f163f5503c19f1fe`｜38,179 bytes。
+- `References/Media_Tool_Index.md` v1.9：第 1 節類型表移入製作方法 §2.1；新增 Motion Canvas、OpenTimelineIO、OBS（人工）、VRM 外掛、VRoid Studio（人工）、Mixamo（人工）、Rhubarb Lip Sync。既有 U 標記未動。`da6563f77cc448d8ac76df9070a8f602e7e0d82f`→`f4f9e35dc93af347dd11c8c589fb904bff500431`｜21,790 bytes。
+- `References/README.md` v1.6。`3a9e113cc32f4b139c59a38fae295bd8f4b2cfca`→`a05f3771eef964e06ac4acaf67982c146b8a96b5`｜3,833 bytes。
+
+**查證：** 2026-12-16 讀 Rhubarb Lip Sync README（口型、CLI、phonetic 模式）、Mixamo 官方 FAQ（免費、可商用、需 Adobe 帳號）、Remotion 對 Motion Canvas 的比較頁；其餘新增項目為候選（C），未實測。
+
+**驗收狀態：** 修訂者自審，未經獨立審查。

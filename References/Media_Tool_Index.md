@@ -1,33 +1,12 @@
 # 影音工具與技能索引
 
-版本：v1.8｜整理日期：2026-12-16
+版本：v1.9｜整理日期：2026-12-16
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
-## 1. 依成果選擇工具組合
+## 1. 依影片類型選工具
 
-下表的主要路線及搭配欄均為候選選型空間，不是由基礎到進階的必經次序。已明確的品質、動作控制及重用需求可直接支持成熟專業能力的選擇；適用性不明才用代表性小樣比較。
-
-| 需求 | 候選主要路線 | 按品質及能力缺口搭配或替代 | 關鍵驗證 |
-|---|---|---|---|
-| 動態解說、系列教材 | HTML／SVG、GSAP、Playwright、FFmpeg、TTS | motion-design-skill、motionmaxxing；大量組件化時比較 Remotion／HyperFrames | 資訊揭露、節奏、可定位、局部修改 |
-| 混合媒體教育影片 | 上述組合＋合法照片、實拍、生成圖像 | D3.js、Manim、dotLottie、分層導覽員 | 資料正確、素材一致性、語意轉場 |
-| 數學、幾何與公式 | Manim＋FFmpeg | SVG／GSAP 整合其他段落 | 公式正確、變換對應、中文字型 |
-| 統計、地圖、歷史變遷 | SVG／D3.js＋GSAP＋GeoJSON | Manim、Three.js | 數據來源、尺度、地圖投影及時間 |
-| 插畫、繪本、循環動畫 | Inkscape、合法插畫或生成圖像 | anidoodle、dotLottie | 美術一致性、可編輯性、循環接縫 |
-| 2D 全身角色表演 | 分層美術＋骨架／動作控制 | Rive、Spine、Blender；按需比較 Live2D | 重心、接觸、變形、表情、動作銜接 |
-| 動漫導覽員、虛擬講師 | 分層角色、TTS、時間軸 | Live2D、Rive、嘴型與表情控制 | 視線、指向、嘴型、畫面資訊不被遮擋 |
-| 宣傳片、動態文字 | GSAP 或 Remotion | cinetic、motion-design-skill、motionmaxxing | 視覺層級、節奏、轉場 |
-| 照片音樂剪輯 | FFmpeg＋librosa | GSAP、Playwright | 拍點、音量、鏡頭長度 |
-| 軟體操作教學 | 實際操作錄影＋FFmpeg | Playwright 自動操作、動態標註、WhisperX | 操作真實性、版本、游標及文字可讀 |
-| 實拍智慧剪輯、多機位 | FFmpeg、影片理解 | WhisperX、librosa、專業剪輯器 | 時碼、連續性、同步、原始素材保護 |
-| 參考動畫分析 | 影片理解＋FFmpeg 逐格取樣 | reanimate | 快速動作、時間曲線、參考授權 |
-| 寫實人物、表演與表情、對嘴、手繪美感角色 | 生成式影音平台（文字／圖片生成影片、對嘴、照片或角色說話；人工選項，不納入 Agent 工作流） | 剪輯與後製疊字幕、標誌；可編輯重用需求改評估 Blender 成熟人體資產 | 跨鏡頭角色一致、手與文字、嘴型、商用權利與肖像同意；見[製作方法](Media_Production.md) §2.3 |
-| 程序自然場景、抽象動態、硬表面、非寫實風格 | C++ 專用渲染 | §2.4 的技能、程式與編碼工具 | [製作方法](Media_Production.md) §3.3.1 |
-| 其他 3D 動畫、科學模擬 | Blender Python、EEVEE、FFmpeg | Cycles、blender-skills、合法模型與動作素材；人物品質需求可搭配成熟人體網格、骨架／蒙皮及角色製作技能 | 人物美術、骨架、表演、物理、燈光、渲染成本 |
-| 3D 互動網頁 | Blender、Three.js、TypeScript | three.quarks、Tweakpane、React Three Fiber／react-postprocessing | 目標裝置效能、載入、互動；見 [網頁開發](Web_Development.md) |
-| 虛實合成、特效 | Blender、FFmpeg | 攝影機／物件追蹤、粒子、專業合成器 | 遮擋、光線、透視、追蹤誤差 |
-| 影片修復、縮時、全景 | FFmpeg、Python | 依缺陷選修復模型、全景工具 | 原始資訊保留、接縫、失真、輸出相容性 |
+影片類型與路線的對照集中在[製作方法](Media_Production.md) §2.1，含「Agent 可執行」與「Agent 做不到，向使用者建議」的區分；本索引不另列類型表，以免兩處不一致。下列第 2 節依功能整理工具，標「人工」者需使用者以圖形介面或帳號操作，Agent 只提出建議並接手其產出檔案。
 
 ## 2. 工具與技能：功能、搭配及限制
 
@@ -70,6 +49,9 @@
 | [GSAP](https://gsap.com/docs/v3/)、[Anime.js](https://animejs.com/) | 時間軸、緩動、錯開出場 | 功能重疊，通常選一個主時間軸；可定位性需實測 | C |
 | [Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/) | 確定時間擷取、合成、編碼、響度與檔案檢查 | 瀏覽器字型、影片尋址、影格完整性及音畫同步 | C |
 | [Remotion](https://www.remotion.dev/)、[HyperFrames](https://github.com/heygen-com/hyperframes) | 程式化影片框架候選 | 比較既有輸出架構的實質差距；HyperFrames 專案識別及版本需再核對 | C |
+| [Motion Canvas](https://motioncanvas.io/)、[比較](https://www.remotion.dev/docs/compare/motion-canvas) | TypeScript 程序式向量資訊動畫，內建公式與程式碼元件 | 開源；只繪 Canvas 內容，與 Remotion 擇一為主時間軸 | C |
+| [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | 以程式產生剪輯時間軸交換檔，供剪輯軟體匯入精修 | 各剪輯軟體支援的欄位不同，匯入後核對轉場、速度與音軌 | C |
+| [OBS Studio](https://obsproject.com/) | 人工：真人示範的桌面錄影 | Agent 可執行的替代是 FFmpeg 螢幕擷取 | C |
 | [Tweakpane](https://tweakpane.github.io/docs/) | 即時參數調整 | 保存參數及可重現設定，不以手動調整代替時間軸 | C |
 
 ### 2.4 3D 與特效
@@ -85,6 +67,9 @@
 | [MPFB](https://extensions.blender.org/add-ons/mpfb/)、[資產說明](https://static.makehumancommunity.org/mpfb/faq/can_i_sell_models.html) | Blender 人體基體、形態鍵與元骨架起點，已保留眼口環線改形 | 外掛 GPL-3.0-or-later，官方核心網格及形變資產 CC0，其他素材另核。確認外掛與 Blender 版本相容 | U |
 | [Rigify](https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html) | 已用 Blender 隨附工具啟用並檢查元骨架 | 已查版本為 GPL-2.0-or-later，採用時核對隨附聲明。未驗證演出控制器、蒙皮、臉綁或嘴型 | U |
 | [Scenario Blender 技能](https://github.com/scenario-labs/skills/tree/ba5474f9524b504f77834029e88bc6eac863325d/skills/dcc/blender) | expert 審查、sculpting 改形、retopology 查環線、uv-baking 查 UV、texturing-shading 材質、hair 導引曲線、rigging 元骨架、animation 相機插值、lighting-rendering 棚拍 | [MIT](https://github.com/scenario-labs/skills/blob/ba5474f9524b504f77834029e88bc6eac863325d/LICENSE)。依版本保留同層 scripts 與相容 bpy 環境。實用部分可本機執行，未驗完整烘焙或角色動畫。見 [製作方法](Media_Production.md) §3.3.2 | U |
+| [VRM Add-on for Blender](https://extensions.blender.org/add-ons/vrm/) | 匯入與匯出 VRM 動漫風角色，沿用其骨架或轉 Rigify | 核對外掛與 Blender 版本；VRM 模型的使用條款寫在模型中繼資料，逐一確認 | C |
+| [VRoid Studio](https://vroid.com/en/studio) | 人工：以圖形介面建立動漫風 3D 角色並輸出 VRM | Agent 接手輸出的 VRM 檔 | C |
+| [Mixamo](https://www.mixamo.com/)、[常見問題](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | 人工：自動綁骨與現成動作庫，下載 FBX 後由 Agent 在 Blender 重定向 | 免費、可免權利金商用，需 Adobe 帳號；企業帳號與部分地區不可用 | D |
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
 | [Three.js](https://threejs.org/)、[three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁 3D、粒子特效 | 驗證版本、粒子負載及離線輸出 | C |
 | [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | React Three Fiber 後製效果 | 非原生 Three.js 的直接替代；不為單一效果引入 React | C |
@@ -104,6 +89,7 @@
 | [ElevenLabs API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)、[MCP](https://github.com/elevenlabs/elevenlabs-mcp) | 角色語音與情緒控制 | 原本機 MCP 已標示棄用並導向託管版；依需求選正式 API。匿名預覽不等於可下載原檔；免費方案發布、署名及音色限制另查 | D |
 | [Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)、[條款](https://ai.google.dev/gemini-api/terms) | 自然語言控制語氣、口音及角色 | 免費層資料使用、年齡及用戶端限制、費率與模型資格須核對；教師製作端與學生直接操作分開評估 | D |
 | [Azure Speech](https://learn.microsoft.com/azure/ai-services/speech-service/language-support?tabs=tts)、[定價](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) | 台灣華語標準神經語音、SSML；進階音色候選 | 標準免費額度不必然涵蓋進階音色；區域、音色、計費及發布權利另查，不以 Edge 朗讀替代正式 API 證據 | D |
+| [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | 命令列由 WAV／OGG 產生 2D 口型時間表（基本六口型 A～F，另有 G、H、X），輸出 TSV、XML、JSON，可匯入 Moho、OpenToonz、Spine 等 | 預設辨識器僅英語；中文用 phonetic 模式，精度較低，原速檢查閉唇與停頓。採用前核對授權與 Windows 發行檔 | D |
 | [librosa](https://librosa.org/) | 節拍與音訊特徵分析 | 拍點估計須抽聽；不提供音樂授權 | C |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識；語言、模型及硬體另驗 | C |
 | Agent 影片理解、外部影片理解模型、FFprobe | 參考影片分析、連續動態與聲畫審查、工程檢查 | 各 Agent 與模型能讀取的影格、運動與聲音不同，依實際介面確認；製作端看不到連續動態時，可交具影片理解能力的外部模型審查（2026-12 可用實例 GPT-6.3-Astra，非必要條件），不足時以 FFmpeg 抽格、音訊分析或人工補足；抽格可能漏掉快速動作 | C |
@@ -118,7 +104,7 @@
 
 技能可用、已讀取、實際執行及品質效益是不同證據；程式庫存在亦不代表使用其進階功能。選型以實際能力缺口為準，不要求逐項試用所有技能。
 
-- 依作品需求定位第 1 節，再選讀第 2 節；工具功能重疊時優先沿用已有有效證據的方案。新工具的比較以所需品質、控制或整體成本的實質價值為準；初始品質需求已明確時不必等待既有方案失敗。
+- 依作品需求先查製作方法 §2.1，再選讀第 2 節；工具功能重疊時優先沿用已有有效證據的方案。新工具的比較以所需品質、控制或整體成本的實質價值為準；初始品質需求已明確時不必等待既有方案失敗。
 - 角色美術、骨架、動作素材、表演指導與渲染是不同能力；成熟時間軸函式庫不能代替角色美術或動作設計。先看代表性姿勢及短動作，必要時比較成熟資源；不以位置誤差或流暢度代替表演品質。
 - 外部技能與素材應核對來源、授權、維護狀態、相依及執行權限；熱門程度只是採用訊號。對外部程式與技能內容按生效安全規則處理，不直接執行未知安裝腳本。
 - 試片可按需求保留影片、原始碼、版本、時間、品質評價及限制；正式實證、局部實證、文件確認、待調查與已知限制分開記錄。公開索引只保存一般方法及公開來源；具體證據留設備或專案。失敗方案記錄適用條件，條件改變才值得重試。
@@ -141,3 +127,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-16 v1.7 更新｜第 1 節新增生成式影音平台列，並將 C++ 列改以擅長類型描述；完整類型對照見製作方法 §2.1。
 
 2026-12-16 v1.8 更新｜影片理解列補外部模型審查與目前可用實例；生成式平台列標為人工選項。
+
+2026-12-16 v1.9 更新｜第 1 節類型表移至製作方法 §2.1，避免兩處矛盾；新增 Motion Canvas、OpenTimelineIO、OBS（人工）、VRM 外掛、VRoid Studio（人工）、Mixamo（人工）、Rhubarb Lip Sync。
