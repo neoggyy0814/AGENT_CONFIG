@@ -1,51 +1,79 @@
 # Claude Code 指令｜設計與修改脈絡
 
-> 版本：v1.0｜建立日期：2026-12-16（台灣時間）
+> 版本：v1.1｜最後更新：2026-12-16（台灣時間）
 > 性質：設計依據、對照、部署方式及驗收狀態。**不參與 Agent 執行，不構成第二套規則權威**；以 `Claude/` 內正式指令及使用者最新裁決為準。
 
 ## 一、文件與部署位置
 
 | 儲存庫檔案 | 角色 | 部署位置（Windows 以 `%USERPROFILE%` 為家目錄） |
 |---|---|---|
-| `Claude/CLAUDE.md` | 全域日常工作指令（英文執行） | `~/.claude/CLAUDE.md` |
-| `Claude/skills/project-starter/SKILL.md` | 專案啟動種子的 Claude Code 啟動器，只能手動呼叫 `/project-starter` | `~/.claude/skills/project-starter/SKILL.md` |
-| `Claude/skills/alignment-summary/SKILL.md` | 「整理對齊事項」，只能手動呼叫 `/alignment-summary` | `~/.claude/skills/alignment-summary/SKILL.md` |
+| `Claude/CLAUDE.md` | 全域常駐指令：原則、常駐防錯、技能觸發表、表達 | `~/.claude/CLAUDE.md` |
+| `Claude/skills/engineering-method/` | 專業方法選型、開發／目標環境、計畫（Codex 步驟 1） | `~/.claude/skills/engineering-method/` |
+| `Claude/skills/task-handoff/` | 任務交接紀錄、長期脈絡、產物規劃、核心文件職責（步驟 1 接續、步驟 2） | `~/.claude/skills/task-handoff/` |
+| `Claude/skills/verify-acceptance/` | 驗證、診斷、實際交付驗證、驗收標記（步驟 3） | `~/.claude/skills/verify-acceptance/` |
+| `Claude/skills/formal-delivery/` | 交付單元、正式位置、版本與回復、紀錄、回報、外部審查（步驟 4） | `~/.claude/skills/formal-delivery/` |
+| `Claude/skills/retention-cleanup/` | 保留與清理（步驟 5） | `~/.claude/skills/retention-cleanup/` |
+| `Claude/skills/project-starter/` | 專案啟動種子的啟動器，只能手動 `/project-starter` | `~/.claude/skills/project-starter/` |
+| `Claude/skills/alignment-summary/` | 「整理對齊事項」，只能手動 `/alignment-summary` | `~/.claude/skills/alignment-summary/` |
 | `Claude/CLAUDE_修改脈絡.md` | 本檔，不部署 | — |
 
-部署方式：把上表檔案複製到對應位置（若 `~/.claude/CLAUDE.md` 已有內容，先比對再合併，不直接覆蓋）。重新開啟 Claude Code 後以 `/memory` 確認使用者層級記憶已載入，以 `/skills` 或輸入 `/` 確認兩個技能出現。若設定了 `CLAUDE_CONFIG_DIR`，改放該目錄。
+部署：整個 `Claude/skills/` 底下各資料夾複製到 `~/.claude/skills/`，`CLAUDE.md` 複製到 `~/.claude/CLAUDE.md`（已有內容先比對再合併）。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。重開 Claude Code 後以 `/memory` 確認記憶載入，輸入 `/` 或 `/skills` 確認七個技能出現。設定了 `CLAUDE_CONFIG_DIR` 則改放該目錄。
 
-## 二、底本與改寫範圍
+## 二、底本與依據
 
 - 執行內容底本：`CODEX/AGENTS.md` v3.2（提交 `373fade` 時的 main）、`個人版自訂指令.txt` v2.0、`CODEX/Project_Starter_Seed.md` v3.2。
-- 設計依據：`CODEX/AGENT_CONTEXT.md`（v3.2 修訂脈絡）、`自訂指令_修改脈絡.md`、`LLM通用指令設計憲法.md` 的職責分離與五維檢視。
-- 平台依據（2026-12-16 實際查閱）：Claude Code 官方文件〈How Claude remembers your project〉（https://code.claude.com/docs/en/memory）與〈Skills〉（https://code.claude.com/docs/en/skills）。採用的要點：
-  - 使用者層級 `~/.claude/CLAUDE.md` 每次啟動載入；各層 CLAUDE.md 為串接而非覆寫；建議單檔 200 行以內，越精確簡潔遵循越一致；CLAUDE.md 屬情境而非強制設定，需強制時改用 hooks 或權限設定。
-  - 專案沒有 `CLAUDE.md`／`CLAUDE.local.md` 時，Claude Code 直接讀取 `AGENTS.md`（需 v2.1.277 以上）；有 `CLAUDE.md` 時只讀 CLAUDE.md，除非以 `@AGENTS.md` 匯入。使用者層級 `~/.claude/CLAUDE.md` 不影響此判斷。
-  - 技能內容只在呼叫時載入；`disable-model-invocation: true` 可限定手動呼叫。
-- 未改寫：`CODEX/dot.md`、`CODEX/Codex_Cloud.md`（各有專屬平台職責，使用者本次未要求）；`AGENTS_CN.md` 為 Codex 中文對照，本次未另建 Claude 中文對照（見第四節）。
+- 設計依據：`CODEX/AGENT_CONTEXT.md`、`自訂指令_修改脈絡.md`、`LLM通用指令設計憲法.md`（職責分層、單一定義、五維檢視）。
+- 平台依據（2026-12-16 實際查閱）：Claude Code 官方文件〈How Claude remembers your project〉（https://code.claude.com/docs/en/memory）與〈Skills〉（https://code.claude.com/docs/en/skills）：
+  - `~/.claude/CLAUDE.md` 每次啟動完整載入；各層串接不覆寫；建議單檔 200 行以內，較長會耗上下文並降低遵循；`@` 匯入不減少上下文成本。官方建議多步驟程序或只在特定情境適用的內容移到技能。
+  - 技能平時只載入名稱與描述，呼叫後才載入正文並留在對話中；描述決定 Claude 何時自動使用；`disable-model-invocation: true` 限定手動呼叫。
+  - 專案沒有 `CLAUDE.md`／`CLAUDE.local.md` 時直接讀 `AGENTS.md`（v2.1.277 以上）；有 `CLAUDE.md` 時須以 `@AGENTS.md` 匯入。
+- 未改寫：`CODEX/dot.md`、`CODEX/Codex_Cloud.md`（各有專屬平台職責，本次未要求）。
 
-## 三、主要對照與取捨
+## 三、主要對照與取捨（v1.0）
 
 | 議題 | Codex 原規則 | Claude Code 版處理及理由 |
 |---|---|---|
-| 個人版自訂指令 | 在 claude.ai 另行設定 | 語言、隱私、分析、查證、自主決策、表達併入原則 1、2、4、5、7 及第三章；與 Codex 原則重疊者合併成單一定義，避免同一規則兩處表述（憲法原則三）。 |
-| 全域篇幅 | 32,147 bytes | 約 24.5 KB。官方建議精簡，因此合併重疊句、刪除平台不適用語句，但保留授權、測試完整性、版本、交付、清理等防錯條文的判準，不改變其實質。 |
-| 專案規則檔 | `AGENTS.md` | 沿用 `AGENTS.md` 作為 Codex 與 Claude 共用的唯一專案規則；只有需要 Claude 專屬規則時才建 `CLAUDE.md`，且必須先 `@AGENTS.md`，避免 CLAUDE.md 存在時 AGENTS.md 不再被讀。現有 VIDEO_STUFF 等專案無須新增檔案。 |
-| 啟動種子 | 附件或指定正式文件，一次性 | 包成手動技能 `/project-starter`，正文只負責載入正式種子及 Codex→Claude Code 名詞對照，不複製 49 KB 種子內容，種子仍是唯一權威。 |
-| 設備指南 | `CODEX_HOME` 的 `SHARED_ENVIRONMENT.md` | 先找 `~/.claude/SHARED_ENVIRONMENT.md`，沒有再讀 `~/.codex/SHARED_ENVIRONMENT.md`，同機共用一份設備指南。 |
-| 權限 | 平台權限與確認 | 明定 Claude Code 權限提示只是下限，核准單次工具呼叫不擴大任務授權。 |
-| 接續與壓縮 | 額度中斷、重啟、上下文壓縮後讀交接紀錄 | 加入 `/compact` 與自動壓縮；明定工作階段待辦清單與 auto memory 不能取代 README 指向的交接紀錄。 |
-| 外部獨立審查 | 交付時提議 Claude 審查 | 改為提議由 Codex 或不共享本工作階段脈絡的另一個 Claude 對話審查；同工作階段的子代理不算獨立審查。 |
-| Git | 未經核准不提交、加標籤、發布 | 保留，並承認雲端工作階段的平台指令可能要求推送分支；強制推送、重設、改寫共用歷史仍需明確核准。 |
-| 整理對齊事項 | claude.ai 觸發詞 | 改為手動技能 `/alignment-summary`，可帶「含歷史」參數；不寫入記憶或專案紀錄。 |
+| 個人版自訂指令 | 在 claude.ai 另行設定 | 語言、隱私、分析、查證、自主決策、表達併入原則 1、2、4、5、7 及第四章；與 Codex 原則重疊者合併為單一定義（憲法原則三）。 |
+| 專案規則檔 | `AGENTS.md` | 沿用 `AGENTS.md` 作為 Codex 與 Claude 共用的唯一專案規則；只有需要 Claude 專屬規則才建 `CLAUDE.md` 並先 `@AGENTS.md`。現有 VIDEO_STUFF 等專案無須新增檔案。 |
+| 啟動種子 | 附件或指定正式文件，一次性 | 手動技能 `/project-starter` 只載入正式種子並做名詞對照，不複製種子，種子仍是唯一權威；種子 0.4 的「有效全域」對應 `CLAUDE.md` 加五個流程技能。 |
+| 設備指南 | `CODEX_HOME` 的 `SHARED_ENVIRONMENT.md` | 先找 `~/.claude/`，沒有再讀 `~/.codex/`，同機共用一份。 |
+| 權限 | 平台權限與確認 | Claude Code 權限提示只是下限，核准單次工具呼叫不擴大任務授權。 |
+| 接續與壓縮 | 中斷、重啟、上下文壓縮後讀交接紀錄 | 加入 `/compact` 與自動壓縮；待辦清單與 auto memory 不取代交接紀錄。 |
+| 外部獨立審查 | 交付時提議 Claude 審查 | 改為提議 Codex 或不共享本工作階段脈絡的另一個 Claude 對話；同工作階段子代理不算獨立。 |
+| Git | 未經核准不提交、加標籤、發布 | 保留；承認雲端工作階段的平台指令可能要求推送分支；強制推送、重設、改寫共用歷史仍需明確核准。 |
+| 整理對齊事項 | claude.ai 觸發詞 | 手動技能 `/alignment-summary`，可帶「含歷史」；不寫入記憶或專案紀錄。 |
 
-## 四、待使用者裁決或觀察事項
+## 四、v1.1｜拆分為常駐核心＋流程技能（2026-12-16）
 
-- **中文對照**：沿用 Codex 已裁決的「英文執行、中文對照」原則撰寫英文執行檔；是否需要 `CLAUDE_CN.md` 對照版由使用者決定，新增後須與英文版同步維護。
-- **版本號**：Claude 版為新文件，定 v1.0；與 Codex v3.2 版號獨立，日後依 Codex 修訂同步時於本檔記錄對應底本。
-- **同步維護**：Codex 全域或種子修訂時，須核對本檔第三節對照是否仍成立。種子由技能直接讀取正式來源，原則上自動跟進；全域原則為改寫後的獨立文字，需人工同步。
+**使用者裁決：** v1.0 的 `CLAUDE.md` 約 24.5 KB，使用者表示 Codex 全域指令本已過大、希望逐步拆成技能；授權本次只更動 `Claude/CLAUDE.md` 及其所屬技能，`CODEX/` 等其他檔案不動，並要求拆分時尊重既有歷史決策。
 
-## 五、驗收狀態
+**與歷史決策的關係：**
 
-- 修訂者自審（非獨立驗收）：依憲法五維檢視——職責：全域、種子、技能、脈絡分層，種子不重述；一致性：授權、版本、清理條文與 Codex v3.2 判準一致；覆蓋：Codex 五個原則與五個步驟、個人版各節均有對應或明列未改寫原因；可理解性：平台名詞已對照；外部穩定性：不綁特定模型，平台行為以 2026-12-16 官方文件為據。
-- 未驗證：實際部署後的載入（`/memory`）、技能呼叫、行為遵循及與專案 `AGENTS.md` 併用的實測；尚無外部獨立審查。
+| 歷史決策（出處） | 本次處理 |
+|---|---|
+| E6「全面技能化暫不推進」、「知識模組化、按需讀取，不改成全面技能調度」（AGENT_CONTEXT 5.5、5.6，2026-12-14） | 該裁決針對 Codex 全域且當時暫緩，未否定技能化方向。本次是使用者對 Claude 版的新裁決，Codex 全域維持原狀；E6 在 Codex 側的狀態不變。拆分只按既有五步驟邊界切出程序，不新增技能調度、固定階段或中介層。 |
+| 2.3 P1：全域約 28.8 KB 時「暫不拆分、不調容量」（2026-12-06） | 該判斷基於 Codex 的容量與載入機制；Claude Code 官方明確建議 CLAUDE.md 精簡並將程序移入技能，且使用者本次明確要求拆分。 |
+| 2.2「合併條文，但不合併掉功能；保留各項工作的觸發條件與執行方向」；2.5「文件職責和工作流程不為減字而弱化」 | 技能內容沿用 Codex v3.2 原條文的判準（多數比 v1.0 濃縮版更完整，例如外審的差異優先與複驗方式、版本同版修正例外、交接紀錄取代規則）；每個技能附明確觸發條件，`CLAUDE.md` 第三章另列觸發表。 |
+| 2.7 取消獨立結案；步驟 5 只管清理；正式紀錄與回報歸步驟 4 | 技能邊界照此切分：`formal-delivery` 含紀錄、交接核對及回報，`retention-cleanup` 只管保留與清理。 |
+| 2.5 取消種子日常備援；種子自含初始化判準 | 種子技能只做載入與對照；日常規則仍由全域（核心＋流程技能）負責，不由種子補。 |
+| 3.2 不增固定關卡、另一套任務清單或全面評測 | 技能不新增步驟；觸發表只是載入提示，不是核准點。 |
+| 原則 5 權責順序、憲法原則三單一定義 | 五個流程技能明定為全域指令的一部分（原則 8），與 `CLAUDE.md` 同一權責層；各規則只在一處正式定義，其他位置只引用。 |
+
+**效力與觸發時機的改變（須知）：**
+
+- 常駐不變：語言、隱私、授權、證據與權威、事實查證、最小充分、自主決策、衝突處理、週期與根目錄、脈絡分類、執行、表達。
+- 移入技能但核心保留常駐短句：測試完整性、不推定使用者驗收、Git／對外操作限制、未經授權不刪移覆寫。這些是失誤代價高、可能在任何時刻發生的防錯規則，因此正式定義留在核心，技能只引用。
+- 由常駐改為按需載入：步驟 1 專業方法與環境、步驟 2 交接與文件、步驟 3 驗證細節、步驟 4 交付與版本、步驟 5 清理細節。風險是 Claude 未判斷到觸發而沒載入技能；緩解方式為技能描述寫明觸發情境、`CLAUDE.md` 第三章觸發表常駐、核心保留上述防錯短句。實際載入率未實測，若發現漏載，優先調整描述或把該條移回核心，不另建強制機制。
+- 篇幅：`CLAUDE.md` 24.5 KB → 約 12.5 KB；流程技能合計約 24 KB，只在觸發時載入。
+
+## 五、待使用者裁決或觀察事項
+
+- **中文對照**：沿用「英文執行、中文對照」原則撰寫英文執行檔；是否需要中文對照版由使用者決定，新增後須同步維護。
+- **版本號**：Claude 版與 Codex 版號獨立；v1.0 首版，v1.1 為同日結構拆分（未改規則判準）。
+- **同步維護**：Codex 全域或種子修訂時，核對本檔第三、四節對照是否仍成立。種子技能直接讀正式來源；核心與流程技能為改寫文字，需人工同步。
+- **觀察**：技能自動載入是否在對應時機發生；如需更強保證，可再討論 hooks 等機制，目前不採用。
+
+## 六、驗收狀態
+
+- 修訂者自審（非獨立驗收）：以關鍵詞比對確認 v1.0 各條款均在核心或技能中有落點；五維——職責：核心＝原則與常駐防錯、技能＝步驟程序、種子技能＝載入器；一致性：防錯規則單一定義在核心，技能引用；覆蓋：Codex 五原則、五步驟及個人版各節皆有對應；可理解性：每個技能有觸發描述與來源步驟；外部穩定性：不綁特定模型，平台行為依 2026-12-16 官方文件。技能 frontmatter 以 YAML 解析通過。
+- 未驗證：部署後載入（`/memory`、`/skills`）、技能自動觸發率、行為遵循及與專案 `AGENTS.md` 併用；尚無外部獨立審查。
