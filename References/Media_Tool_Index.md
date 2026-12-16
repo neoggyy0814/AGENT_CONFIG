@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.4｜整理日期：2026-12-16
+版本：v1.5｜整理日期：2026-12-16
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。
 
@@ -81,6 +81,9 @@
 | [Zero Likes](https://github.com/simonw/zero-likes) | CPU 分層、預製字幕狀態、指定格及 RGB24 串流案例 | Linux、Bash、GCC、OpenMP、FFmpeg。未重跑。未確認整包程式與各素材的重用授權，僅參考方法 | D |
 | [pbrt-v4](https://github.com/mmp/pbrt-v4) | [C++ 光追及 CPU／GPU 架構](https://www.pbr-book.org/4ed/Introduction/pbrt_System_Overview)，供後續研究 | 程式 Apache-2.0，場景另查。GPU 要求相容後端，未建置或測速 | D |
 | [FFmpeg rawvideo](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) | 接收逐格像素，尺寸、格式與幀率由外部提供 | 已用 RGB24 管線。跨平台注意二進位模式，[授權依建置及連結元件](https://ffmpeg.org/legal.html)核對 | U |
+| [MPFB](https://extensions.blender.org/add-ons/mpfb/)、[資產說明](https://static.makehumancommunity.org/mpfb/faq/can_i_sell_models.html) | Blender 人體基體、形態鍵與元骨架起點，已保留眼口環線改形 | 外掛 GPL-3.0-or-later，官方核心網格及形變資產 CC0，其他素材另核。確認外掛與 Blender 版本相容 | U |
+| [Rigify](https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html) | 已用 Blender 隨附工具啟用並檢查元骨架 | 已查版本為 GPL-2.0-or-later，採用時核對隨附聲明。未驗證演出控制器、蒙皮、臉綁或嘴型 | U |
+| [Scenario Blender 技能](https://github.com/scenario-labs/skills/tree/ba5474f9524b504f77834029e88bc6eac863325d/skills/dcc/blender) | expert 審查、sculpting 改形、retopology 查環線、uv-baking 查 UV、texturing-shading 材質、hair 導引曲線、rigging 元骨架、animation 相機插值、lighting-rendering 棚拍 | [MIT](https://github.com/scenario-labs/skills/blob/ba5474f9524b504f77834029e88bc6eac863325d/LICENSE)。依版本保留同層 scripts 與相容 bpy 環境。實用部分可本機執行，未驗完整烘焙或角色動畫。見 [製作方法](Media_Production.md) §3.3.2 | U |
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
 | [Three.js](https://threejs.org/)、[three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁 3D、粒子特效 | 驗證版本、粒子負載及離線輸出 | C |
 | [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | React Three Fiber 後製效果 | 非原生 Three.js 的直接替代；不為單一效果引入 React | C |
@@ -90,6 +93,7 @@
 
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
+| [PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md)、[注音前端](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/scripts/frontend_bopomofo.py) | v2.1 Bowen，ONNX Runtime CPU 以人工校對注音離線試句。核對空韻、聲調、blank 與短停符號 | 模型卡列 Apache-2.0，依說明標示 AI 合成，音色來源與發行權另核。未驗任意文本離線轉音、跨平台一致性或長篇表演 | U |
 | [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選 | Edge 服務使用與發布權利另查；MMS 模型授權及腔口、發音需驗證 | C |
 | [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3 | 官方模型 Apache 2.0；文件估約 8 GB 顯存，主權重與 VAE 合計約 4.96 GB，另計相依。示範站回傳 48 kHz 單聲道 MP3，後端版本及種子未必公開；台灣腔、固定講者、離線品質與速度須各自驗證 | D |
 | [audio.cpp](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic)、[語音文件](https://github.com/0xShug0/audio.cpp/blob/v0.9.8-mr3-acemusic/docs/tts.md#voxcpm2)、[GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | 第三方 VoxCPM2 CPU 量化候選；該版有 Windows x64 可攜發行檔，Q8_0 約 2.96 GB | 配對引擎與轉換格式、核對雜湊及授權；不混用不同轉換器權重。未證明離線音質、速度或峰值記憶體 | D |
@@ -128,3 +132,5 @@
 2026-12-15 語音候選更新：新增 D 標記依同稿試音及移植報告所載公開原始文件查閱紀錄；編修者未獨立重查全部原文。公開示範取檔經局部實證，但正式帳號 API、完整本機模型及 CPU 量化路線未實測。個人評分、設備數據及原始音檔留專案，不納入公開索引。服務條件以採用時核對為準。
 
 2026-12-16 v1.4 更新｜新增 U 與專用渲染資源。案例文件查閱、局部改編與完整重跑分開標示。
+
+2026-12-16 v1.5 更新｜補入人體建模、元骨架、專業技能與離線試句的局部使用證據。
