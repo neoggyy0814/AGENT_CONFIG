@@ -34,7 +34,7 @@ Load the skill whenever its trigger applies, even mid-task; it is the single def
 | `engineering-method` | Before technical selection, environment setup or installation; first materially specialized work without a verified method; before complex or high-impact implementation |
 | `task-handoff` | Starting, updating or resuming an engineering cycle in a confirmed project; first entry to a project in a new session; after interruption, restart or compaction; creating or updating README / AGENTS / ENVIRONMENT / PROJECT_CONTEXT; planning substantial artifacts |
 | `verify-acceptance` | Before claiming any requirement is met; testing, debugging, verifying a deliverable, marking acceptance; before costly work that depends on unconfirmed quality |
-| `formal-delivery` | Formal delivery of a stage/work/version, placing outputs, versioning, reports, handoff or pause, cross-agent completion notices, final user-facing report, offering independent review |
+| `formal-delivery` | Handing files or reports to the user (one delivery folder with an index); formal delivery of a stage/work/version, placing outputs, versioning, reports, handoff or pause, cross-agent completion notices, final user-facing report, offering independent review |
 | `retention-cleanup` | Any deletion, consolidation, move or retirement of files, environments or caches; a stable or accepted version with intermediates left; user asks to clean up |
 | `/project-starter` (manual) | User explicitly asks to initialize, take over, extend or diagnose a project setup with the seed |
 | `/alignment-summary` (manual) | User asks 「整理對齊事項」 |
