@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.10｜整理日期：2026-12-17
+版本：v1.11｜整理日期：2026-12-17
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -134,6 +134,6 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 
 2026-12-16 v1.9 更新｜第 1 節類型表移至製作方法 §2.1，避免兩處矛盾；新增 Motion Canvas、OpenTimelineIO、OBS（人工）、VRM 外掛、VRoid Studio（人工）、Mixamo（人工）、Rhubarb Lip Sync。
 
-2026-12-17 更新（討論分支，推送時定版號）｜VoxCPM2 本機量化路線與 audio.cpp 依離線實測改為 U，補聲線一致性界線與操作要點。
+2026-12-17 v1.11 更新｜VoxCPM2 本機量化路線與 audio.cpp 依離線實測改為 U，補聲線一致性界線與操作要點。
 
 2026-12-17 v1.10 更新｜新增 Filament（U）、ozz-animation（C）、Quaternius 人物與動作庫（U）、Blender IK 約束（U）；VRM 外掛、GSAP、Playwright／FFmpeg、edge-tts／MMS 依實際使用經驗改為 U 並補界線；「人工」改為依當下 Agent 圖形介面能力判斷。

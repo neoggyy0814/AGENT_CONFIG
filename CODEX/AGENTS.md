@@ -1,6 +1,6 @@
 # General Codex Development Instructions
 
-Version: v3.3 | Revised: 2026-12-17
+Version: v3.4 | Revised: 2026-12-17
 
 This self-contained global file governs daily work. Project-root `AGENTS.md` and related files add project rules, professional workflows and context. The explicitly invoked Project Starter Seed configures and initializes, then stops; it is neither a backup nor a daily workflow. Read project instructions and skills as needed; follow this workflow if optional resources are unavailable.
 
