@@ -85,8 +85,8 @@
 |---|---|---|---|
 | [PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md)、[注音前端](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/scripts/frontend_bopomofo.py) | v2.1 Bowen，ONNX Runtime CPU 以人工校對注音離線試句。核對空韻、聲調、blank 與短停符號 | 模型卡列 Apache-2.0，依說明標示 AI 合成，音色來源與發行權另核。未驗任意文本離線轉音、跨平台一致性或長篇表演 | U |
 | [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選。edge-tts 已用於華語旁白與詞界字幕時碼；MMS nan 已在 CPU 試作台語旁白 | Edge 需連線，服務使用與發布權利另查；句界可能互疊數十毫秒，可改逐句獨立合成並依波形修首尾。MMS 為 CC BY-NC 4.0（限非商業），字音、停頓與腔口須人工校音 | U |
-| [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3 | 官方模型 Apache 2.0；文件估約 8 GB 顯存，主權重與 VAE 合計約 4.96 GB，另計相依。示範站回傳 48 kHz 單聲道 MP3，後端版本及種子未必公開；台灣腔、固定講者、離線品質與速度須各自驗證 | D |
-| [audio.cpp](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic)、[語音文件](https://github.com/0xShug0/audio.cpp/blob/v0.9.8-mr3-acemusic/docs/tts.md#voxcpm2)、[GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | 第三方 VoxCPM2 CPU 量化候選；該版有 Windows x64 可攜發行檔，Q8_0 約 2.96 GB | 配對引擎與轉換格式、核對雜湊及授權；不混用不同轉換器權重。未證明離線音質、速度或峰值記憶體 | D |
+| [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3。已經下列 audio.cpp 量化版離線生成台灣華語旁白與多角色台詞，代表段經人工試聽通過 | 官方模型 Apache 2.0；官方 GPU 路線文件估約 8 GB 顯存，未實測。文字描述＋固定 seed 只保證同句重現，換句聲線會漂移；固定參考音較穩但不保證跨句同一人；量化版音質需另聽（製作方法 §3.4.1、§3.4.2） | U（量化本機路線）／D（官方完整模型、示範站） |
+| [audio.cpp](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic)、[語音文件](https://github.com/0xShug0/audio.cpp/blob/v0.9.8-mr3-acemusic/docs/tts.md#voxcpm2)、[GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | 第三方 VoxCPM2 CPU 量化推論；該版 Windows x64 可攜發行檔搭配 Q8_0（約 2.96 GB）已在無獨顯的 16 GB 桌機離線實測：耗時約為成品音長 2～4 倍、峰值工作集約 6～7 GB、同 seed 同參數逐樣本可重現、約 6 執行緒後幾乎不再加速 | 配對引擎與轉換格式、核對雜湊及授權；不混用不同轉換器權重。中文講稿用 UTF-8 JSON 批次，段落 ID 用 ASCII；最佳化 CPU 實作不一定在 Windows 發行版。長段連續旁白、跨機逐樣本重現未驗證；升級時以同一基準句比對雜湊與速度 | U |
 | [VoxCPM2.cpp](https://github.com/DongyuAI/VoxCPM2.cpp) | 另一 GGUF 推論候選 | 初步支援，Windows 編譯及量化品質另驗；不假定與 audio.cpp 相容 | D |
 | [BlueMagpie-TTS V2](https://github.com/OpenFormosa/BlueMagpie-TTS-v2)、[模型卡](https://huggingface.co/OpenFormosa/BlueMagpie-TTS-v2)、[試音](https://tts.openformosa.com/) | 台灣華語／台語、聲音描述、[讀音與時長標記](https://github.com/OpenFormosa/BlueMagpie-TTS-v2/blob/main/docs/markup.md)；官網可下載 PCM WAV | V2 Apache 2.0，權重須登入同意使用政策，與免登入試音分開；保留浮水印及 AI 標示，第三方元件另查。官方 Linux 路線約 6 GB 顯存，模型與 Barbet 約 4.9 GB；Windows 原生相依待驗。區段時長不等於整檔時長 | D |
 | [雅婷 TTS](https://developer.yating.tw/)、[價格](https://developer.yating.tw/pricing) | 台灣華語及台語商業 REST API | 試用點數、音色、計費及發布權利依帳號與現行條款；公開試聽不等於免費 API | D |
@@ -133,5 +133,7 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-16 v1.8 更新｜影片理解列補外部模型審查與目前可用實例；生成式平台列標為人工選項。
 
 2026-12-16 v1.9 更新｜第 1 節類型表移至製作方法 §2.1，避免兩處矛盾；新增 Motion Canvas、OpenTimelineIO、OBS（人工）、VRM 外掛、VRoid Studio（人工）、Mixamo（人工）、Rhubarb Lip Sync。
+
+2026-12-17 更新（討論分支，推送時定版號）｜VoxCPM2 本機量化路線與 audio.cpp 依離線實測改為 U，補聲線一致性界線與操作要點。
 
 2026-12-17 v1.10 更新｜新增 Filament（U）、ozz-animation（C）、Quaternius 人物與動作庫（U）、Blender IK 約束（U）；VRM 外掛、GSAP、Playwright／FFmpeg、edge-tts／MMS 依實際使用經驗改為 U 並補界線；「人工」改為依當下 Agent 圖形介面能力判斷。

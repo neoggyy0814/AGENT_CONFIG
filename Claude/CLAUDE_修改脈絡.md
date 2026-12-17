@@ -108,3 +108,11 @@
 **修改：** `formal-delivery` 新增「Single delivery location」（與 Codex 步驟 4 同文），描述擴大為「交給使用者檔案或報告時」也載入；`CLAUDE.md` 技能觸發表 `formal-delivery` 列同步。條文只定義在技能，核心不重述。
 
 **驗收狀態：** 修訂者自審，未經獨立審查；技能觸發率尚未實測。
+
+## 十、感知審查分工與跨 Agent 接續（2026-12-17，討論分支，未升版）
+
+**起因與裁決：** 見 `CODEX/AGENT_CONTEXT.md` 5.19。
+
+**修改：** `verify-acceptance` 新增「Perceptual review」（與 Codex 步驟 3 同文）；`task-handoff`「Entry and resumption」補其他 Agent 或工作階段接續時沿用同一套工具、指引、設定與成果位置，不重研究或推翻有效成果；`formal-delivery`「Formal records」補使用者裁決、模型判斷、工程證據與未確認事項分開標示。三項既有觸發條件已涵蓋，`CLAUDE.md` 核心不重述、不改觸發表。
+
+**驗收狀態：** 修訂者自審，未經獨立審查；技能遵循情形尚未實測。
