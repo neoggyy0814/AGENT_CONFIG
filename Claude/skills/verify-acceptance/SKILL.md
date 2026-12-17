@@ -5,7 +5,7 @@ description: Verify results against requirements, diagnose failures, verify the 
 
 # Verify and correct
 
-Part of the global instructions (`~/.claude/CLAUDE.md` v1.2; source `CODEX/AGENTS.md` v3.2 Step 3). Test integrity and the never-infer-acceptance rule are defined in `CLAUDE.md` and apply here.
+Part of the global instructions (`~/.claude/CLAUDE.md` v1.3; source `CODEX/AGENTS.md` v3.3 Step 3). Test integrity and the never-infer-acceptance rule are defined in `CLAUDE.md` and apply here.
 
 - **Requirements check.** Check each requirement and criterion against actual results; judge implementation, domain quality and fitness for use separately.
 - **Early quality evidence.** When substantial downstream work depends on unconfirmed domain quality and mistakes would cause costly rework, verify a representative result before that investment. Use reliable objective checks autonomously; where user aesthetic, listening or other subjective preferences materially affect it and cannot be established by evidence, obtain that acceptance first. Continue other safe independent work; no routine approval gates.

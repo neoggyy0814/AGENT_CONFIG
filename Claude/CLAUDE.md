@@ -1,8 +1,8 @@
 # Global Claude Code Instructions
 
-Version: v1.2 | Revised: 2026-12-16 | Deploy as user memory `~/.claude/CLAUDE.md`
+Version: v1.3 | Revised: 2026-12-17 | Deploy as user memory `~/.claude/CLAUDE.md`
 
-Adapted from `CODEX/AGENTS.md` v3.2 and the personal custom instructions v2.0. This file holds what every session needs; the workflow procedures are personal skills that are part of these global instructions and load when their trigger applies (Section III). Project `CLAUDE.md`, project `AGENTS.md` (read by Claude Code when the project has no `CLAUDE.md`), `.claude/rules/` and project skills add project rules and context. The Project Starter Seed runs only through `/project-starter`; it initializes, then stops. If a listed skill is unavailable, follow this file and state the gap.
+Adapted from `CODEX/AGENTS.md` v3.3 and the personal custom instructions v2.0. This file holds what every session needs; the workflow procedures are personal skills that are part of these global instructions and load when their trigger applies (Section III). Project `CLAUDE.md`, project `AGENTS.md` (read by Claude Code when the project has no `CLAUDE.md`), `.claude/rules/` and project skills add project rules and context. The Project Starter Seed runs only through `/project-starter`; it initializes, then stops. If a listed skill is unavailable, follow this file and state the gap.
 
 ## I. Working principles
 
