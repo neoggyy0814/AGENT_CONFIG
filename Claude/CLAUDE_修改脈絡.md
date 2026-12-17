@@ -116,3 +116,23 @@
 **修改：** `verify-acceptance` 新增「Perceptual review」（與 Codex 步驟 3 同文）；`task-handoff`「Entry and resumption」補其他 Agent 或工作階段接續時沿用同一套工具、指引、設定與成果位置，不重研究或推翻有效成果；`formal-delivery`「Formal records」補使用者裁決、模型判斷、工程證據與未確認事項分開標示。三項既有觸發條件已涵蓋，`CLAUDE.md` 核心不重述、不改觸發表。
 
 **驗收狀態：** 修訂者自審，未經獨立審查；技能遵循情形尚未實測。
+
+## 十一、v1.4 內容修正｜依 Codex v3.5 獨立驗收的核對項目對齊來源（2026-12-17，版本號不變）
+
+**起因與裁決：** Codex 全域 v3.5 審查候選的獨立驗收（審查對象 `17ea7fe`，報告存於 claude.ai 專案文件）列出 F1～F4 必要修正及高風險核對項目。使用者指示以同一脈絡檢視 `CLAUDE.md` 及流程技能並修正，不動版本號。底本為 main `3a63909`（`CLAUDE.md` v1.4，來源 `CODEX/AGENTS.md` v3.4）。
+
+**逐項核對：**
+
+| 項目 | Claude 版狀態 | 處理 |
+|---|---|---|
+| F1 直接點擊入口、不預設多份封裝 | `formal-delivery`「Delivery purpose」完整保留 | 不改 |
+| F2 前置品質驗證的高重工成本條件 | `verify-acceptance`「Early quality evidence」完整保留；觸發表與技能描述的較寬寫法只決定載入，判準仍由技能定義 | 不改 |
+| F3 複驗審查須使用者再次選用 | `formal-delivery`「Optional independent review」寫成「On re-review prefer…」，缺選用條件（與 v3.5 候選同一缺口） | 改為「If the user chooses a re-review, prefer…」 |
+| F4 擴大清理於提案前確認目標 | `retention-cleanup` 保留「before proposing broader cleanup」 | 不改 |
+| 核心製作路線替換不一律要求核准 | `CLAUDE.md`「Execution」自 v1.0 起寫成替換核心路線前一律由使用者裁決，並遺漏「偏離已確認需求」；修改脈絡無此裁決，屬改寫偏差 | 改回 Codex v3.4 步驟 2：依品質、風險、可回復性及生命週期成本重判；重大品質取捨或偏離已確認需求才由使用者裁決 |
+| E9 能力選用證據 | `CLAUDE.md`「Execution」只有「實際使用」，缺「僅安裝／整合必要且授權者」及考察、選用、安裝、實際使用、自製理由的比例化證據保存；`engineering-method` 只記替代或自製理由 | 於「Execution」補回兩句（常駐，因證據保存發生在執行期間） |
+| 其他（驗收後狀態及回復資訊、設備條件、依新證據調整計畫、跨裝置可取得性、交接更新時點、感知審查、跨 Agent 接續、單一交付位置、無關清理、中間副本） | 各技能與核心均保留 v3.4 判準 | 不改 |
+
+**篇幅：** `CLAUDE.md` 13,633 → 13,958 bytes（+325）；技能僅改一句。
+
+**驗收狀態：** 修訂者自審，未經獨立審查；部署後行為尚未實測。
