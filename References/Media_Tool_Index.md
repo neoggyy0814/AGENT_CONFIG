@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.9｜整理日期：2026-12-16
+版本：v1.10｜整理日期：2026-12-17
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -46,8 +46,8 @@
 |---|---|---|---|
 | [Manim](https://github.com/ManimCommunity/manim) | 公式、幾何、圖表及精確變換；可獨立渲染後合成 | 字型、LaTeX 相依及透明背景依需求測試 | D |
 | [D3.js](https://d3js.org/) | 資料映射、圖表、地圖 | 與 SVG／GSAP 搭配時避免多套時間控制互相干擾 | C |
-| [GSAP](https://gsap.com/docs/v3/)、[Anime.js](https://animejs.com/) | 時間軸、緩動、錯開出場 | 功能重疊，通常選一個主時間軸；可定位性需實測 | C |
-| [Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/) | 確定時間擷取、合成、編碼、響度與檔案檢查 | 瀏覽器字型、影片尋址、影格完整性及音畫同步 | C |
+| [GSAP](https://gsap.com/docs/v3/)、[Anime.js](https://animejs.com/) | 時間軸、緩動、錯開出場。GSAP 已用暫停時間軸、標籤與絕對秒數定位，讓預覽與逐格擷取共用同一入口 | 功能重疊，通常選一個主時間軸；GSAP 只負責時鐘，不負責角色表演設計 | U（GSAP） |
+| [Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/) | 確定時間擷取、合成、編碼、響度與檔案檢查 | 瀏覽器字型、影片尋址、影格完整性及音畫同步。已用於逐格擷取、離線網頁操作與本機播放測試；播放器掉格數含定位，不等於檔案缺格 | U |
 | [Remotion](https://www.remotion.dev/)、[HyperFrames](https://github.com/heygen-com/hyperframes) | 程式化影片框架候選 | 比較既有輸出架構的實質差距；HyperFrames 專案識別及版本需再核對 | C |
 | [Motion Canvas](https://motioncanvas.io/)、[比較](https://www.remotion.dev/docs/compare/motion-canvas) | TypeScript 程序式向量資訊動畫，內建公式與程式碼元件 | 開源；只繪 Canvas 內容，與 Remotion 擇一為主時間軸 | C |
 | [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | 以程式產生剪輯時間軸交換檔，供剪輯軟體匯入精修 | 各剪輯軟體支援的欄位不同，匯入後核對轉場、速度與音軌 | C |
@@ -67,9 +67,11 @@
 | [MPFB](https://extensions.blender.org/add-ons/mpfb/)、[資產說明](https://static.makehumancommunity.org/mpfb/faq/can_i_sell_models.html) | Blender 人體基體、形態鍵與元骨架起點，已保留眼口環線改形 | 外掛 GPL-3.0-or-later，官方核心網格及形變資產 CC0，其他素材另核。確認外掛與 Blender 版本相容 | U |
 | [Rigify](https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html) | 已用 Blender 隨附工具啟用並檢查元骨架 | 已查版本為 GPL-2.0-or-later，採用時核對隨附聲明。未驗證演出控制器、蒙皮、臉綁或嘴型 | U |
 | [Scenario Blender 技能](https://github.com/scenario-labs/skills/tree/ba5474f9524b504f77834029e88bc6eac863325d/skills/dcc/blender) | expert 審查、sculpting 改形、retopology 查環線、uv-baking 查 UV、texturing-shading 材質、hair 導引曲線、rigging 元骨架、animation 相機插值、lighting-rendering 棚拍 | [MIT](https://github.com/scenario-labs/skills/blob/ba5474f9524b504f77834029e88bc6eac863325d/LICENSE)。依版本保留同層 scripts 與相容 bpy 環境。實用部分可本機執行，未驗完整烘焙或角色動畫。見 [製作方法](Media_Production.md) §3.3.2 | U |
-| [Filament](https://github.com/google/filament) | C++ 即時物理式渲染（PBR），glTF 2.0 載入、骨架蒙皮；後端 OpenGL、Vulkan、Metal。已用於通用骨架人物：骨架動畫、人物替換，並在整合式顯示晶片實測即時渲染 | [Apache-2.0](https://github.com/google/filament/blob/main/LICENSE)。暫列預選，最終裁決待交叉測試；具體效能數據留專案紀錄。需 GPU 驅動支援所選後端 | U |
+| [Filament](https://github.com/google/filament) | C++ 即時物理式渲染（PBR），gltfio 載入 glTF 2.0：骨架蒙皮、動畫片段混合、局部骨旋轉、形態鍵、陰影與環境遮蔽；後端 OpenGL、Vulkan、Metal。已用於通用骨架人物、動漫人物換裝與人物物件精確互動，以 OpenGL 離屏回讀逐格輸出，整合式顯示晶片可用 | [Apache-2.0](https://github.com/google/filament/blob/main/LICENSE)。依需求選用（製作方法 §2.1），具體效能數據留專案紀錄。Windows 預編譯庫需 MSVC 與 Windows SDK 連結；長序列可每隔數十格沖清 GPU 指令；跨 GPU 像素不保證逐位元一致。需 GPU 驅動支援所選後端 | U |
 | [ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | C++ 骨架動畫執行階段：載入、取樣、混合，附 glTF／FBX 轉換工具；與渲染器無關，可接 CPU 光柵器 | MIT。FBX 轉換需另取 FBX SDK。未實測，待 CPU 骨架人物專項 | C |
-| [VRM Add-on for Blender](https://extensions.blender.org/add-ons/vrm/) | 匯入與匯出 VRM 動漫風角色，沿用其骨架或轉 Rigify | 核對外掛與 Blender 版本；VRM 模型的使用條款寫在模型中繼資料，逐一確認 | C |
+| [VRM Add-on for Blender](https://extensions.blender.org/add-ons/vrm/) | 匯入與匯出 VRM 動漫風角色，沿用其骨架或轉 Rigify。已用於匯入 VRM 0.x，取出臉髮網格轉入既有骨架人物並輸出 glTF | 核對外掛與 Blender 版本；MToon 材質與彈簧骨需另處理；VRM 模型的使用條款寫在模型中繼資料，逐一確認。官方 CC0 範例模型（如 Sendagaya Shino）可作臉髮資產起點，其他款式逐款核對 | U |
+| [Quaternius](https://quaternius.com/) Universal Base Characters、Universal Animation Library | CC0 人物與動作庫（走、待機、跳躍等），骨架可跨作品沿用 | 換角需核對關節與綁定姿勢；不同片段腳距不同，混合邊界可能滑步；裙裝、坐姿與接觸需另修（製作方法 §3.3.3） | U |
+| [Blender IK 約束](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html) | 以 bpy 設雙骨鏈 IK 求解手腳接觸，逐格烘焙局部旋轉後打包 glTF，交給渲染端播放 | 限制鉸鏈、停用伸長，方向套回原骨長；求解殘差設門檻，超標先停再調姿勢規則 | U |
 | [VRoid Studio](https://vroid.com/en/studio) | 圖形介面：建立動漫風 3D 角色並輸出 VRM | 輸出的 VRM 檔再進程式路線 | C |
 | [Mixamo](https://www.mixamo.com/)、[常見問題](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | 圖形介面與帳號：自動綁骨與現成動作庫，下載 FBX 後以 Blender 重定向 | 免費、可免權利金商用，需 Adobe 帳號；企業帳號與部分地區不可用 | D |
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
@@ -82,7 +84,7 @@
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
 | [PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md)、[注音前端](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/scripts/frontend_bopomofo.py) | v2.1 Bowen，ONNX Runtime CPU 以人工校對注音離線試句。核對空韻、聲調、blank 與短停符號 | 模型卡列 Apache-2.0，依說明標示 AI 合成，音色來源與發行權另核。未驗任意文本離線轉音、跨平台一致性或長篇表演 | U |
-| [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選 | Edge 服務使用與發布權利另查；MMS 模型授權及腔口、發音需驗證 | C |
+| [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選。edge-tts 已用於華語旁白與詞界字幕時碼；MMS nan 已在 CPU 試作台語旁白 | Edge 需連線，服務使用與發布權利另查；句界可能互疊數十毫秒，可改逐句獨立合成並依波形修首尾。MMS 為 CC BY-NC 4.0（限非商業），字音、停頓與腔口須人工校音 | U |
 | [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3 | 官方模型 Apache 2.0；文件估約 8 GB 顯存，主權重與 VAE 合計約 4.96 GB，另計相依。示範站回傳 48 kHz 單聲道 MP3，後端版本及種子未必公開；台灣腔、固定講者、離線品質與速度須各自驗證 | D |
 | [audio.cpp](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic)、[語音文件](https://github.com/0xShug0/audio.cpp/blob/v0.9.8-mr3-acemusic/docs/tts.md#voxcpm2)、[GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | 第三方 VoxCPM2 CPU 量化候選；該版有 Windows x64 可攜發行檔，Q8_0 約 2.96 GB | 配對引擎與轉換格式、核對雜湊及授權；不混用不同轉換器權重。未證明離線音質、速度或峰值記憶體 | D |
 | [VoxCPM2.cpp](https://github.com/DongyuAI/VoxCPM2.cpp) | 另一 GGUF 推論候選 | 初步支援，Windows 編譯及量化品質另驗；不假定與 audio.cpp 相容 | D |
@@ -132,4 +134,4 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 
 2026-12-16 v1.9 更新｜第 1 節類型表移至製作方法 §2.1，避免兩處矛盾；新增 Motion Canvas、OpenTimelineIO、OBS（人工）、VRM 外掛、VRoid Studio（人工）、Mixamo（人工）、Rhubarb Lip Sync。
 
-2026-12-16（同版修訂，未升版號）｜新增 Filament（U）與 ozz-animation（C）；「人工」改為依當下 Agent 圖形介面能力判斷。
+2026-12-17 v1.10 更新｜新增 Filament（U）、ozz-animation（C）、Quaternius 人物與動作庫（U）、Blender IK 約束（U）；VRM 外掛、GSAP、Playwright／FFmpeg、edge-tts／MMS 依實際使用經驗改為 U 並補界線；「人工」改為依當下 Agent 圖形介面能力判斷。
