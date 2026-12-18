@@ -1,6 +1,6 @@
 # Claude Code 指令｜設計與修改脈絡
 
-> 版本：v1.4｜最後更新：2026-12-17（台灣時間）
+> 版本：v1.5｜最後更新：2026-12-18（台灣時間）
 > 性質：設計依據、對照、部署方式及驗收狀態。**不參與 Agent 執行，不構成第二套規則權威**；以 `Claude/` 內正式指令及使用者最新裁決為準。
 
 ## 一、文件與部署位置
@@ -11,7 +11,7 @@
 | `Claude/skills/engineering-method/` | 專業方法選型、開發／目標環境、計畫（Codex 步驟 1） | `~/.claude/skills/engineering-method/` |
 | `Claude/skills/task-handoff/` | 任務交接紀錄、長期脈絡、產物規劃、核心文件職責（步驟 1 接續、步驟 2） | `~/.claude/skills/task-handoff/` |
 | `Claude/skills/verify-acceptance/` | 驗證、診斷、實際交付驗證、驗收標記（步驟 3） | `~/.claude/skills/verify-acceptance/` |
-| `Claude/skills/formal-delivery/` | 交付單元、正式位置、版本與回復、紀錄、回報、外部審查（步驟 4） | `~/.claude/skills/formal-delivery/` |
+| `Claude/skills/formal-delivery/` | 交付單元、交付位置、版本與回復、紀錄、回報、外部審查（步驟 4） | `~/.claude/skills/formal-delivery/` |
 | `Claude/skills/retention-cleanup/` | 保留與清理（步驟 5） | `~/.claude/skills/retention-cleanup/` |
 | `Claude/skills/project-starter/` | 專案啟動種子的啟動器，只能手動 `/project-starter` | `~/.claude/skills/project-starter/` |
 | `Claude/skills/alignment-summary/` | 「整理對齊事項」，只能手動 `/alignment-summary` | `~/.claude/skills/alignment-summary/` |
@@ -136,3 +136,23 @@
 **篇幅：** `CLAUDE.md` 13,633 → 13,958 bytes（+325）；技能僅改一句。
 
 **驗收狀態：** 修訂者自審，未經獨立審查；部署後行為尚未實測。
+
+## 十二、v1.5｜隨 Codex v3.6 同步（2026-12-18）
+
+**起因：** Codex 全域 v3.6 依使用者逐項裁定重構（見 `CODEX/AGENT_CONTEXT.md` 第 5.22 節）。本次只同步與 Claude 版共通的規則內容；Claude 平台特有寫法（`/memory`、`/context`、權限模式、技能觸發表）不變。
+
+| 位置 | 修改 |
+|---|---|
+| `CLAUDE.md` 原則 3 | 「指定交付入口更新」改為「交付配置」另有授權規則 |
+| `CLAUDE.md` 原則 4 | 恢復「使用者明確授權的指令」具效力 |
+| `CLAUDE.md` 原則 6 | 取證規則改寫為：高成本下一步效益不確定時，先取得可能改變決定的低成本證據；選擇已明確則略過；確定性工作「優先」用工具 |
+| `CLAUDE.md` 原則 8 | 新增「預設」通則：標為預設的規則只在使用者裁決或專案慣例未涵蓋時適用（取代「專案慣例優先於全域預設」逐項寫法） |
+| `CLAUDE.md`「Context」 | 依使用者對 Codex 1B-4、1B-7 的刪除裁定，刪「專案慣例優先、委派時傳遞慣例」及「精準讀取、篩選輸出」；子代理自行讀根目錄文件的規定保留 |
+| `CLAUDE.md`「Execution」 | 里程碑回報成果與驗證；「額度偏低或長步驟前寫接續點」改為通案：任務狀態一變即標註，紀錄隨時可接續 |
+| `task-handoff` | 更新時點改同一通案；待接續事項可列同一紀錄；流程變更抽查改回「能否實際依流程執行」 |
+| `verify-acceptance` | 感知審查依 Codex v3.6 簡化，保留跨 Agent 分工及感知範圍紀錄 |
+| `formal-delivery` | 「本機正式交付」與「單一交付位置」合併為「交付位置」，取消根目錄最新版複本；核心檔固定檔名只留 `task-handoff`；回報須寫出交付資料夾實際完整路徑 |
+| `retention-cleanup` | 穩定版本授權明示不另要求結案語句或重複核准 |
+| 各技能標頭 | 版本引用改為 `CLAUDE.md` v1.5、`CODEX/AGENTS.md` v3.6 |
+
+**驗收狀態：** 修訂者自審，未經獨立審查；部署後行為尚未實測。已部署的 `~/.claude/CLAUDE.md` 及技能仍為 v1.4，須重新部署才生效。
