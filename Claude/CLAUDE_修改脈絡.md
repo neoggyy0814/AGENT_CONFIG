@@ -1,6 +1,7 @@
 # Claude Code 指令｜設計與修改脈絡
 
 > 版本：v1.5｜最後更新：2026-12-18（台灣時間）
+> 引用：本檔引用 `CODEX/AGENT_CONTEXT.md` 的 5.x 節次，均指提交 `2affc90` 的版本（[原文](https://github.com/neoggyy0814/AGENT_CONFIG/blob/2affc902ae4b86a373695a953703fe7c02b40ccc/CODEX/AGENT_CONTEXT.md)）；現行版已依主題整理。
 > 性質：設計依據、對照、部署方式及驗收狀態。**不參與 Agent 執行，不構成第二套規則權威**；以 `Claude/` 內正式指令及使用者最新裁決為準。
 
 ## 一、文件與部署位置
@@ -139,7 +140,7 @@
 
 ## 十二、v1.5｜隨 Codex v3.6 同步（2026-12-18）
 
-**起因：** Codex 全域 v3.6 依使用者逐項裁定重構（見 `CODEX/AGENT_CONTEXT.md` 第 5.22 節）。本次只同步與 Claude 版共通的規則內容；Claude 平台特有寫法（`/memory`、`/context`、權限模式、技能觸發表）不變。
+**起因：** Codex 全域 v3.6 依使用者逐項裁定重構（見 `CODEX/AGENT_CONTEXT.md` 第七章）。本次只同步與 Claude 版共通的規則內容；Claude 平台特有寫法（`/memory`、`/context`、權限模式、技能觸發表）不變。
 
 | 位置 | 修改 |
 |---|---|
@@ -154,5 +155,6 @@
 | `formal-delivery` | 「本機正式交付」與「單一交付位置」合併為「交付位置」，取消根目錄最新版複本；核心檔固定檔名只留 `task-handoff`；回報須寫出交付資料夾實際完整路徑 |
 | `retention-cleanup` | 穩定版本授權明示不另要求結案語句或重複核准 |
 | 各技能標頭 | 版本引用改為 `CLAUDE.md` v1.5、`CODEX/AGENTS.md` v3.6 |
+| ChatGPT 第二次審查（B-01～B-04，版本號不變） | 原則 2 補「給他人的產出只放讀者依用途所需、排除其無權或不需要的敏感資訊」，表達章改為引用原則 2；原則 4 明示其他資料為證據；Cycle and root 的規格存檔限已確認專案與授權位置；Context 補指令檔於工作階段中變更時確認現行內容；`engineering-method` 恢復「實質」與「考察」、指南不足仍針對性檢查；`formal-delivery` 補標示未確認跨裝置存取、說明審查意見採納或否決理由；AGENTS.md 自動讀取標明 Claude Code 2.1.277 以上、以實際載入為準（核心及 `task-handoff`） |
 
 **驗收狀態：** 修訂者自審，未經獨立審查；部署後行為尚未實測。已部署的 `~/.claude/CLAUDE.md` 及技能仍為 v1.4，須重新部署才生效。
