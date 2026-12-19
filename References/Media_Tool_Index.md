@@ -174,11 +174,11 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 |---|---|---|---|---|---|---|
 | `R-slide-explainer` | 類簡報、圖解解說、教材 | 前期 `S-video-scriptwriter`、`S-speak-human-tw`、`S-video-production`；HTML／SVG＋`T-gsap` 暫停時間軸＋`T-playwright-ffmpeg` 逐格擷取與合成；旁白 `R-tw-narration`；元件 `A-shared-library` | 資訊揭露順序、閱讀停留、旁白節奏、字幕不重疊、實際播放器 | 複雜動態排版、字幕、原創素材與音訊精修；`T-remotion-hyperframes` 或 `R-motion-graphics`；必要時 DaVinci Resolve（圖形介面） | A | [解說工作流](Explainer_Video_Workflow.md)、製作方法 §3.1 |
 | `R-motion-graphics` | 多媒材圖文、簡報式動畫、可重用元件 | `T-remotion-hyperframes`（HyperFrames）＋`S-hyperframes`＋`S-gsap-skills`＋`S-frontend-slides`；元件 `A-herk-edit-kit`、`A-hyperframes-registry`、`A-shared-library` | 單一主時間軸、可確定定位每格、元件授權及可編輯性 | — | D（整合未本機驗證） | [元件庫指南](Motion_Graphics_Library.md) §3、§3.1 |
-| `R-mixed-media` | 混合媒體教育影片 | `R-slide-explainer`＋合法照片、實拍或生成圖（`A-openverse`、`A-generated-images`）；可加 2D 導覽員 | 素材一致、年代與來源標示、語意轉場 | 高品質多軌剪輯、調色及音訊修復依需要選工具 | A | 製作方法 §2.1、§3.2 |
+| `R-mixed-media` | 混合媒體教育影片 | `R-slide-explainer`＋合法照片、實拍或生成圖（`A-openverse`、`A-generated-images`）；可加 2D 導覽員 | 素材一致、年代與來源標示、語意轉場 | 高品質多軌剪輯、調色及音訊修復依需要選工具；生成式素材若足夠且不需精確可編輯控制，可作選項 | A | 製作方法 §2.1、§3.2 |
 | `R-whiteboard` | 白板手繪動畫 | SVG 路徑描繪＋手部圖層＋`T-gsap`＋旁白 | 筆順、揭露與旁白同步 | 專用白板動畫軟體（圖形介面） | C | 製作方法 §2.1 |
 | `R-math` | 數學、公式動畫 | `T-manim`＋`T-playwright-ffmpeg`（合成） | 公式正確、變換對應、中文字型 | — | D | 製作方法 §2.1 |
 | `R-data-map` | 統計、地圖、歷史變遷 | `T-d3`（GeoJSON）＋`T-gsap` | 數據與來源、尺度、投影、時間 | — | C | 製作方法 §2.1 |
-| `R-2d-character` | 2D 規則角色、剪紙式卡通 | SVG＋`T-gsap` 關節控制，或既有 Canvas 引擎借鑑 `T-spine-weights` 的權重與網格形變；可評估 `T-grease-pencil` | 重心、接觸、變形、表情 | 需骨架、自然形變與動作混合時評估 `T-rive-spine-live2d`，另驗 CLI、授權及可重複輸出 | C | 製作方法 §3.2 |
+| `R-2d-character` | 2D 規則角色、剪紙式卡通 | `T-inkscape` 分層素材＋SVG＋`T-gsap` 關節控制，或既有 Canvas 引擎借鑑 `T-spine-weights` 的權重與網格形變；可評估 `T-grease-pencil` | 重心、接觸、變形、表情 | 需骨架、自然形變與動作混合時評估 `T-rive-spine-live2d`，另驗 CLI、授權及可重複輸出 | C | 製作方法 §3.2 |
 | `R-2d-lipsync` | 2D 角色對嘴、動漫導覽員 | `T-rhubarb`（中文用 phonetic 模式）＋預備口型圖 | 閉唇、停頓、口型跳動 | Live2D 模型製作（圖形介面） | D | 製作方法 §3.2 |
 | `R-cpp-environment` | 程序自然場景、抽象動態、非寫實風格 | `S-cpp-3d-styles`、`S-code-to-video-cpp`＋`T-zig-clang` 編譯＋`T-ffmpeg-rawvideo` 管線 | 固定種子、以格號換算時間、代表段原速觀看、分段續算 | 分層合成；複雜光線改評估路徑追蹤器 | A | 製作方法 §3.3.1 |
 | `R-cpp-chibi` | Q 版、風格化 3D 卡通人物 | `S-cpp-3d-styles` 程序網格角色＋表情分層驅動 | 最難的接觸段先試，原速看與聽 | — | A | 製作方法 §2.1 |
@@ -191,6 +191,7 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 | `R-music-photo` | 音樂視覺化、照片配樂、回憶影片 | `T-playwright-ffmpeg`（FFmpeg 波形、頻譜、zoompan、xfade）＋`T-librosa` 拍點 | 拍點同步、音量、鏡頭長度、音樂授權 | 特徵驅動 C++ 或 Canvas 動態 | C | 製作方法 §2.1 |
 | `R-screen-tutorial` | 軟體操作教學 | 網頁：`T-playwright-ffmpeg` 自動操作並錄影；桌面：FFmpeg 螢幕擷取＋後製標註 | 操作真實、版本、游標與文字可讀 | 真人示範：`T-obs`（圖形介面） | C | 製作方法 §2.1 |
 | `R-live-edit` | 實拍剪輯、訪談、多機位 | FFmpeg 剪接＋`T-whisper` 字幕＋`T-opentimelineio` 時間軸 | 時碼、連續性、同步；原始素材唯讀 | 精修剪輯與調色交 DaVinci Resolve 等（圖形介面） | C | 製作方法 §2.1 |
+| `R-3d-web` | 3D 互動網頁 | `T-threejs`（GLB 載入、材質、靜態遮蔽貼圖） | 目標裝置效能、載入與畫質 | — | U | [Web_Development.md](Web_Development.md) §3 |
 | `R-review` | 成品審查 | `T-video-review`（外部影片理解模型）＋ffprobe 工程檢查＋人工原速觀賞 | 工程檢查、模型審查、人工驗收分開記錄 | — | C | 製作方法 §4.1 |
 
 ## 6. 選型及維護方法
