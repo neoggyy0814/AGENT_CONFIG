@@ -1,6 +1,6 @@
 # 網頁與互動內容專業方法
 
-版本：v1.0｜整理日期：2026-12-14
+版本：v1.1｜整理日期：2026-12-19
 
 性質：跨 Agent 的專業選材與方法知識，非指令、固定流程或安裝授權；依成果、實際工具與適用條件選用。舊來源或初步估計不代表現行服務能力或已驗證成果。
 
@@ -43,6 +43,28 @@
 參考來源：[Blender 烘焙](https://docs.blender.org/manual/en/5.0/render/cycles/baking.html)、[glTF 匯出](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html)、[Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html)、[KTX2Loader](https://threejs.org/docs/pages/KTX2Loader.html)。
 
 
+### 3.1 模型、材質及雙版交付（實測經驗）
+
+照片約束的建築重建見 [Media_Production.md](Media_Production.md) §3.3.4。既有幾何已驗收時，可將後續工作分成材質改善與檢視器改善：前者保留幾何基底及可編輯工程，後者直接以驗收 GLB 為輸入並核對雜湊，避免改動模型。
+
+- 將 Blender 程序化材質轉為可攜貼圖，按需分配底色（sRGB）、法線、粗糙度／金屬度及光照／環境遮蔽圖（資料貼圖不作 sRGB 色彩轉換）。表面 UV 與烘焙圖集 UV 可分開，明確約定 UV 通道及各貼圖色彩通道，檢查匯出後對應、接縫、圖集邊距及 texel 密度。面積及可見性篩選可改善烘焙圖集配置，不必刪掉原始幾何。
+- 已有 Cycles GPU 烘焙雙尺度環境遮蔽、配合程序化材質的局部經驗。若將自訂老化遮罩與遮蔽合併到同一貼圖的不同色彩通道，需由檢視器明確解讀，自訂通道不當作 glTF 標準材質參數；使用 Three.js 自訂著色器（如 onBeforeCompile）時，普通 GLB 檢視器未必重現，套件升級後重驗。固定遮蔽在物件移動或動態日照下可能不適用。
+- 匯出後以 Blender 重新匯入 GLB，檢查尺寸、網格與三角面、UV、法線、貼圖、座標系及重要空間開口；匯入器按材質分拆網格時物件數可能不同。網頁實際使用環境光、色彩管理、反射及陰影未必與 Blender 一致，以相近鏡位比較玻璃、金屬、暗部及表面細節。
+- 離線單檔可將建置後的程式、GLB 及必要資源內嵌，使用支援的 Base64 位元組解碼方式（如 Uint8Array.fromBase64，另留相容處理）或 data URL；靜態網站可採 index.html＋model.glb。以相同 GLB 雜湊核對兩版內容。在空資料夾的唯一 HTML 副本以 file URL 實際測試，核對沒有外部請求、載入錯誤及必要操作；不依賴原專案環境。部署與回復見 [Platform_Deployment.md](Platform_Deployment.md)。
+
+### 3.2 即時操作的效能與畫質分開驗收
+
+模型容量增加時，先分段量測首次載入、解碼、著色器編譯與實際影格成本；不能只用容量或三角面數推估手感。既有實測方法包括：
+
+- 以相容的 Three.js 非同步著色器編譯（compileAsync）減少初次互動等待；用 requestAnimationFrame 合併輸入及渲染事件，靜態畫面按狀態變更繪製，避免每個輸入事件重複算圖；持續動畫仍依其時間軸繪製。
+- 在完成載入與暖機後量測代表性的全解析度影格；依實測影格成本與預算才在拖曳期間降低內部像素比，例如以影格時間預算與實測成本之比的平方根估算像素比，再設合理下限。停止操作短暫延遲後或重設視角時復原畫質；重新量測不同設備，不沿用單一案例參數。此近似主要針對像素繪製瓶頸，若瓶頸在幾何、CPU 或主執行緒需另診斷。
+- 比較舊版與新版的同一 GLB、同一鏡位、靜止全畫質截圖，必要時使用像素差異門檻；分開測首次載入、拖曳影格時間、停止後復原、重設及實際操作手感。已有靜態畫質一致且在原測試環境降低載入及操作成本的結果，未證明跨設備像素一致或幀率保證。
+- 滑鼠旋轉、平移、縮放、重設、全螢幕及觸控／轉向依交付需求分別驗證；尺寸與觸控模擬可測介面及事件，但不能替代真機 GPU、實際 Safari、記憶體及網路條件的測試。軟體渲染可能仍明顯不流暢；KTX2 等進階壓縮候選在本次經驗尚未驗證。
+
+參考來源補充：[Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html)、[Texture](https://threejs.org/docs/pages/Texture.html)、[MDN requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)。以上為依需求可評估的實際方法及限制，非一律採用的固定程序。
+
 來源脈絡：原《專案啟動種子》v3.0 附錄（Git blob `629905c5207a6a6c12433e4c98f8b990266dbafb`）；原始專業來源列於各節。
 
 第 2、3 節補充通用技術選材及實測判準，實際可行性須由目標環境證據確認。
+
+2026-12-19 v1.1 更新｜新增 §3.1 模型、材質及雙版交付與 §3.2 即時操作的效能與畫質分開驗收，整理 GLB 回讀、雙 UV、材質烘焙、離線封裝、按需繪製與操作中降低解析度的實際方法及跨設備限制。

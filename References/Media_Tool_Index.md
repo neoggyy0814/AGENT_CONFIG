@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.11｜整理日期：2026-12-17
+版本：v1.12｜整理日期：2026-12-19
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -67,6 +67,11 @@
 | [MPFB](https://extensions.blender.org/add-ons/mpfb/)、[資產說明](https://static.makehumancommunity.org/mpfb/faq/can_i_sell_models.html) | Blender 人體基體、形態鍵與元骨架起點，已保留眼口環線改形 | 外掛 GPL-3.0-or-later，官方核心網格及形變資產 CC0，其他素材另核。確認外掛與 Blender 版本相容 | U |
 | [Rigify](https://docs.blender.org/manual/en/latest/addons/rigging/rigify/index.html) | 已用 Blender 隨附工具啟用並檢查元骨架 | 已查版本為 GPL-2.0-or-later，採用時核對隨附聲明。未驗證演出控制器、蒙皮、臉綁或嘴型 | U |
 | [Scenario Blender 技能](https://github.com/scenario-labs/skills/tree/ba5474f9524b504f77834029e88bc6eac863325d/skills/dcc/blender) | expert 審查、sculpting 改形、retopology 查環線、uv-baking 查 UV、texturing-shading 材質、hair 導引曲線、rigging 元骨架、animation 相機插值、lighting-rendering 棚拍 | [MIT](https://github.com/scenario-labs/skills/blob/ba5474f9524b504f77834029e88bc6eac863325d/LICENSE)。依版本保留同層 scripts 與相容 bpy 環境。實用部分可本機執行，未驗完整烘焙或角色動畫。見 [製作方法](Media_Production.md) §3.3.2 | U |
+| [Blender Python API（bpy）](https://docs.blender.org/api/current/)／[命令列渲染](https://docs.blender.org/manual/en/latest/advanced/command_line/render.html)／[Cycles 烘焙](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) | 已用背景 Python 分件建立規則建築、相機、材質、場景射線檢查、Cycles GPU 算圖及烘焙、glTF 匯出與回讀 | 依相容版本及實際 GPU 核對，背景 Python 足以完成時無須另接 MCP；已用 bpy 不等於 MCP 曾參與，也不代表已用 EEVEE；與 Blender 或外掛的授權及必要依賴分開檢查 | U |
+| Blender MCP（依實際連接器原始來源選用） | 按工具介面操作 Blender 場景的候選方式 | MCP 是連接與操作介面。分開確認安裝、可用工具、即時連線及實際工具呼叫；本次照片重建未有參與證據，不能以 bpy 腳本執行歸因於 MCP。已驗證的直接 CLI／腳本可優先沿用 | C |
+| [OpenCV](https://docs.opencv.org/4.x/)／[SciPy least_squares](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html) | 已用 SIFT／FLANN、雙向配對及 RANSAC 檢查跨圖連結；以共同地標和穩健非線性擬合推導相機及相對幾何 | OpenCV 儲存庫標示 Apache-2.0、SciPy 標示 BSD-3-Clause，依實際版本及相依項目核對。檢視內點分布、遮擋、重複紋理及尺度前提；影像配對不等於已完成攝影測量，重投影殘差不等於實物誤差。方法見 [製作方法](Media_Production.md) §3.3.4 | U |
+| [Modly](https://github.com/lightningpixel/modly)／[TRELLIS.2 GGUF 權重來源](https://huggingface.co/Aero-Ex/Trellis2-GGUF) | 已透過本機 API、官方 CLI 及相容擴充生成單圖網格和紋理，另做減面與多視角檢查；未採用桌面介面 | 已實測運作，住宅局部試作有缺層、破面、薄件及重複構件，生成網格與貼圖未進正式住宅成果。單案不代表其他模型或輸入；顯存實測非最低需求。Modly 儲存庫標示 MIT；擴充、模型權重、背景移除工具及素材授權各自依版本核對；不視為付費 Tripo 服務或其他模型已使用 | U |
+| [COLMAP](https://colmap.github.io/) | 多視角攝影測量候選；照片約束的分件重建可先評估跨圖是否可靠重疊 | 本次僅評估，未取得執行及重建品質驗證證據；需足夠重疊、良好特徵分布與適當尺度條件 | C |
 | [Filament](https://github.com/google/filament) | C++ 即時物理式渲染（PBR），gltfio 載入 glTF 2.0：骨架蒙皮、動畫片段混合、局部骨旋轉、形態鍵、陰影與環境遮蔽；後端 OpenGL、Vulkan、Metal。已用於通用骨架人物、動漫人物換裝與人物物件精確互動，以 OpenGL 離屏回讀逐格輸出，整合式顯示晶片可用 | [Apache-2.0](https://github.com/google/filament/blob/main/LICENSE)。依需求選用（製作方法 §2.1），具體效能數據留專案紀錄。Windows 預編譯庫需 MSVC 與 Windows SDK 連結；長序列可每隔數十格沖清 GPU 指令；跨 GPU 像素不保證逐位元一致。需 GPU 驅動支援所選後端 | U |
 | [ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | C++ 骨架動畫執行階段：載入、取樣、混合，附 glTF／FBX 轉換工具；與渲染器無關，可接 CPU 光柵器 | MIT。FBX 轉換需另取 FBX SDK。未實測，待 CPU 骨架人物專項 | C |
 | [VRM Add-on for Blender](https://extensions.blender.org/add-ons/vrm/) | 匯入與匯出 VRM 動漫風角色，沿用其骨架或轉 Rigify。已用於匯入 VRM 0.x，取出臉髮網格轉入既有骨架人物並輸出 glTF | 核對外掛與 Blender 版本；MToon 材質與彈簧骨需另處理；VRM 模型的使用條款寫在模型中繼資料，逐一確認。官方 CC0 範例模型（如 Sendagaya Shino）可作臉髮資產起點，其他款式逐款核對 | U |
@@ -75,7 +80,8 @@
 | [VRoid Studio](https://vroid.com/en/studio) | 圖形介面：建立動漫風 3D 角色並輸出 VRM | 輸出的 VRM 檔再進程式路線 | C |
 | [Mixamo](https://www.mixamo.com/)、[常見問題](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | 圖形介面與帳號：自動綁骨與現成動作庫，下載 FBX 後以 Blender 重定向 | 免費、可免權利金商用，需 Adobe 帳號；企業帳號與部分地區不可用 | D |
 | [blender-skills](https://github.com/EL4CTEO/blender-skills) | 建模、打光、動畫及渲染指導 | 技能支援版本需與 Blender 實際版本核對 | D |
-| [Three.js](https://threejs.org/)、[three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁 3D、粒子特效 | 驗證版本、粒子負載及離線輸出 | C |
+| [Three.js](https://threejs.org/)／[GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) | 網頁 3D；已用 GLB 載入、旋轉／平移／縮放、材質與靜態遮蔽貼圖、單檔離線封裝及操作效能改善 | Three.js 儲存庫標示 MIT。核對材質、UV、著色器、WebGL 與裝置；模擬行動裝置測試不等同真機，Safari 未驗證；方法見 [Web_Development.md](Web_Development.md) §3 | U |
+| [three.quarks](https://github.com/Alchemist0823/three.quarks) | 網頁粒子特效候選 | 驗證版本、粒子負載及離線輸出，未由 Three.js 的實作推定本工具已實測 | C |
 | [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | React Three Fiber 後製效果 | 非原生 Three.js 的直接替代；不為單一效果引入 React | C |
 | EffectCraft | Rust 動態圖像／合成候選 | 同名專案尚未消歧，無可靠原始來源前不據以安裝 | C |
 
@@ -137,3 +143,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-17 v1.11 更新｜VoxCPM2 本機量化路線與 audio.cpp 依離線實測改為 U，補聲線一致性界線與操作要點。
 
 2026-12-17 v1.10 更新｜新增 Filament（U）、ozz-animation（C）、Quaternius 人物與動作庫（U）、Blender IK 約束（U）；VRM 外掛、GSAP、Playwright／FFmpeg、edge-tts／MMS 依實際使用經驗改為 U 並補界線；「人工」改為依當下 Agent 圖形介面能力判斷。
+
+2026-12-19 v1.12 更新｜依實景建築重建及互動式網頁結案經驗補 §2.4：bpy、OpenCV／SciPy、Modly／TRELLIS.2 已用功能及限制，Blender MCP 及攝影測量的證據界線，拆分 Three.js（U）與 three.quarks（C）。
