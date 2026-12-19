@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v2.0｜整理日期：2026-12-19
+版本：v2.1｜整理日期：2026-12-19
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -18,9 +18,9 @@
 
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
-| 影片編劇（[video-scriptwriter](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-scriptwriter/SKILL.md)） | 先建立受眾與訊息主軸，再以口語單元撰稿、試讀、檢查解說及事實、交付旁白與場景規劃；V2.0.0 | MIT；按需求調整角色與寫作模式；中文語意及時長不套英文單字數；與知識底稿比對，來源查證及教學設計仍按工作流 | D |
-| 說人話（[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw/blob/bbd893c485c4768bc5f7300a379f4bf8b270b2f4/SKILL.md)） | 台灣繁體中文文案潤飾、去除制式語感、保護事實及數字；V1.4.0 | MIT；適合編劇後的口語文案潤飾，不是事實查證、教學策略或 TTS；作者的 38 種寫作痕跡及 42 個評測案例不證明口語聽感 | D |
-| 影片製作（[video-production](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-production/SKILL.md)） | 與同庫編劇技能分工，含場景交接、暫用／選定音聲、動態分鏡、節奏、局部修改及可播放交付；V2.0.0 | MIT；既有動畫管線可沿用；不因技能範例安裝 Remotion、HyperFrames 或新語音模型，不照搬平台社群交付或額外核可程序；腳本相依（例如 Python、FFmpeg）依功能實際檢查 | D |
+| 影片編劇（[video-scriptwriter](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-scriptwriter/SKILL.md)） | 先建立受眾與訊息主軸，再以口語單元撰稿、試讀、檢查解說及事實、交付旁白與場景規劃；V2.0.0 | MIT；按需求調整角色與寫作模式；中文語意及時長不套英文單字數；與知識底稿比對，來源查證及教學設計仍按工作流 | U |
+| 說人話（[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw/blob/bbd893c485c4768bc5f7300a379f4bf8b270b2f4/SKILL.md)） | 台灣繁體中文文案潤飾、去除制式語感、保護事實及數字；V1.4.0 | MIT；適合編劇後的口語文案潤飾，不是事實查證、教學策略或 TTS；作者的 38 種寫作痕跡及 42 個評測案例不證明口語聽感 | U |
+| 影片製作（[video-production](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-production/SKILL.md)） | 與同庫編劇技能分工，含場景交接、暫用／選定音聲、動態分鏡、節奏、局部修改及可播放交付；V2.0.0 | MIT；既有動畫管線可沿用；不因技能範例安裝 Remotion、HyperFrames 或新語音模型，不照搬平台社群交付或額外核可程序；腳本相依（例如 Python、FFmpeg）依功能實際檢查 | U |
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/4daa0566053be270ee6109dee0b0c940bcce7301/skills) 之解說／動畫／敘事文件 | 研究摘要到腳本、腳本到場景的映射、畫面資訊逐步揭露及動態分鏡思考；詳見[設計模板](Explainer_Video_Templates.md) §6 | 框架內部參考文件，非全部為可獨立安裝技能；只借鑑方法，非整套框架／授權或渲染選型；固定敘事結構、時間、引擎及核可程序不直接照搬 | D |
 | [motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 動作意圖、時長、緩動、進出場；搭配 GSAP 或其他時間軸 | 偏介面動效的設計知識，不是角色表演、骨架或美術生成器 | D |
 | [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 構圖、影格與動態品質檢查 | 早期專案；檢查結果不能代替觀看，先驗證執行相容性 | D |
@@ -31,7 +31,7 @@
 **解說技能選型補充（2026-12-19）：** 上列影片編劇、說人話與影片製作為可互補的技能候選，優先以專案範圍安裝並取得本機辨識／調用、樣例輸出及品質證據。已核對公開原文（上述固定提交連結為查閱版本，不等於任何設備已安裝的版本）；技能放置及載入依 [Codex 官方指南](https://developers.openai.com/codex/skills)、各 Agent 的現行官方文件及專案授權。
 - SterlingChin 同庫 [V2 驗證紀錄](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/VERIFICATION.md) 記載原作者執行 56 項 Python 測試、21 項 Chrome 播放器檢查、兩個技能的 Codex／Claude Code 專案層安裝及部分獨立 Agent 行為檢查。渲染樣例是合成測試素材，不能證明台灣華語口語品質或教育解說成效；獨立採用規模與跨設備相容性亦不足以稱已廣泛驗證。
 - [speak-human-tw 說明及評測](https://github.com/Raymondhou0917/speak-human-tw/blob/bbd893c485c4768bc5f7300a379f4bf8b270b2f4/README.md) 提供 42 個案例（27 個應修改、15 個應保留）；原作者明示評測未衡量人味。此類文字檢核也不等於旁白實際聽感。
-- 本機技能安裝、實際使用、成品品質及人工核可分別判定，依此索引的 D 標記，以上無此新增技能組合的代表性作品實證。採用時依 [解說影片製作工作流](Explainer_Video_Workflow.md) 控制前後期範圍及人工確認；不強制全套技能、一次安裝所有相依、轉換引擎或擴增交付項目。被個別技能涵蓋的程序不另重複定義。
+- 本機技能安裝、實際使用、成品品質及人工核可分別判定。2026-12-19 三項技能的表列版本已在同一短篇解說實際用於概念及口語檢查、視聽對照、停留及動態分鏡等工作，成品經人工驗收，故升為 U。Codex 使用既有技能；Claude Code 接續直接讀取技能文件及必要參考檔，未重新安裝或驗證原生自動觸發。此為整合實測，非各技能全部功能、教學效果或跨設備完整冷啟動均已驗證。採用時依 [解說影片製作工作流](Explainer_Video_Workflow.md) 控制前後期範圍及人工確認；不強制全套技能、一次安裝所有相依、轉換引擎或擴增交付項目。被個別技能涵蓋的程序不另重複定義。
 
 ### 2.2 美術、素材與角色
 
@@ -102,7 +102,7 @@
 |---|---|---|---|
 | [PrimeTTS](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/README.md)、[注音前端](https://huggingface.co/Luigi/PrimeTTS/blob/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/scripts/frontend_bopomofo.py) | v2.1 Bowen，ONNX Runtime CPU 以人工校對注音離線試句。核對空韻、聲調、blank 與短停符號 | 模型卡列 Apache-2.0，依說明標示 AI 合成，音色來源與發行權另核。未驗任意文本離線轉音、跨平台一致性或長篇表演 | U |
 | [edge-tts](https://github.com/rany2/edge-tts)、[Meta MMS](https://huggingface.co/facebook/mms-tts-nan) | 華語／閩南語等語音候選。edge-tts 已用於華語旁白與詞界字幕時碼；MMS nan 已在 CPU 試作台語旁白 | Edge 需連線，服務使用與發布權利另查；句界可能互疊數十毫秒，可改逐句獨立合成並依波形修首尾。MMS 為 CC BY-NC 4.0（限非商業），字音、停頓與腔口須人工校音 | U |
-| [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3。已經下列 audio.cpp 量化版離線實用，代表段經人工試聽通過 | 官方模型 Apache 2.0；官方 GPU 路線文件估約 8 GB 顯存，未實測。聲線一致性與量化版音質界線見製作方法 §3.4.1 | U（量化本機路線）／D（官方完整模型、示範站） |
+| [VoxCPM2](https://github.com/OpenBMB/VoxCPM/)、[模型卡](https://huggingface.co/openbmb/VoxCPM2)、[官方示範](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) | 2B 生成式語音、文字聲音設計、參考音控制；公開 Gradio 示範可取得 MP3。本機量化版及完整模型皆已用於試音；完整模型以文字描述選聲、接續生成整篇短片旁白後切段，成品經人工驗收 | 官方模型 Apache 2.0；官方 GPU 路線文件的顯存估計未另行驗證。完整及量化版的短句對照、口音、少用字及聲線界線見製作方法 §3.4.1–§3.4.3；勿將示範音質與本機推論直接等同 | U（量化及完整本機路線）／D（公開示範站） |
 | [audio.cpp](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic)、[語音文件](https://github.com/0xShug0/audio.cpp/blob/v0.9.8-mr3-acemusic/docs/tts.md#voxcpm2)、[GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | 第三方 VoxCPM2 CPU 量化推論；該版 Windows x64 可攜發行檔搭配 Q8_0（約 2.96 GB）已在無獨顯的 16 GB 桌機離線實測，同 seed 同參數逐樣本可重現 | 配對引擎與轉換格式、核對雜湊及授權；不混用不同轉換器權重。生成較音長慢數倍，執行緒加多效益有限。長段旁白、跨機重現未驗證（製作方法 §3.4.1） | U |
 | [VoxCPM2.cpp](https://github.com/DongyuAI/VoxCPM2.cpp) | 另一 GGUF 推論候選 | 初步支援，Windows 編譯及量化品質另驗；不假定與 audio.cpp 相容 | D |
 | [BlueMagpie-TTS V2](https://github.com/OpenFormosa/BlueMagpie-TTS-v2)、[模型卡](https://huggingface.co/OpenFormosa/BlueMagpie-TTS-v2)、[試音](https://tts.openformosa.com/) | 台灣華語／台語、聲音描述、[讀音與時長標記](https://github.com/OpenFormosa/BlueMagpie-TTS-v2/blob/main/docs/markup.md)；官網可下載 PCM WAV | V2 Apache 2.0，權重須登入同意使用政策，與免登入試音分開；保留浮水印及 AI 標示，第三方元件另查。官方 Linux 路線約 6 GB 顯存，模型與 Barbet 約 4.9 GB；Windows 原生相依待驗。區段時長不等於整檔時長 | D |
@@ -116,6 +116,8 @@
 | Agent 影片理解、外部影片理解模型、FFprobe | 參考影片分析、連續動態與聲畫審查、工程檢查 | 各 Agent 與模型能讀取的影格、運動與聲音不同，依實際介面確認；製作端看不到連續動態時，可交具影片理解能力的外部模型審查（2026-12 可用實例 GPT-6.3-Astra，非必要條件），不足時以 FFmpeg 抽格、音訊分析或人工補足；抽格可能漏掉快速動作 | C |
 
 角色資源可依可編輯單位（整張圖、分件、網格、骨架、動作或表情）、案例可借鑑的方法、實際整合限制比較。角色說話另依[影音製作方法](Media_Production.md)區分無台詞演出、嘴型同步及語言表演，不因有旁白即需要嘴型控制。
+
+**VoxCPM2 參數實測補充（2026-12-19）：** 本案 audio.cpp 推論版本僅提供 `--reference-text` 時，逐字稿未生效；同句同條件下有無逐字稿得到相同雜湊，查核後增加 `--request-option ultimate_clone=true` 才啟用相應模式且輸出改變，但人工試聽仍有口音問題。先查實際版本文件、選項相依與執行證據，再以受控短句比較；隨機生成的輸出差異或相同結果本身不宜當成所有版本與參數的充分證明。參考音長度、取樣率與可用模式依所用引擎核對，不把單一測試環境上限寫成通用規格。完整模型及量化文字描述均有短句認可證據，詳見 [製作方法](Media_Production.md) §3.4.3。
 
 ## 3. 選型及維護方法
 
@@ -136,9 +138,9 @@
 本節只提供建置方法與依來源查找的入口；選型依 §1、§2 與實際製作需求。具備目標設備的操作及安裝授權時，Agent 應主動補齊可合理自行處理的必要缺口，不把一串安裝建議交給不熟悉工具的使用者自行研究。若已取得相同環境及功能的有效證據，直接使用，無須重跑安裝及初始化。
 
 1. **查目前狀態。** 依專案／設備紀錄及實際可用入口辨識系統與資源、必要工具版本、Agent 可讀取的技能及相依。區分已驗證可用、已安裝但待驗證、未安裝、不適用及受阻；只有待驗證或缺少項目需要動手。若所需能力已有成熟、等效且相容的現有技能，沿用而非重複安裝。
-2. **按需選擇與安裝。** 工具／模型選自本索引相應功能及官方原文，確認平台、版本、授權、來源、相依及必要權限。優先專案範圍或既有共用環境的適用工具，保留正常工作版本。技能依當下 Agent 支援的安裝或載入方式，包含完整 `SKILL.md` 及該技能必要的參考、腳本或資產，保留授權與來源版本；勿不經審查執行第三方安裝腳本。以 Codex 為例依 [官方技能指南](https://developers.openai.com/codex/skills) 使用現行安裝入口或專案 `.agents/skills/`；其他 Agent 依其現行官方方法，不假設皆支援同一位置、格式擴充或技能調用。僅安裝技能不保證其相關執行工具、模型或服務已就緒。
+2. **按需選擇與安裝。** 工具／模型選自本索引相應功能及官方原文，確認平台、版本、授權、來源、相依及必要權限。優先專案範圍或既有共用環境的適用工具，保留正常工作版本。技能依當下 Agent 支援的安裝或載入方式，包含完整 `SKILL.md` 及該技能必要的參考、腳本或資產，保留授權與來源版本；勿不經審查執行第三方安裝腳本。以 Codex 為例依 [官方技能指南](https://developers.openai.com/codex/skills) 使用現行安裝入口或專案 `.agents/skills/`；其他 Agent 依其現行官方方法，不假設皆支援同一位置、格式擴充或技能調用。僅安裝技能不保證其相關執行工具、模型或服務已就緒。跨 Agent 已有同一專案技能直接讀取 `SKILL.md` 與必要參考、腳本並使用的實例；若原生清單未發現它，先核對其讀取與實際功能，無須為同一任務複製安裝。此法不等於原生自動觸發，亦未驗證以符號連結等方式共享技能的相容性。
 3. **解說技能的補足。** 對解說類影片，依 §2.1 優先選用已選定的影片編劇（video-scriptwriter）、中文潤飾（speak-human-tw）、影片製作（video-production）；需要的技能缺少且相容、授權允許時依上述方式安裝，已具備等效有效能力者可沿用。非台灣華語文稿不強套中文潤飾技能，純靜態規劃不必提前裝渲染器。其他動畫、美術、語音、資料圖解及驗收工具按實際路線選擇，不強制載入所有技能。
-4. **驗證及紀錄。** 檢查 Agent 能辨識／讀取及實際使用的新技能，對應功能以短文案、少量影格、試音、短合成或播放器開啟等最小案例測試；按需驗證語言、離線、字型、解碼及目標設備。記錄實際版本／提交、位置、操作方式、來源及可觀察結果（具體資料留設備或專案）；不以指令執行成功、公開案例或技能檔存在代替能力及成品品質。已安裝但證據不足者優先直接測所需能力，無須先重裝。
+4. **驗證及紀錄。** 檢查 Agent 能辨識／讀取及實際使用的新技能，對應功能以短文案、少量影格、試音、短合成或播放器開啟等最小案例測試；按需驗證語言、離線、字型、解碼及目標設備。記錄實際版本／提交、位置、操作方式、來源及可觀察結果（具體資料留設備或專案）；共用工具若來自特定 Agent 附帶環境而非系統 PATH，記錄實際可執行入口與依附性，接續者按需核對可用性，避免無謂重裝；不以指令執行成功、公開案例或技能檔存在代替能力及成品品質。已安裝但證據不足者優先直接測所需能力，無須先重裝。
 5. **受阻處理。** 校園或學生設備可能受網路、安裝權限與資源限制；只在授權範圍操作，優先用相容的既有工具或可攜／專案範圍方案，不自行變更學校管理設定、付費、建立外部帳號、公開發布或上傳私人素材。不能安裝／使用時，說明受影響功能，採合理替代或提供可直接執行的交接；其他不受阻的內容工作繼續。目標環境的實際建置不等於此索引的公開選材知識。
 
 來源與證據界線：本索引以 [影音製作方法](Media_Production.md) 及表列公開來源為選材入口。D 僅表示曾閱讀公開原始文件，未逐項獨立重查；C 不構成官方功能或現行版本的完整查證。
@@ -170,3 +172,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-19 v1.13 更新｜§2.1 補入兩項 V2 影音技能、台灣繁體中文文案潤飾技能與 OpenMontage 參考文件；記錄公開查閱版本、作者測試與未驗證界線，銜接解說影片工作流及模板。
 
 2026-12-19 v2.0 更新｜新增 §3.1 目標環境的工具及技能盤點、選擇、按需安裝與驗證操作入口；首次使用者可由 Agent 補足必要缺口，保留既有已驗證環境與實際授權、校園限制。
+
+2026-12-19 v2.1 更新｜三項解說技能及 VoxCPM2 完整本機模型依端到端實測更新證據等級；補 audio.cpp 參考逐字稿的模式參數、跨 Agent 直接讀取技能、實際工具執行入口與環境依附性。
