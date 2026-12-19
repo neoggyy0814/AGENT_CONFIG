@@ -11,7 +11,7 @@
 - [解說影片製作工作流](Explainer_Video_Workflow.md)：何時做內容、口語腳本、視聽雙軌、分鏡及製作。
 - [解說影片設計模板](Explainer_Video_Templates.md)：概念及敘事如何組織。
 - 本指南：如何選用動態設計方法、查找元件、整合工程、累積並維護共用資產。
-- [影音工具與技能索引](Media_Tool_Index.md)：引擎與技能及其證據等級；操作細節以適用的官方文件、技能與實際環境為準。
+- [影音工具與技能索引](Media_Tool_Index.md)：引擎、技能、素材來源及其證據等級（本指南相關代號見 §3 表、配方 `R-motion-graphics`）；操作細節以適用的官方文件、技能與實際環境為準。
 
 公開知識庫保存方法、選材依據及公開來源；共用素材庫保存實際可重用的元件原始碼、合法共用資產、必要說明及代表預覽；設備指南保存本機實際路徑、工具版本、可用狀態及證據；各專案保存實際採用的版本、修改、素材來源、音畫時間資料及成品。技能、共用工具和元件素材是不同資源，不因建立素材庫而重複安裝工具或散置技能。
 
@@ -37,11 +37,11 @@
 
 | 分工 | 候選來源 | 採用方式與限制 |
 |---|---|---|
-| HTML／影片時間軸、逐格輸出 | [HyperFrames](https://github.com/heygen-com/hyperframes)、[官方技能指南](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/skills.mdx) | 可作為新一輪多媒材解說的主要試作路線；依實際版本確認 CLI、技能、素材及渲染配置，先用代表段驗證。其即時簡報模式與線性影片輸出不同；需採用能完整渲染的影片合成時間軸，不能直接假定即時互動簡報可輸出為完整 MP4。見[簡報模式文件](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/slideshow.mdx)。 |
-| 動態排程、緩動及局部動畫 | [GSAP](https://gsap.com/docs/v3/GSAP/Timeline/)、[GSAP Skills](https://github.com/greensock/gsap-skills)、[HyperFrames 的 GSAP 指南](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/gsap-animation.mdx) | 以主時間軸控制圖層、遮罩、進出場、連續動作；依需要選外掛，核對版本與授權。時間軸須能確定性定位每一影格。HyperFrames 與既有 HTML／SVG＋GSAP＋Playwright 路線依專案擇一，不另建立互相競爭的主時鐘。 |
-| 構圖、動態簡報與風格 | [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) | 借鑑排版、視覺層級、字體、原創風格及動態簡報設計方法；轉為固定時間的影片場景，不直接把互動導覽、自動播放或捲動事件當成渲染時間軸。 |
-| 可借鑑的元件與場景 | [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit)、[遷移說明](https://github.com/nateherkai/herk-edit-kit/blob/main/docs/MIGRATION.md)、[HyperFrames Registry 技能](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) | 依實際來源與授權挑選圖文動畫、字幕、風格及場景元件；Herk Edit Kit 的風格與場景資料、技能或舊版樣式卡，需各自確認成熟度、相依性及實際呈現，不能視為全部已渲染驗證或可直接混用。不整庫下載及安裝所有技能；只納入需求明確、可編輯且通過本地驗證的項目。 |
-| 既有替代工程路線 | [Remotion](https://www.remotion.dev/)、[Remotion Skills](https://www.remotion.dev/docs/ai/skills)、[Remotion 元件文件](https://www.remotion.dev/docs/elements) | 適合已有 React／程式化影片的專案，沿用依影格計算的元件、圖片、影音與場景配置。核對現行[授權條件](https://www.remotion.dev/docs/license/faq)。不因加入新技能而強制遷移已有正常工程；跨引擎移植設計需另測。 |
+| HTML／影片時間軸、逐格輸出 | `T-remotion-hyperframes`、`S-hyperframes`：[HyperFrames](https://github.com/heygen-com/hyperframes)、[官方技能指南](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/skills.mdx) | 可作為新一輪多媒材解說的主要試作路線；依實際版本確認 CLI、技能、素材及渲染配置，先用代表段驗證。其即時簡報模式與線性影片輸出不同；需採用能完整渲染的影片合成時間軸，不能直接假定即時互動簡報可輸出為完整 MP4。見[簡報模式文件](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/slideshow.mdx)。 |
+| 動態排程、緩動及局部動畫 | `T-gsap`、`S-gsap-skills`：[GSAP](https://gsap.com/docs/v3/GSAP/Timeline/)、[GSAP Skills](https://github.com/greensock/gsap-skills)、[HyperFrames 的 GSAP 指南](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/gsap-animation.mdx) | 以主時間軸控制圖層、遮罩、進出場、連續動作；依需要選外掛，核對版本與授權。時間軸須能確定性定位每一影格。HyperFrames 與既有 HTML／SVG＋GSAP＋Playwright 路線依專案擇一，不另建立互相競爭的主時鐘。 |
+| 構圖、動態簡報與風格 | `S-frontend-slides`：[Frontend Slides](https://github.com/zarazhangrui/frontend-slides) | 借鑑排版、視覺層級、字體、原創風格及動態簡報設計方法；轉為固定時間的影片場景，不直接把互動導覽、自動播放或捲動事件當成渲染時間軸。 |
+| 可借鑑的元件與場景 | `A-herk-edit-kit`、`A-hyperframes-registry`：[Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit)、[遷移說明](https://github.com/nateherkai/herk-edit-kit/blob/main/docs/MIGRATION.md)、[HyperFrames Registry 技能](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-registry) | 依實際來源與授權挑選圖文動畫、字幕、風格及場景元件；Herk Edit Kit 的風格與場景資料、技能或舊版樣式卡，需各自確認成熟度、相依性及實際呈現，不能視為全部已渲染驗證或可直接混用。不整庫下載及安裝所有技能；只納入需求明確、可編輯且通過本地驗證的項目。 |
+| 既有替代工程路線 | `T-remotion-hyperframes`、`S-remotion-skills`：[Remotion](https://www.remotion.dev/)、[Remotion Skills](https://www.remotion.dev/docs/ai/skills)、[Remotion 元件文件](https://www.remotion.dev/docs/elements) | 適合已有 React／程式化影片的專案，沿用依影格計算的元件、圖片、影音與場景配置。核對現行[授權條件](https://www.remotion.dev/docs/license/faq)。不因加入新技能而強制遷移已有正常工程；跨引擎移植設計需另測。 |
 
 原始來源供按需閱讀；版本、套件名稱、技能內容、安裝方法、授權、下載及網路需求以採用當時的原文為準。HyperFrames 採用時應鎖定實際可用版本及必要技能，工具和技能已建立且有有效證據時沿用。外部技能的預設引擎、雲端素材或語音方法不覆蓋專案已確認的選型與資料傳輸授權。
 
@@ -107,7 +107,7 @@
 - 名稱、ID、版本、用途、適合或不適合的資訊情境、相容引擎及其版本／相依。
 - 可編輯的程式或圖形來源、可換內容或參數（例如圖片、字幕、標籤、位置、顏色、時長、入退場），以及使用方式。
 - 實際來源連結或自製紀錄、適用授權、署名及可修改或再分發條件。
-- 代表預覽、驗證狀態及證據：候選／已工程驗證／已感知審查／已人工驗收，實際適用範圍及已知限制。尚未實測者不標為已驗證。
+- 代表預覽、驗證狀態及證據：依[工具索引](Media_Tool_Index.md) §1 的證據標記（C、D 候選或文件確認，U 已工程驗證，另記已感知審查，A 已人工驗收），實際適用範圍及已知限制。尚未實測者不標為已驗證。
 
 相容引擎及版本與設計 ID 分別記錄；同一設計若有不同引擎實作，可在不同版本或變體中清楚區分。既有已驗證元件版本不直接覆蓋，新的可重用改版另存版本並記錄差異；保留仍被專案引用的必要版本。預覽不取代可編輯來源，操作文件不必重複整套外部技能。
 

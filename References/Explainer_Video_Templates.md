@@ -150,6 +150,6 @@
 
 模板為依解說需求重新整理的方法，不是外部技能全文、原專案的固定架構或實測成效承諾。
 - 教育影片的聲畫互補、分段、重點提示和學習活動：Brame (2016) [原文](https://academic.wlu.edu/wp-content/uploads/2020/04/Brame-2016-effective-videos.pdf)。目標、既有知識與評量對應：CMU Eberly Center [Teaching Principles](https://www.cmu.edu/teaching/principles/teaching.html)、[Assessing Prior Knowledge](https://www.cmu.edu/teaching/designteach/teach/priorknowledge.html)。
-- 口語試讀、影片場景交接、文字潤飾及動態分鏡候選技能：來源、版本與證據見 [影音工具與技能索引](Media_Tool_Index.md) §2.1。
+- 口語試讀、影片場景交接、文字潤飾及動態分鏡候選技能：來源、版本與證據見 [影音工具與技能索引](Media_Tool_Index.md) §2。
 - OpenMontage 方法參考（2026-12-19 查閱，Git commit `4daa0566053be270ee6109dee0b0c940bcce7301`）：[解說腳本](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/pipelines/explainer/script-director.md)、[解說場景](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/pipelines/explainer/scene-director.md)、[動畫場景](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/pipelines/animation/scene-director.md)、[敘事方法](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/creative/storytelling.md)。借鑑內容到場景的映射、視覺揭露與敘事方法；上述是完整框架內的參考文件，非全部為可獨立安裝的 Agent Skills，不直接套用其渲染器、固定敘事節奏或階段核可方式。
 - 模板源於已選定工作方法和公開專業資料。2026-12-19 短篇解說整合實測已使用底稿、口語腳本、預測及反例、視聽雙軌與理解檢核設計，低解析度完整動態分鏡協助發現重疊並改善資訊揭露；少用字試音依人工驗收後的裁決納入（§3.3）。不代表所有模板或其教學效果均已驗證；依題材、受眾與人工審查持續改善，實證界線見工作流 §5.1。
