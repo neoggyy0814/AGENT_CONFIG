@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v1.12｜整理日期：2026-12-19
+版本：v1.13｜整理日期：2026-12-19
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -12,15 +12,24 @@
 
 證據標記：U＝曾有局部使用經驗，限表列功能，非公開可獨立重現的驗證證據；D＝曾閱讀表列的公開原始文件，非執行驗證，未逐項獨立重查；C＝候選或既有參考路線，尚未完整核對官方文件。各標記供選材參考，不代表目前已安裝、適用當前版本、已完成安全或品質驗證。實際採用時核對表列公開來源、版本、授權、平台與必要功能；具體設備實證留原機或專案。
 
-### 2.1 導演、動態設計與品質審查
+### 2.1 編劇、導演、動態設計與品質審查
 
 | 資源／原始來源 | 功能與搭配 | 選用界線 | 證據 |
 |---|---|---|---|
+| 影片編劇（[video-scriptwriter](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-scriptwriter/SKILL.md)） | 先建立受眾與訊息主軸，再以口語單元撰稿、試讀、檢查解說及事實、交付旁白與場景規劃；V2.0.0 | MIT；按需求調整角色與寫作模式；中文語意及時長不套英文單字數；與知識底稿比對，來源查證及教學設計仍按工作流 | D |
+| 說人話（[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw/blob/bbd893c485c4768bc5f7300a379f4bf8b270b2f4/SKILL.md)） | 台灣繁體中文文案潤飾、去除制式語感、保護事實及數字；V1.4.0 | MIT；適合編劇後的口語文案潤飾，不是事實查證、教學策略或 TTS；作者的 38 種寫作痕跡及 42 個評測案例不證明口語聽感 | D |
+| 影片製作（[video-production](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-production/SKILL.md)） | 與同庫編劇技能分工，含場景交接、暫用／選定音聲、動態分鏡、節奏、局部修改及可播放交付；V2.0.0 | MIT；既有動畫管線可沿用；不因技能範例安裝 Remotion、HyperFrames 或新語音模型，不照搬平台社群交付或額外核可程序；腳本相依（例如 Python、FFmpeg）依功能實際檢查 | D |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/4daa0566053be270ee6109dee0b0c940bcce7301/skills) 之解說／動畫／敘事文件 | 研究摘要到腳本、腳本到場景的映射、畫面資訊逐步揭露及動態分鏡思考；詳見[設計模板](Explainer_Video_Templates.md) §6 | 框架內部參考文件，非全部為可獨立安裝技能；只借鑑方法，非整套框架／授權或渲染選型；固定敘事結構、時間、引擎及核可程序不直接照搬 | D |
 | [motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 動作意圖、時長、緩動、進出場；搭配 GSAP 或其他時間軸 | 偏介面動效的設計知識，不是角色表演、骨架或美術生成器 | D |
 | [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 構圖、影格與動態品質檢查 | 早期專案；檢查結果不能代替觀看，先驗證執行相容性 | D |
 | [cinetic](https://github.com/Leonxlnx/cinetic) | 宣傳影片、動態元件、分鏡及 Remotion 路線 | 可借鑑設計方法；採用元件前核對相依及授權 | D |
 | [reanimate](https://github.com/NiazMorshed2007/reanimate) | 參考動畫拆解與時間比較 | 先確認 Windows、Bun 及 Agent 相容性；可用 FFmpeg 取樣替代部分功能 | D |
 | [Remotion Skills](https://www.remotion.dev/docs/ai/skills) | 程式化影片製作指南 | 適用 Remotion 路線；不因技能存在而遷移引擎 | C |
+
+**解說技能選型補充（2026-12-19）：** 上列影片編劇、說人話與影片製作為可互補的技能候選，優先以專案範圍安裝並取得本機辨識／調用、樣例輸出及品質證據。已核對公開原文（上述固定提交連結為查閱版本，不等於任何設備已安裝的版本）；技能放置及載入依 [Codex 官方指南](https://developers.openai.com/codex/skills)、各 Agent 的現行官方文件及專案授權。
+- SterlingChin 同庫 [V2 驗證紀錄](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/VERIFICATION.md) 記載原作者執行 56 項 Python 測試、21 項 Chrome 播放器檢查、兩個技能的 Codex／Claude Code 專案層安裝及部分獨立 Agent 行為檢查。渲染樣例是合成測試素材，不能證明台灣華語口語品質或教育解說成效；獨立採用規模與跨設備相容性亦不足以稱已廣泛驗證。
+- [speak-human-tw 說明及評測](https://github.com/Raymondhou0917/speak-human-tw/blob/bbd893c485c4768bc5f7300a379f4bf8b270b2f4/README.md) 提供 42 個案例（27 個應修改、15 個應保留）；原作者明示評測未衡量人味。此類文字檢核也不等於旁白實際聽感。
+- 本機技能安裝、實際使用、成品品質及人工核可分別判定，依此索引的 D 標記，以上無此新增技能組合的代表性作品實證。採用時依 [解說影片製作工作流](Explainer_Video_Workflow.md) 控制前後期範圍及人工確認；不強制全套技能、一次安裝所有相依、轉換引擎或擴增交付項目。被個別技能涵蓋的程序不另重複定義。
 
 ### 2.2 美術、素材與角色
 
@@ -145,3 +154,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-17 v1.10 更新｜新增 Filament（U）、ozz-animation（C）、Quaternius 人物與動作庫（U）、Blender IK 約束（U）；VRM 外掛、GSAP、Playwright／FFmpeg、edge-tts／MMS 依實際使用經驗改為 U 並補界線；「人工」改為依當下 Agent 圖形介面能力判斷。
 
 2026-12-19 v1.12 更新｜依實景建築重建及互動式網頁結案經驗補 §2.4：bpy、OpenCV／SciPy、Modly／TRELLIS.2 已用功能及限制，Blender MCP 及攝影測量的證據界線，拆分 Three.js（U）與 three.quarks（C）。
+
+2026-12-19 v1.13 更新｜§2.1 補入兩項 V2 影音技能、台灣繁體中文文案潤飾技能與 OpenMontage 參考文件；記錄公開查閱版本、作者測試與未驗證界線，銜接解說影片工作流及模板。
