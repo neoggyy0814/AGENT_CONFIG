@@ -1,6 +1,6 @@
 # 影音工具與技能索引
 
-版本：v2.1｜整理日期：2026-12-19
+版本：v2.2｜整理日期：2026-12-19
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -59,7 +59,7 @@
 | [D3.js](https://d3js.org/) | 資料映射、圖表、地圖 | 與 SVG／GSAP 搭配時避免多套時間控制互相干擾 | C |
 | [GSAP](https://gsap.com/docs/v3/)、[Anime.js](https://animejs.com/) | 時間軸、緩動、錯開出場。GSAP 已用暫停時間軸、標籤與絕對秒數定位，讓預覽與逐格擷取共用同一入口 | 功能重疊，通常選一個主時間軸；GSAP 只負責時鐘，不負責角色表演設計 | U（GSAP） |
 | [Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/) | 確定時間擷取、合成、編碼、響度與檔案檢查 | 瀏覽器字型、影片尋址、影格完整性及音畫同步。已用於逐格擷取、離線網頁操作與本機播放測試；播放器掉格數含定位，不等於檔案缺格 | U |
-| [Remotion](https://www.remotion.dev/)、[HyperFrames](https://github.com/heygen-com/hyperframes) | 程式化影片框架候選 | 比較既有輸出架構的實質差距；HyperFrames 專案識別及版本需再核對 | C |
+| [Remotion](https://www.remotion.dev/)、[HyperFrames](https://github.com/heygen-com/hyperframes) | 程式化影片框架候選 | 比較既有輸出架構的實質差距；HyperFrames 的官方文件與候選搭配見 §2.6，依實際版本核對 | C |
 | [Motion Canvas](https://motioncanvas.io/)、[比較](https://www.remotion.dev/docs/compare/motion-canvas) | TypeScript 程序式向量資訊動畫，內建公式與程式碼元件 | 開源；只繪 Canvas 內容，與 Remotion 擇一為主時間軸 | C |
 | [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | 以程式產生剪輯時間軸交換檔，供剪輯軟體匯入精修 | 各剪輯軟體支援的欄位不同，匯入後核對轉場、速度與音軌 | C |
 | [OBS Studio](https://obsproject.com/) | 圖形介面：真人示範的桌面錄影 | 程式路線的替代是 FFmpeg 螢幕擷取 | C |
@@ -119,6 +119,10 @@
 
 **VoxCPM2 參數實測補充（2026-12-19）：** 本案 audio.cpp 推論版本僅提供 `--reference-text` 時，逐字稿未生效；同句同條件下有無逐字稿得到相同雜湊，查核後增加 `--request-option ultimate_clone=true` 才啟用相應模式且輸出改變，但人工試聽仍有口音問題。先查實際版本文件、選項相依與執行證據，再以受控短句比較；隨機生成的輸出差異或相同結果本身不宜當成所有版本與參數的充分證明。參考音長度、取樣率與可用模式依所用引擎核對，不把單一測試環境上限寫成通用規格。完整模型及量化文字描述均有短句認可證據，詳見 [製作方法](Media_Production.md) §3.4.3。
 
+### 2.6 動態圖文、簡報式動畫及元件庫
+
+詳細搭配、原始來源、選用條件及資產整合見[動態視覺元件庫使用指南](Motion_Graphics_Library.md) §3–§6。候選來源依功能分工：HyperFrames（官方影片框架、CLI、Registry 與技能）、GSAP Skills（動態排程）、Frontend Slides（簡報設計及視覺方法）、Herk Edit Kit（候選元件、風格、場景）、Remotion Skills（替代的既有程式化影片路線）。公開方法與文件已有參考（D），上述新搭配未完成本機使用或人工驗收；不因此將任何個別元件標為 U。保留現有引擎依需求選用，不強制全套安裝或整庫複製。已具有效證據的版本、工具和元件直接沿用，新增或跨引擎移植時先做代表短片。
+
 ## 3. 選型及維護方法
 
 角色動畫可保留既有合成時間軸，另比較可指定時間的角色執行階段與離線透明影格序列。前者需驗證倒跳、狀態重建、遮罩及變形支援；後者需驗證透明度、預載、容量、局部替換及原始動畫工程可編輯性。兩者均須確認同一時間點的輸出一致性。大型圖像模型先依實際硬體、記憶體、授權及推論成本篩選，不由其他 GPU 的支援紀錄推定可用。
@@ -174,3 +178,5 @@ Spine 權重與 Stretchyman 為公開方法參考，文件查閱不等於編輯�
 2026-12-19 v2.0 更新｜新增 §3.1 目標環境的工具及技能盤點、選擇、按需安裝與驗證操作入口；首次使用者可由 Agent 補足必要缺口，保留既有已驗證環境與實際授權、校園限制。
 
 2026-12-19 v2.1 更新｜三項解說技能及 VoxCPM2 完整本機模型依端到端實測更新證據等級；補 audio.cpp 參考逐字稿的模式參數、跨 Agent 直接讀取技能、實際工具執行入口與環境依附性。
+
+2026-12-19 v2.2 更新｜新增 §2.6 動態圖文、簡報動畫與可重用元件的候選技能及指南入口；區分公開參考、單項已用工具及尚未經實測的新整合路線。
