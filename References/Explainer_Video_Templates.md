@@ -153,7 +153,3 @@
 - 口語試讀、影片場景交接、文字潤飾及動態分鏡候選技能：來源、版本與證據見 [影音工具與技能索引](Media_Tool_Index.md) §2.1。
 - OpenMontage 方法參考（2026-12-19 查閱，Git commit `4daa0566053be270ee6109dee0b0c940bcce7301`）：[解說腳本](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/pipelines/explainer/script-director.md)、[解說場景](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/pipelines/explainer/scene-director.md)、[動畫場景](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/pipelines/animation/scene-director.md)、[敘事方法](https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/skills/creative/storytelling.md)。借鑑內容到場景的映射、視覺揭露與敘事方法；上述是完整框架內的參考文件，非全部為可獨立安裝的 Agent Skills，不直接套用其渲染器、固定敘事節奏或階段核可方式。
 - 模板源於已選定工作方法和公開專業資料。2026-12-19 短篇解說整合實測已使用底稿、口語腳本、預測及反例、視聽雙軌與理解檢核設計，低解析度完整動態分鏡協助發現重疊並改善資訊揭露；少用字試音依人工驗收後的裁決納入（§3.3）。不代表所有模板或其教學效果均已驗證；依題材、受眾與人工審查持續改善，實證界線見工作流 §5.1。
-
-2026-12-19 v1.0｜初建解說策略選擇表、知識底稿、口語腳本、視聽雙軌腳本及理解檢核模板，加入可調整的動態分鏡方法與示例。
-
-2026-12-19 v1.1｜新增 §3.3 本片少用字與旁白試音模板，補動態分鏡的揭露時機及實測範圍。
