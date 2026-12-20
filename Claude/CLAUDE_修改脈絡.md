@@ -173,8 +173,8 @@
 
 ## 十四、技能統一 `custom-` 前綴（2026-12-20，版本號不變）
 
-使用者裁決：自建技能統一以 `custom-` 開頭以便辨識。底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。七個技能的資料夾與 `name` 改為 `custom-engineering-method`、`custom-task-handoff`、`custom-verify-acceptance`、`custom-formal-delivery`、`custom-retention-cleanup`、`custom-project-starter`、`custom-alignment-summary`；手動呼叫改為 `/custom-project-starter`、`/custom-alignment-summary`。`CLAUDE.md` 技能觸發表、各技能間引用、第一章部署表及現行對照表同步更新；Execution 補「新建的使用者自訂技能採 `custom-` 前綴，原廠與第三方識別字保留」，與 Codex 9.2 同義。技能內容、觸發條件及權責不變；第十三章以前的歷史記載保留舊名。共用正本改名對 Codex 的影響見 `CODEX/AGENT_CONTEXT.md` 9.3。
+使用者裁決：自建技能統一以 `custom-` 開頭以便辨識。底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。七個技能的資料夾與 `name` 改為 `custom-engineering-method`、`custom-task-handoff`、`custom-verify-acceptance`、`custom-formal-delivery`、`custom-retention-cleanup`、`custom-project-starter`、`custom-alignment-summary`；手動呼叫改為 `/custom-project-starter`、`/custom-alignment-summary`。`CLAUDE.md` 技能觸發表、各技能間引用、第一章部署表及現行對照表同步更新；Execution 補「新建的使用者自訂技能採 `custom-` 前綴，原廠與第三方識別字保留」，與 Codex 9.2 同義。開頭的技能備援原本另為 `custom-formal-delivery` 重複定義一套，依統一原則併成適用所有列出技能的單一規定（找不到時直接讀已部署 `SKILL.md`；仍不可用則說明缺漏、只停受影響決策，不推定授權、不自創程序規則、不覆寫已驗收成果）。共用技能「Optional independent review」的平台對照改寫為較不易誤讀的句型，內容不變。技能內容、觸發條件及權責不變；第十三章以前的歷史記載保留舊名。共用正本改名對 Codex 的影響見 `CODEX/AGENT_CONTEXT.md` 9.3。
 
-**部署更新：** 先部署七個新名稱資料夾，重開後以 `/skills` 確認新名稱出現，再部署相同提交的 `CLAUDE.md`；確認後移除 `~/.claude/skills/` 下七個舊名稱資料夾，避免新舊技能同時被發現而重複觸發。舊資料夾若被 Codex 入口的參考檔連結，先依 9.3 改指新路徑。雙機各自執行。
+**部署更新：** 先部署七個新名稱資料夾，重開後以 `/skills` 確認新名稱出現，再部署相同提交的 `CLAUDE.md`；確認後移除 `~/.claude/skills/` 下七個舊名稱資料夾，避免新舊技能同時被發現而重複觸發。Codex 改為直接連結同一正本目錄（見 `CODEX/AGENT_CONTEXT.md` 9.3）。雙機各自執行。
 
 **驗收界線：** 識別字以工具全文比對，確認現行文件無殘留舊名；未經獨立複驗、目標機辨識及行為實測。

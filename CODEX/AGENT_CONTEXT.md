@@ -12,14 +12,13 @@
 
 | 文件 | 版本／定位 | 大小（UTF-8 bytes） |
 |---|---|---|
-| `CODEX/AGENTS.md` | v3.7；Codex 全域常駐核心（英文；與正式交付技能共同構成全域） | 26,279 |
-| `CODEX/AGENTS_CN.md` | v3.7；繁體中文功能等價核心對照 | 21,667 |
+| `CODEX/AGENTS.md` | v3.7；Codex 全域常駐核心（英文；與正式交付技能共同構成全域） | 26,220 |
+| `CODEX/AGENTS_CN.md` | v3.7；繁體中文功能等價核心對照 | 21,627 |
 | `CODEX/Project_Starter_Seed.md` | v3.4；專案啟動種子，一次性初始化，須搭配有效全域 | 48,837 |
 | `CODEX/Codex_Cloud.md` | v2.0；雲端網站開發、測試及發布 | 5,145 |
 | `CODEX/dot.md` | v2.0；長期助理及跨 Agent 協調（修訂歷史見 `dot_修改脈絡.md`） | 13,528 |
 | `Claude/CLAUDE.md` 及 `Claude/skills/` | v1.6；Claude Code 的全域核心及流程技能（脈絡見 `Claude/CLAUDE_修改脈絡.md`） | 15,715（核心） |
-| `Claude/skills/custom-formal-delivery/SKILL.md` | v1.0；Codex、Claude 共用的正式交付全域技能正本（第九章） | 11,760 |
-| `CODEX/skills/custom-formal-delivery/SKILL.md` | Codex 自訂技能載入入口（共用正本見上列；9.2） | 1627 |
+| `Claude/skills/custom-formal-delivery/SKILL.md` | v1.0；Codex、Claude 共用的正式交付全域技能正本（第九章） | 11,759 |
 | `References/` | 跨 Agent 按需引用的專業／平台知識庫，非執行指令；各檔實際版本見現行 References 索引與正文 | — |
 | `LLM通用指令設計憲法.md` | v2.1；設計與驗收依據，不參與日常執行（修訂見其修改脈絡第十五章） | 12,819 |
 
@@ -229,7 +228,7 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 
 底本：main `7609798b1c58f27f0136151bc64695c9ea28c94a`。使用者要求僅先拆一項，優先挑非常駐且常駐效益較低的大段，並採共用技能單一正本。第 4 步約 8.6 KB，為最大步驟；其詳細規範在交付、版本、報告及交接決策時才需要。第 5 步較少觸發但僅約 2.4 KB，暫不拆。原第 4 步九項功能全部移至既有 `Claude/skills/formal-delivery/SKILL.md`，調整平台名稱、相依引用及審查對象；保持該儲存庫路徑唯一正本，不搬移歷史檔、不新建第二份 Codex 技能正本。Core 保留強制、提前載入觸發，文件最小充分的常駐方向，以及不可用時的局部停止與授權保護。Codex 原則 5 將全域技能與核心同層；Claude 既有原則 8 已同層。其他步驟與憲法保持既有內容；本章後續局部改善種子與根目錄判定，其他先前待裁決修訂不混入；初始化仍依種子 0.4 核對有效全域（包含所需技能）。
 
-**首次部署原則（Codex 入口已由 9.2 更新）：** 同機可由兩個 Agent 的個人技能入口指向同一已授權本機技能目錄；Codex `~/.agents/skills/formal-delivery/`、Claude Code `~/.claude/skills/formal-delivery/`（有自訂設定目錄從實際設定）。兩者官方文件均支持技能目錄符號連結（2026-12-20 查閱：https://developers.openai.com/codex/skills 、https://code.claude.com/docs/en/skills）；採用標準 `name`、`description` 前置中繼資料，不需平台轉譯。Windows 的連結建立權限、實際辨識及載入須在目標機核對。可使用已部署 Claude 目錄作共用本機目錄，或使用正式儲存庫本機複本；必要時由同一正本派生同步部署副本並核對內容，副本不作第二套維護來源。不將連結建入公開 Git 工作樹，不把未驗證的連結視為已部署，不強制遷移正常環境；先驗技能後才更換核心。回復採同期底本核心及原技能，不混用版本。
+**部署原則（9.3 起恢復直接共用）：** 同機可由兩個 Agent 的個人技能入口指向同一已授權本機技能目錄；Codex `~/.agents/skills/custom-formal-delivery/`、Claude Code `~/.claude/skills/custom-formal-delivery/`（有自訂設定目錄從實際設定）。兩者官方文件均支持技能目錄符號連結（2026-12-20 查閱：https://developers.openai.com/codex/skills 、https://code.claude.com/docs/en/skills）；採用標準 `name`、`description` 前置中繼資料，不需平台轉譯。Windows 的連結建立權限、實際辨識及載入須在目標機核對。可使用已部署 Claude 目錄作共用本機目錄，或使用正式儲存庫本機複本；必要時由同一正本派生同步部署副本並核對內容，副本不作第二套維護來源。不將連結建入公開 Git 工作樹，不把未驗證的連結視為已部署，不強制遷移正常環境；先驗技能後才更換核心。回復採同期底本核心及原技能，不混用版本。
 
 **證據界線：** v3.7（Codex）／v1.6（Claude）經使用者 12-20 裁決正式採用並授權集中推送。修訂者靜態自審，尚未獨立驗收、部署或行為實測。靜態核對不證明平台實際辨識、模型遵循或額度節省；兩平台均須驗證技能發現、實際調用及典型交付，另確認純問答不載入正文。日後按實測決定是否進一步拆分。
 
@@ -247,6 +246,8 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 
 **驗收界線：** 靜態差異自審確認範圍、雙語觸發及備援、共用正本無改動；未進行獨立複驗、目標機辨識／實際載入及行為實測。不得以入口或參考檔存在推定已有效調用。
 
-### 9.3 Claude 端技能前綴（2026-12-20）
+### 9.3 Claude 端技能前綴與恢復直接共用（2026-12-20）
 
-使用者裁決 Claude 端自建技能同樣改用 `custom-` 前綴。底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。共用正本路徑改為 `Claude/skills/custom-formal-delivery/SKILL.md`，Codex 入口的正本路徑及說明同步更新；入口功能、9.2 的部署方式及 Codex 核心不變。Claude 端細節見 `Claude/CLAUDE_修改脈絡.md` 第十四章。已依 9.2 部署 Codex 入口者，`references/formal-delivery.md` 若連結到 Claude 部署目錄，須改指新路徑 `~/.claude/skills/custom-formal-delivery/SKILL.md`。正本與 Codex 入口同名後，9.2 的入口間接層是否仍需保留，待使用者裁決。
+使用者裁決 Claude 端自建技能同樣改用 `custom-` 前綴，底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。共用正本改為 `Claude/skills/custom-formal-delivery/SKILL.md`，與 Codex 技能同名，9.2 入口間接層的成因消失。使用者裁決移除 `CODEX/skills/custom-formal-delivery/` 入口及 `references/formal-delivery.md` 參考檔配置，恢復 9.1 部署原則：兩平台個人技能入口直接連結或核對複製同一正本目錄。Codex 核心中英文的備援改回「直接讀取已部署 `SKILL.md`」，觸發、權責及局部備援功能不變；v3.7 維持，以提交識別。Claude 端細節見 `Claude/CLAUDE_修改脈絡.md` 第十四章。
+
+**部署更新：** 已依 9.2 部署入口者，新連結確認可辨識後，舊入口資料夾（含參考檔）退場。靜態自審，未獨立複驗及目標機實測。
