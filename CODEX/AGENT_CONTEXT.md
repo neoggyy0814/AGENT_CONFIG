@@ -18,8 +18,8 @@
 | `CODEX/Codex_Cloud.md` | v2.0；雲端網站開發、測試及發布 | 5,145 |
 | `CODEX/dot.md` | v2.0；長期助理及跨 Agent 協調（修訂歷史見 `dot_修改脈絡.md`） | 13,528 |
 | `Claude/CLAUDE.md` 及 `Claude/skills/` | v1.6；Claude Code 的全域核心及流程技能（脈絡見 `Claude/CLAUDE_修改脈絡.md`） | 15,715（核心） |
-| `Claude/skills/formal-delivery/SKILL.md` | v1.0；Codex、Claude 共用的正式交付全域技能正本（第九章） | 11,746 |
-| `CODEX/skills/custom-formal-delivery/SKILL.md` | Codex 自訂技能載入入口（共用正本見上列；9.2） | 1,637 |
+| `Claude/skills/custom-formal-delivery/SKILL.md` | v1.0；Codex、Claude 共用的正式交付全域技能正本（第九章） | 11,760 |
+| `CODEX/skills/custom-formal-delivery/SKILL.md` | Codex 自訂技能載入入口（共用正本見上列；9.2） | 1627 |
 | `References/` | 跨 Agent 按需引用的專業／平台知識庫，非執行指令；各檔實際版本見現行 References 索引與正文 | — |
 | `LLM通用指令設計憲法.md` | v2.1；設計與驗收依據，不參與日常執行（修訂見其修改脈絡第十五章） | 12,819 |
 
@@ -246,3 +246,7 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 **部署更新：** 各設備分別安裝 Codex 入口至有效個人技能目錄（通常 `~/.agents/skills/custom-formal-delivery/SKILL.md`），並於入口下配置 `references/formal-delivery.md`，優先連結至同一已採用版本的本機正本；不便連結則由正本產生並核對位元組相同的部署副本。參考檔在本機部署時提供，Git 中不另建正本。只在部署或同步時取用固定提交，不要求每次調用讀取網路。若已部署舊 Codex 入口，完成新入口與參考檔核對後才退場確認為本規則的舊入口，不改 Claude 目錄或其他技能。先確認新技能及參考檔，再部署相同提交的核心；雙機各自執行，既有專案保持原狀。原候選 ZIP 不作正式部署來源。此次維持 v3.7，具體部署以固定提交識別。
 
 **驗收界線：** 靜態差異自審確認範圍、雙語觸發及備援、共用正本無改動；未進行獨立複驗、目標機辨識／實際載入及行為實測。不得以入口或參考檔存在推定已有效調用。
+
+### 9.3 Claude 端技能前綴（2026-12-20）
+
+使用者裁決 Claude 端自建技能同樣改用 `custom-` 前綴。底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。共用正本路徑改為 `Claude/skills/custom-formal-delivery/SKILL.md`，Codex 入口的正本路徑及說明同步更新；入口功能、9.2 的部署方式及 Codex 核心不變。Claude 端細節見 `Claude/CLAUDE_修改脈絡.md` 第十四章。已依 9.2 部署 Codex 入口者，`references/formal-delivery.md` 若連結到 Claude 部署目錄，須改指新路徑 `~/.claude/skills/custom-formal-delivery/SKILL.md`。正本與 Codex 入口同名後，9.2 的入口間接層是否仍需保留，待使用者裁決。

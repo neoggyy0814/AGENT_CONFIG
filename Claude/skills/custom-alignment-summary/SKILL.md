@@ -1,5 +1,5 @@
 ---
-name: alignment-summary
+name: custom-alignment-summary
 description: 整理對齊事項：產出可貼入新對話的精簡摘要（結論、決策、待辦、修改脈絡及關鍵事實）。僅在使用者明確呼叫時執行。
 disable-model-invocation: true
 argument-hint: "[含歷史]"

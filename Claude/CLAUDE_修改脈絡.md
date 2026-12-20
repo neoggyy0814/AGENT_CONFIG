@@ -9,13 +9,13 @@
 | 儲存庫檔案 | 角色 | 部署位置（Windows 以 `%USERPROFILE%` 為家目錄） |
 |---|---|---|
 | `Claude/CLAUDE.md` | 全域常駐指令：原則、常駐防錯、技能觸發表、表達 | `~/.claude/CLAUDE.md` |
-| `Claude/skills/engineering-method/` | 專業方法選型、開發／目標環境、計畫（Codex 步驟 1） | `~/.claude/skills/engineering-method/` |
-| `Claude/skills/task-handoff/` | 任務交接紀錄、長期脈絡、產物規劃、核心文件職責（步驟 1 接續、步驟 2） | `~/.claude/skills/task-handoff/` |
-| `Claude/skills/verify-acceptance/` | 驗證、診斷、實際交付驗證、驗收標記（步驟 3） | `~/.claude/skills/verify-acceptance/` |
-| `Claude/skills/formal-delivery/` | 交付單元、交付位置、版本與回復、紀錄、回報、外部審查（步驟 4） | `~/.claude/skills/formal-delivery/` |
-| `Claude/skills/retention-cleanup/` | 保留與清理（步驟 5） | `~/.claude/skills/retention-cleanup/` |
-| `Claude/skills/project-starter/` | 專案啟動種子的啟動器，只能手動 `/project-starter` | `~/.claude/skills/project-starter/` |
-| `Claude/skills/alignment-summary/` | 「整理對齊事項」，只能手動 `/alignment-summary` | `~/.claude/skills/alignment-summary/` |
+| `Claude/skills/custom-engineering-method/` | 專業方法選型、開發／目標環境、計畫（Codex 步驟 1） | `~/.claude/skills/custom-engineering-method/` |
+| `Claude/skills/custom-task-handoff/` | 任務交接紀錄、長期脈絡、產物規劃、核心文件職責（步驟 1 接續、步驟 2） | `~/.claude/skills/custom-task-handoff/` |
+| `Claude/skills/custom-verify-acceptance/` | 驗證、診斷、實際交付驗證、驗收標記（步驟 3） | `~/.claude/skills/custom-verify-acceptance/` |
+| `Claude/skills/custom-formal-delivery/` | 交付單元、交付位置、版本與回復、紀錄、回報、外部審查（步驟 4） | `~/.claude/skills/custom-formal-delivery/` |
+| `Claude/skills/custom-retention-cleanup/` | 保留與清理（步驟 5） | `~/.claude/skills/custom-retention-cleanup/` |
+| `Claude/skills/custom-project-starter/` | 專案啟動種子的啟動器，只能手動 `/custom-project-starter` | `~/.claude/skills/custom-project-starter/` |
+| `Claude/skills/custom-alignment-summary/` | 「整理對齊事項」，只能手動 `/custom-alignment-summary` | `~/.claude/skills/custom-alignment-summary/` |
 | `Claude/CLAUDE_修改脈絡.md` | 本檔，不部署 | — |
 
 部署：`Claude/skills/` 底下各資料夾部署到 `~/.claude/skills/`，其中正式交付技能依第十三章由共用正本提供；已有相容本機技能先核對再更新，不強制遷移。必要技能先確認可辨識、可取得，再將 `CLAUDE.md` 部署到 `~/.claude/CLAUDE.md`（已有內容先比對再合併）。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。重開 Claude Code 後以 `/memory` 確認記憶載入，輸入 `/` 或 `/skills` 確認七個技能出現。設定了 `CLAUDE_CONFIG_DIR` 則改放該目錄。
@@ -36,13 +36,13 @@
 |---|---|---|
 | 個人版自訂指令 | 在 claude.ai 另行設定 | 語言、隱私、分析、查證、自主決策、表達併入原則 1、2、4、5、7 及第四章；與 Codex 原則重疊者合併為單一定義（憲法原則三）。 |
 | 專案規則檔 | `AGENTS.md` | 沿用 `AGENTS.md` 作為 Codex 與 Claude 共用的唯一專案規則；只有需要 Claude 專屬規則才建 `CLAUDE.md` 並先 `@AGENTS.md`。既有專案無須新增檔案。 |
-| 啟動種子 | 附件或指定正式文件，一次性 | 手動技能 `/project-starter` 只載入正式種子並做名詞對照，不複製種子，種子仍是唯一權威；種子 0.4 的「有效全域」對應 `CLAUDE.md` 加五個流程技能。 |
+| 啟動種子 | 附件或指定正式文件，一次性 | 手動技能 `/custom-project-starter` 只載入正式種子並做名詞對照，不複製種子，種子仍是唯一權威；種子 0.4 的「有效全域」對應 `CLAUDE.md` 加五個流程技能。 |
 | 設備指南 | `CODEX_HOME` 的 `SHARED_ENVIRONMENT.md` | 先找 `~/.claude/`，沒有再讀 `~/.codex/`，同機共用一份。 |
 | 權限 | 平台權限與確認 | Claude Code 權限提示只是下限，核准單次工具呼叫不擴大任務授權。 |
 | 接續與壓縮 | 中斷、重啟、上下文壓縮後讀交接紀錄 | 加入 `/compact` 與自動壓縮；待辦清單與 auto memory 不取代交接紀錄。 |
 | 外部獨立審查 | 交付時提議 Claude 審查 | 改為提議 Codex 或不共享本工作階段脈絡的另一個 Claude 對話；同工作階段子代理不算獨立。 |
 | Git | 未經核准不提交、加標籤、發布 | 保留；承認雲端工作階段的平台指令可能要求推送分支；強制推送、重設、改寫共用歷史仍需明確核准。 |
-| 整理對齊事項 | claude.ai 觸發詞 | 手動技能 `/alignment-summary`，可帶「含歷史」；不寫入記憶或專案紀錄。 |
+| 整理對齊事項 | claude.ai 觸發詞 | 手動技能 `/custom-alignment-summary`，可帶「含歷史」；不寫入記憶或專案紀錄。 |
 
 ## 四、v1.1｜拆分為常駐核心＋流程技能（2026-12-16）
 
@@ -170,3 +170,11 @@
 ### 13.1 多作品共同交付配置
 
 依 CODEX/AGENT_CONTEXT.md 9.1 的使用者回報及正式修正，CLAUDE.md 的 Cycle and root 與技能觸發表在新增作品前銜接共享技能；唯一交付配置的具體規則仍在正式交付技能，種子 v3.4 負責新初始化專案的配置、固化及文件核對；同步更新 project-starter 的種子版本註記。既有專案保留原有配置，不追溯補寫、搬移或清理；不另定義 Claude 專屬目錄制度。
+
+## 十四、技能統一 `custom-` 前綴（2026-12-20，版本號不變）
+
+使用者裁決：自建技能統一以 `custom-` 開頭以便辨識。底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。七個技能的資料夾與 `name` 改為 `custom-engineering-method`、`custom-task-handoff`、`custom-verify-acceptance`、`custom-formal-delivery`、`custom-retention-cleanup`、`custom-project-starter`、`custom-alignment-summary`；手動呼叫改為 `/custom-project-starter`、`/custom-alignment-summary`。`CLAUDE.md` 技能觸發表、各技能間引用、第一章部署表及現行對照表同步更新；Execution 補「新建的使用者自訂技能採 `custom-` 前綴，原廠與第三方識別字保留」，與 Codex 9.2 同義。技能內容、觸發條件及權責不變；第十三章以前的歷史記載保留舊名。共用正本改名對 Codex 的影響見 `CODEX/AGENT_CONTEXT.md` 9.3。
+
+**部署更新：** 先部署七個新名稱資料夾，重開後以 `/skills` 確認新名稱出現，再部署相同提交的 `CLAUDE.md`；確認後移除 `~/.claude/skills/` 下七個舊名稱資料夾，避免新舊技能同時被發現而重複觸發。舊資料夾若被 Codex 入口的參考檔連結，先依 9.3 改指新路徑。雙機各自執行。
+
+**驗收界線：** 識別字以工具全文比對，確認現行文件無殘留舊名；未經獨立複驗、目標機辨識及行為實測。
