@@ -28,7 +28,7 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Source = (Split-Path -Parent $PSScriptRoot),
+  [string]$Source,
   [string]$ClaudeDir = $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }),
   [string]$CodexHome = $(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }),
   [string]$CodexSkillsDir = (Join-Path (Join-Path $HOME '.agents') 'skills'),
@@ -39,7 +39,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = 'v1.0'
+# Windows PowerShell 5.1 的 param 預設值取不到腳本路徑，改在本體計算
+$ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $Source) { $Source = Split-Path -Parent $ScriptDir }
+$ScriptVersion = 'v1.0.1'
 $SharedSkill = 'custom-formal-delivery'
 
 # ---------- 共用函式 ----------
@@ -214,7 +217,7 @@ Say "  備份根目錄：$BackupRoot"
 $srcSkillsRoot = Join-Path $Source 'Claude\skills'
 $srcClaudeMd = Join-Path $Source 'Claude\CLAUDE.md'
 $srcAgentsMd = Join-Path $Source 'CODEX\AGENTS.md'
-$legacyFile = Join-Path $PSScriptRoot 'legacy-hashes.json'
+$legacyFile = Join-Path $ScriptDir 'legacy-hashes.json'
 foreach ($p in @($srcSkillsRoot, $srcClaudeMd, $srcAgentsMd, $legacyFile)) {
   if ((Get-State $p) -eq 'missing') { Fail "來源缺少 $p" }
 }

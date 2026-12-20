@@ -213,3 +213,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$Src\deploy\Deploy-AgentCon
 
 依 `自訂指令_修改脈絡.md` 第十三章使用者裁決：原則 7 原先寫「when hard to judge, lean on reversibility」再寫「no-clear-winner trade-offs … for the user to decide」，可回復且無明確較優解的實質取捨同時適用兩句。改為先交裁決，「otherwise」才自主採用較優做法、難判斷時依可回復性；文字內容不增刪功能。靜態自審，未獨立複驗。
 
+### 16.1 部署腳本 v1.0.1（2026-12-20）
+
+使用者首次 `-DryRun` 實測：Windows PowerShell 5.1 在 param 預設值內 `$PSScriptRoot` 為空，參數繫結即失敗（未進行任何檢查或變更）。改為在腳本本體以 `$PSScriptRoot` 或 `$MyInvocation.MyCommand.Path` 推得腳本目錄，`-Source` 未指定時取其上層。其餘邏輯不變。
