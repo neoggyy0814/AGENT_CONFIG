@@ -1,6 +1,6 @@
 # 專業參考知識庫索引
 
-版本：v2.4｜整理日期：2026-12-19
+版本：v2.5｜整理日期：2026-12-20
 
 性質：跨 Agent 的專業選材與方法知識，非指令、固定流程或安裝授權；依成果、實際工具與適用條件選用。舊來源或初步估計不代表現行服務能力或已驗證成果。
 
@@ -8,9 +8,9 @@
 
 | 文件 | 何時有參考價值 |
 |---|---|
-| [Media_Production.md](Media_Production.md) | **影音入口**：開頭「依需求選讀」表把任務對應到五份影音文件的章節。本文負責依影片類型選路線（§2.1，含配方欄）、按需環境建置（§1.1）、各領域做法（2D、3D、建築重建、語音）及品質驗收與跨 Agent 接續（§4） |
-| [Explainer_Video_Workflow.md](Explainer_Video_Workflow.md) | 教育與知識解說的半自動工作流：環境與技能建置（§0）、前期內容與靜態分鏡、使用者確認、後期製作與驗收；端到端實證與未驗證範圍（§5） |
-| [Explainer_Video_Templates.md](Explainer_Video_Templates.md) | 解說策略、知識底稿、口語腳本、選聲與少用字試音（§3.3）、視聽雙軌與分鏡、理解檢核模板 |
+| [Media_Production.md](Media_Production.md) | **影音入口**：開頭「依需求選讀」表把任務對應到五份影音文件的章節。本文負責依影片類型選路線（§2.1，含配方欄）、按需環境建置（§1.1）、各領域做法（2D、3D、建築重建、語音與辨識輔助品管 §3.4.4）及品質驗收與跨 Agent 接續（§4） |
+| [Explainer_Video_Workflow.md](Explainer_Video_Workflow.md) | 教育與知識解說的半自動工作流：環境與技能建置（§0）、前期內容與靜態分鏡、使用者確認、後期重新選讀與選型（§3）、製作與驗收；端到端實證與未驗證範圍（§5） |
+| [Explainer_Video_Templates.md](Explainer_Video_Templates.md) | 解說策略、知識底稿、口語腳本、選聲與少用字試音（§3.3）、視聽雙軌、資訊密度與證據標註（§4.1）、提問停留及理解檢核模板 |
 | [Motion_Graphics_Library.md](Motion_Graphics_Library.md) | 動態圖文元件的選用與整合（§3、§3.1），以及共用素材庫的建置、索引、授權與回存（§4–§5） |
 | [Media_Tool_Index.md](Media_Tool_Index.md) | 影音查表中樞：技能（§2，`S-`）、工具（§3，`T-`）、素材與元件來源（§4，`A-`）、搭配配方（§5，`R-`），證據標記 C／D／U／A（§1）；缺少工具或技能時依 §6.1 選擇、安裝及驗證 |
 | [Web_Development.md](Web_Development.md) | 網站、離線教材、互動網頁、Three.js 與 3D 互動（§3）、GLB／材質烘焙與雙版交付（§3.1）、即時操作效能及畫質驗收（§3.2）、瀏覽器驗證 |

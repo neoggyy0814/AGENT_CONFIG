@@ -1,6 +1,6 @@
 # 影音工具、技能與素材索引
 
-版本：v2.4｜整理日期：2026-12-19
+版本：v2.5｜整理日期：2026-12-20
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -41,6 +41,10 @@
 | `S-video-scriptwriter` | 影片編劇（[video-scriptwriter](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-scriptwriter/SKILL.md)） | 前期；先建立受眾與訊息主軸，再以口語單元撰稿、試讀、檢查解說及事實、交付旁白與場景規劃；V2.0.0 | MIT；按需求調整角色與寫作模式；中文語意及時長不套英文單字數；與知識底稿比對，來源查證及教學設計仍按工作流 | A |
 | `S-speak-human-tw` | 說人話（[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw/blob/bbd893c485c4768bc5f7300a379f4bf8b270b2f4/SKILL.md)） | 前期；台灣繁體中文文案潤飾、去除制式語感、保護事實及數字；V1.4.0 | MIT；適合編劇後的口語文案潤飾，不是事實查證、教學策略或 TTS；作者的 38 種寫作痕跡及 42 個評測案例不證明口語聽感 | A |
 | `S-video-production` | 影片製作（[video-production](https://github.com/SterlingChin/video-production-skills/blob/7c06790e9bc1d83662b749b2fa09e62fe8c2b1ef/skills/video-production/SKILL.md)） | 前期與後期；與同庫編劇技能分工，含場景交接、暫用／選定音聲、動態分鏡、節奏、局部修改及可播放交付；V2.0.0 | MIT；既有動畫管線可沿用；不因技能範例安裝 Remotion、HyperFrames 或新語音模型，不照搬平台社群交付或額外核可程序；腳本相依（例如 Python、FFmpeg）依功能實際檢查 | A |
+| `S-made-to-stick` | 核心訊息提煉（[made-to-stick](https://github.com/wondelai/skills)） | 前期；提煉核心思想、具體與可信的表達 | 已有整合使用紀錄，非個別成效比較；實際版本、內容及授權按採用時核對 | U |
+| `S-data-storytelling` | 資料敘事（[data-storytelling](https://github.com/wshobson/agents)） | 前期；資料意義、敘事角度及證據呈現 | 不取代資料查證；已有整合使用紀錄，版本、內容及授權按採用時核對 | U |
+| `S-critical-thinking` | 批判思考與邏輯推理（[critical-thinking-logical-reasoning](https://github.com/sammcj/agentic-coding)） | 前期；審查論證、假設、因果及推論界線 | 不取代原始來源；已有整合使用紀錄，版本、內容及授權按採用時核對 | U |
+| `S-video-storytelling` | 影片敘事（[video-storytelling](https://github.com/nateherkai/herk-edit-kit)） | 後期；物件跨鏡延續、依台詞安排視覺、密集抽格檢查轉場 | 實際採用方法，不含真人口播、程式範例或整庫元件；技能獨立效益未比較，版本與授權按採用時核對 | U |
 | `S-openmontage-docs` | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/4daa0566053be270ee6109dee0b0c940bcce7301/skills) 之解說／動畫／敘事文件 | 前期；研究摘要到腳本、腳本到場景的映射、畫面資訊逐步揭露及動態分鏡思考；詳見[設計模板](Explainer_Video_Templates.md) §6 | 框架內部參考文件，非全部為可獨立安裝技能；只借鑑方法，非整套框架／授權或渲染選型；固定敘事結構、時間、引擎及核可程序不直接照搬 | D |
 | `S-motion-design` | [motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 後期；動作意圖、時長、緩動、進出場；搭配 GSAP 或其他時間軸 | 偏介面動效的設計知識，不是角色表演、骨架或美術生成器 | D |
 | `S-motionmaxxing` | [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 審查；構圖、影格與動態品質檢查 | 早期專案；檢查結果不能代替觀看，先驗證執行相容性 | D |
@@ -137,7 +141,8 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 | `T-azure-speech` | [Azure Speech](https://learn.microsoft.com/azure/ai-services/speech-service/language-support?tabs=tts)、[定價](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) | 台灣華語標準神經語音、SSML；進階音色候選 | 標準免費額度不必然涵蓋進階音色；區域、音色、計費及發布權利另查，不以 Edge 朗讀替代正式 API 證據 | D |
 | `T-rhubarb` | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | 命令列由 WAV／OGG 產生 2D 口型時間表（基本六口型 A～F，另有 G、H、X），輸出 TSV、XML、JSON，可匯入 Moho、OpenToonz、Spine 等 | 預設辨識器僅英語；中文用 phonetic 模式，精度較低，原速檢查閉唇與停頓。採用前核對授權與 Windows 發行檔 | D |
 | `T-librosa` | [librosa](https://librosa.org/) | 節拍與音訊特徵分析 | 拍點估計須抽聽；不提供音樂授權 | C |
-| `T-whisper` | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識；語言、模型及硬體另驗 | C |
+| `T-funasr` | [FunASR](https://github.com/modelscope/FunASR)（paraformer-zh） | 本機語音辨識；與已核可文案逐段比對、定位近音與可能漏音，支援局部重生成 | 實際工程用於查找旁白異常；結果不證明無漏字、口音或聽感；版本、模型權重、授權與硬體按需核對（製作方法 §3.4.4） | U |
+| `T-whisper` | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識以建立字幕，但辨識比對仍可輔助語音品質檢查；語言、模型及硬體另驗 | C |
 | `T-video-review` | Agent 影片理解、外部影片理解模型、FFprobe | 參考影片分析、連續動態與聲畫審查、工程檢查 | 各 Agent 與模型能讀取的影格、運動與聲音不同，依實際介面確認；製作端看不到連續動態時，可交具影片理解能力的外部模型審查（2026-12 可用實例 GPT-6.3-Astra，非必要條件），不足時以 FFmpeg 抽格、音訊分析或人工補足；抽格可能漏掉快速動作 | C |
 
 角色資源可依可編輯單位（整張圖、分件、網格、骨架、動作或表情）、案例可借鑑的方法、實際整合限制比較。角色說話另依[影音製作方法](Media_Production.md)區分無台詞演出、嘴型同步及語言表演，不因有旁白即需要嘴型控制。
@@ -146,7 +151,7 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 
 ### 3.5 動態圖文、簡報式動畫
 
-詳細搭配、原始來源、選用條件及資產整合見[動態視覺元件庫使用指南](Motion_Graphics_Library.md) §3–§6。候選來源依功能分工：HyperFrames（`T-remotion-hyperframes`、`S-hyperframes`、`A-hyperframes-registry`）、GSAP Skills（`S-gsap-skills`）、Frontend Slides（`S-frontend-slides`）、Herk Edit Kit（`A-herk-edit-kit`）、Remotion Skills（`S-remotion-skills`）。公開方法與文件已有參考（D），上述新搭配未完成本機使用或人工驗收；不因此將任何個別元件標為 U。保留現有引擎依需求選用，不強制全套安裝或整庫複製。已具有效證據的版本、工具和元件直接沿用，新增或跨引擎移植時先做代表短片。**指定新工具／技能組合的品質驗證**另依[元件庫指南](Motion_Graphics_Library.md) §3.1：於後期真正取用指定能力並記錄各分工的實際使用證據，不能以現有替代引擎成片或安裝清單當作通過。
+詳細搭配、原始來源、選用條件及資產整合見[動態視覺元件庫使用指南](Motion_Graphics_Library.md) §3–§6。候選來源依功能分工：HyperFrames（`T-remotion-hyperframes`、`S-hyperframes`、`A-hyperframes-registry`）、GSAP Skills（`S-gsap-skills`）、Frontend Slides（`S-frontend-slides`）、Herk Edit Kit（`A-herk-edit-kit`、`S-video-storytelling`）、Remotion Skills（`S-remotion-skills`）。公開方法與文件已有參考（D），上述新框架及外部元件整合搭配未完成本機驗收；`S-video-storytelling` 的部分方法另已實際用於既有二維路線，不代表該庫程式範例或元件已整合。保留現有引擎依需求選用，不強制全套安裝或整庫複製。已具有效證據的版本、工具和元件直接沿用，新增或跨引擎移植時先做代表短片。**指定新工具／技能組合的品質驗證**另依[元件庫指南](Motion_Graphics_Library.md) §3.1：於後期真正取用指定能力並記錄各分工的實際使用證據，不能以現有替代引擎成片或安裝清單當作通過。
 
 ## 4. 素材與元件來源
 
@@ -172,7 +177,7 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 
 | 代號 | 成果 | 組合（工具／技能／素材） | 關鍵驗證 | 進階或高品質方案 | 證據 | 詳見 |
 |---|---|---|---|---|---|---|
-| `R-slide-explainer` | 類簡報、圖解解說、教材 | 前期 `S-video-scriptwriter`、`S-speak-human-tw`、`S-video-production`；HTML／SVG＋`T-gsap` 暫停時間軸＋`T-playwright-ffmpeg` 逐格擷取與合成；旁白 `R-tw-narration`；元件 `A-shared-library` | 資訊揭露順序、閱讀停留、旁白節奏、字幕不重疊、實際播放器 | 複雜動態排版、字幕、原創素材與音訊精修；`T-remotion-hyperframes` 或 `R-motion-graphics`；必要時 DaVinci Resolve（圖形介面） | A | [解說工作流](Explainer_Video_Workflow.md)、製作方法 §3.1 |
+| `R-slide-explainer` | 類簡報、圖解解說、教材 | 前期 `S-video-scriptwriter`、`S-speak-human-tw`、`S-video-production`；按內容選用 `S-made-to-stick`、`S-data-storytelling`、`S-critical-thinking`；後期可借鑑 `S-video-storytelling`；HTML／SVG＋`T-gsap` 暫停時間軸＋`T-playwright-ffmpeg` 逐格擷取與合成；旁白 `R-tw-narration`；元件 `A-shared-library` | 資訊揭露順序、閱讀停留、旁白節奏、字幕不重疊、實際播放器 | 複雜動態排版、字幕、原創素材與音訊精修；`T-remotion-hyperframes` 或 `R-motion-graphics`；必要時 DaVinci Resolve（圖形介面） | A | [解說工作流](Explainer_Video_Workflow.md)、製作方法 §3.1 |
 | `R-motion-graphics` | 多媒材圖文、簡報式動畫、可重用元件 | `T-remotion-hyperframes`（HyperFrames）＋`S-hyperframes`＋`S-gsap-skills`＋`S-frontend-slides`；元件 `A-herk-edit-kit`、`A-hyperframes-registry`、`A-shared-library` | 單一主時間軸、可確定定位每格、元件授權及可編輯性 | — | D（整合未本機驗證） | [元件庫指南](Motion_Graphics_Library.md) §3、§3.1 |
 | `R-mixed-media` | 混合媒體教育影片 | `R-slide-explainer`＋合法照片、實拍或生成圖（`A-openverse`、`A-generated-images`）；可加 2D 導覽員 | 素材一致、年代與來源標示、語意轉場 | 高品質多軌剪輯、調色及音訊修復依需要選工具；生成式素材若足夠且不需精確可編輯控制，可作選項 | A | 製作方法 §2.1、§3.2 |
 | `R-whiteboard` | 白板手繪動畫 | SVG 路徑描繪＋手部圖層＋`T-gsap`＋旁白 | 筆順、揭露與旁白同步 | 專用白板動畫軟體（圖形介面） | C | 製作方法 §2.1 |
@@ -186,7 +191,7 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 | `R-precise-interaction` | 人物與物件精確互動、局部改位 | `T-filament`＋`T-blender-ik`（以 `T-bpy` 逐格烘焙） | 渲染端讀回矩陣量手物位移，殘差門檻 | — | A | 製作方法 §3.3.3 |
 | `R-blender-3d` | 一般 3D 動作、產品展示、物理鏡頭 | `T-bpy`＋EEVEE，必要時 Cycles；人物 `T-mpfb`＋`T-rigify`；材質 `A-poly-haven`；技能 `S-scenario-blender`、`S-blender-skills` | 低解析先驗鏡頭、重心、接觸、滑步、渲染成本 | Cycles 高取樣；擬真人物或複雜模擬依需求評估專業工具，不預先導入 Houdini 或 Unreal | U | 製作方法 §3.3 |
 | `R-building` | 實景建築外觀、可編輯固定場景 | 多視角照片＋`T-opencv-scipy`＋`T-bpy` 分件建模＋程序材質與 Cycles 烘焙；網頁展示 `T-threejs` | 結構先於外觀、近似鏡位比對、相對尺度標示 | 充分重疊影像時評估 `T-colmap`（未實測） | A | 製作方法 §3.3.4、[Web_Development.md](Web_Development.md) §3 |
-| `R-tw-narration` | 台灣華語旁白 | `T-voxcpm2` 完整本機模型＋文字聲音描述（不以參考音克隆口音）；從正式文案挑短句試音，含少用字、專名、數字；人工聽辨認可後接續生成整篇，再依自然停頓切段 | 有聽辨能力者實際試聽；口音、少用字、接縫、語速 | 少用字可試只在送入語音引擎的文字替換同音字（C，未驗證）；無合適硬體時見 `R-offline-cpu-narration` | A | 製作方法 §3.4.3、[設計模板](Explainer_Video_Templates.md) §3.3 |
+| `R-tw-narration` | 台灣華語旁白 | `T-voxcpm2` 完整本機模型＋文字聲音描述（不以參考音克隆口音）；從正式文案挑短句試音，含少用字、專名、數字；人工聽辨認可後接續生成整篇，再依自然停頓切段 | 生成後 `T-funasr` 等辨識輔助對照文案；有聽辨能力者實際試聽口音、字詞、接縫、語速 | 局部誤讀可試只在送入語音引擎的文字替換同音或替代字，依實際音訊及辨識比對確認（§3.4.4）；無合適硬體時見 `R-offline-cpu-narration` | A | 製作方法 §3.4.3–§3.4.4、[設計模板](Explainer_Video_Templates.md) §3.3 |
 | `R-offline-cpu-narration` | 無獨立顯示卡的離線旁白 | `T-audiocpp` 量化版（VoxCPM2 GGUF）；文字描述加固定 seed | 逐片試聽口音；台灣口音試聽不及完整模型 | 改用 `R-tw-narration` | U | 製作方法 §3.4.1 |
 | `R-music-photo` | 音樂視覺化、照片配樂、回憶影片 | `T-playwright-ffmpeg`（FFmpeg 波形、頻譜、zoompan、xfade）＋`T-librosa` 拍點 | 拍點同步、音量、鏡頭長度、音樂授權 | 特徵驅動 C++ 或 Canvas 動態 | C | 製作方法 §2.1 |
 | `R-screen-tutorial` | 軟體操作教學 | 網頁：`T-playwright-ffmpeg` 自動操作並錄影；桌面：FFmpeg 螢幕擷取＋後製標註 | 操作真實、版本、游標與文字可讀 | 真人示範：`T-obs`（圖形介面） | C | 製作方法 §2.1 |
