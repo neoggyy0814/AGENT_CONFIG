@@ -17,7 +17,7 @@
 | `CODEX/Project_Starter_Seed.md` | v3.4；專案啟動種子，一次性初始化，須搭配有效全域 | 48,837 |
 | `CODEX/Codex_Cloud.md` | v2.0；雲端網站開發、測試及發布 | 5,145 |
 | `CODEX/dot.md` | v2.0；長期助理及跨 Agent 協調（修訂歷史見 `dot_修改脈絡.md`） | 13,528 |
-| `Claude/CLAUDE.md` 及 `Claude/skills/` | v1.6；Claude Code 的全域核心及流程技能（脈絡見 `Claude/CLAUDE_修改脈絡.md`） | 15,715（核心） |
+| `Claude/CLAUDE.md` 及 `Claude/skills/` | v1.6；Claude Code 的全域核心及流程技能（脈絡見 `Claude/CLAUDE_修改脈絡.md`） | 15,904（核心） |
 | `Claude/skills/custom-formal-delivery/SKILL.md` | v1.0；Codex、Claude 共用的正式交付全域技能正本（第九章） | 11,759 |
 | `References/` | 跨 Agent 按需引用的專業／平台知識庫，非執行指令；各檔實際版本見現行 References 索引與正文 | — |
 | `LLM通用指令設計憲法.md` | v2.1；設計與驗收依據，不參與日常執行（修訂見其修改脈絡第十五章） | 12,819 |
