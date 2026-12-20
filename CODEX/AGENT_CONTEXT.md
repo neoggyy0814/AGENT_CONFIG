@@ -249,10 +249,10 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 
 ### 9.3 Claude 端技能前綴與恢復直接共用（2026-12-20）
 
-使用者裁決 Claude 端自建技能同樣改用 `custom-` 前綴，底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。共用正本改為 `Claude/skills/custom-formal-delivery/SKILL.md`，與 Codex 技能同名，9.2 入口間接層的成因消失。使用者裁決移除 `CODEX/skills/custom-formal-delivery/` 入口及 `references/formal-delivery.md` 參考檔配置，恢復 9.1 部署原則：兩平台個人技能入口直接連結或核對複製同一正本目錄。Codex 核心中英文的備援改回「直接讀取已部署 `SKILL.md`」，觸發、權責及局部備援功能不變；v3.7 維持，以提交識別。Claude 端細節見 `Claude/CLAUDE_修改脈絡.md` 第十四章。
+使用者裁決 Claude 端自建技能同樣改用 `custom-` 前綴，底本為 `c26a7919bd6b7dcd96554cfb47b4495701caad84`。共用正本改為 `Claude/skills/custom-formal-delivery/SKILL.md`，與 Codex 技能同名，9.2 入口間接層的成因消失。使用者裁決移除 `CODEX/skills/custom-formal-delivery/` 入口及 `references/formal-delivery.md` 參考檔配置，恢復 9.1 部署原則：兩平台個人技能入口直接連結或核對複製同一正本目錄。Codex 核心中英文的備援改回「直接讀取已部署 `SKILL.md`」，觸發、權責及局部備援功能不變；v3.7 維持，以提交識別。Claude 端細節見 `Claude/CLAUDE_修改脈絡.md` 4.2。
 
 **部署更新：** 已依 9.2 部署入口者，新連結確認可辨識後，舊入口資料夾（含參考檔）退場。靜態自審，未獨立複驗及目標機實測。
 
 ### 9.4 PowerShell 部署腳本（2026-12-20）
 
-使用者裁決兩個 Agent 改由儲存庫內 `deploy/Deploy-AgentConfig.ps1` 統一部署：部署 `CODEX/AGENTS.md` 至實際 Codex 設定目錄（`CODEX_HOME` 或 `~/.codex`），並以目錄連結讓 `~/.agents/skills/custom-formal-delivery` 指向 Claude 端同一正本（核對實際目標）；退場 9.1、9.2 的舊 Codex 入口僅限可確認屬於本儲存庫者。備份、回復、雜湊驗證及三層驗證詳見 `Claude/CLAUDE_修改脈絡.md` 第十五章。Codex 核心、共用技能架構及版本號不變。靜態自審，未實際執行。
+使用者裁決兩個 Agent 改由儲存庫內 `deploy/Deploy-AgentConfig.ps1` 統一部署：部署 `CODEX/AGENTS.md` 至實際 Codex 設定目錄（`CODEX_HOME` 或 `~/.codex`），並以目錄連結讓 `~/.agents/skills/custom-formal-delivery` 指向 Claude 端同一正本（核對實際目標）；退場 9.1、9.2 的舊 Codex 入口僅限可確認屬於本儲存庫者。備份、回復、雜湊驗證及三層驗證詳見 `Claude/CLAUDE_修改脈絡.md` 4.3。Codex 核心、共用技能架構及版本號不變。靜態自審，未實際執行。
