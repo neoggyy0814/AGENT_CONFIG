@@ -1,6 +1,6 @@
 # Claude Code 指令｜設計與修改脈絡
 
-> 版本：v1.5｜最後更新：2026-12-18（台灣時間）
+> 版本：v1.6｜最後更新：2026-12-20（台灣時間）
 > 引用：本檔引用 `CODEX/AGENT_CONTEXT.md` 的 5.x 節次，均指提交 `2affc90` 的版本（[原文](https://github.com/neoggyy0814/AGENT_CONFIG/blob/2affc902ae4b86a373695a953703fe7c02b40ccc/CODEX/AGENT_CONTEXT.md)）；現行版已依主題整理。
 > 性質：設計依據、對照、部署方式及驗收狀態。**不參與 Agent 執行，不構成第二套規則權威**；以 `Claude/` 內正式指令及使用者最新裁決為準。
 
@@ -18,7 +18,7 @@
 | `Claude/skills/alignment-summary/` | 「整理對齊事項」，只能手動 `/alignment-summary` | `~/.claude/skills/alignment-summary/` |
 | `Claude/CLAUDE_修改脈絡.md` | 本檔，不部署 | — |
 
-部署：整個 `Claude/skills/` 底下各資料夾複製到 `~/.claude/skills/`，`CLAUDE.md` 複製到 `~/.claude/CLAUDE.md`（已有內容先比對再合併）。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。重開 Claude Code 後以 `/memory` 確認記憶載入，輸入 `/` 或 `/skills` 確認七個技能出現。設定了 `CLAUDE_CONFIG_DIR` 則改放該目錄。
+部署：`Claude/skills/` 底下各資料夾部署到 `~/.claude/skills/`，其中正式交付技能依第十三章由共用正本提供；已有相容本機技能先核對再更新，不強制遷移。必要技能先確認可辨識、可取得，再將 `CLAUDE.md` 部署到 `~/.claude/CLAUDE.md`（已有內容先比對再合併）。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。重開 Claude Code 後以 `/memory` 確認記憶載入，輸入 `/` 或 `/skills` 確認七個技能出現。設定了 `CLAUDE_CONFIG_DIR` 則改放該目錄。
 
 ## 二、底本與依據
 
@@ -162,3 +162,11 @@
 ### 12.1 直接成果任務的試作邊界（2026-12-18，版本號不變）
 
 依 `CODEX/AGENT_CONTEXT.md` 第八章使用者裁決：原則 6 明確禁止直接要求成果時額外製作試作成果，額度納入取證成本；另製試作限明確授權或必要前置證據缺口經使用者裁決。`engineering-method` 的低成本試作改依原則 6，`verify-acceptance` 前置驗證以正式實作中的代表性成果為原則，保留必要工程及感知檢查、人工驗收。`project-starter` 已引用同一種子 v3.3，無須另改。維持 v1.5；修訂者靜態自審，待獨立複驗、部署及行為確認。
+
+## 十三、與 Codex 共用正式交付技能（2026-12-20）
+
+採 `CODEX/AGENT_CONTEXT.md` 第九章的共同部署與驗收原則。本路徑 `Claude/skills/formal-delivery/SKILL.md` 同時為兩平台唯一維護正本，保留現行 Claude 部署位置、其獨立審查對象及其他五步驟技能；Codex 新增個人技能入口。共享技能內容以原 Codex 第 4 步與 Claude 舊技能功能對照，平台特有規則仍由生效全域指令負責。新版正式交付技能須在決策前載入，非待正式回報才載入。第 1 章原整批複製方式對尚未遷移的其他技能仍有效；正式交付技能依共用部署原則，不重複維護，且不強制遷移已驗證環境。使用者裁決正式採用及集中推送，未獨立複驗、部署或實測。
+
+### 13.1 多作品共同交付配置
+
+依 CODEX/AGENT_CONTEXT.md 9.1 的使用者回報及正式修正，CLAUDE.md 的 Cycle and root 與技能觸發表在新增作品前銜接共享技能；唯一交付配置的具體規則仍在正式交付技能，種子 v3.4 負責新初始化專案的配置、固化及文件核對；同步更新 project-starter 的種子版本註記。既有專案保留原有配置，不追溯補寫、搬移或清理；不另定義 Claude 專屬目錄制度。
