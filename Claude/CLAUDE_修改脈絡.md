@@ -208,3 +208,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$Src\deploy\Deploy-AgentCon
 ```
 
 **驗收界線：** 修訂環境無 PowerShell，腳本僅經靜態自審，未實際執行；首次使用須先以 `-DryRun` 在目標機確認檢查結果，再正式執行。未經獨立複驗。
+
+## 十六、原則 7 句序（2026-12-20，版本號不變）
+
+依 `自訂指令_修改脈絡.md` 第十三章使用者裁決：原則 7 原先寫「when hard to judge, lean on reversibility」再寫「no-clear-winner trade-offs … for the user to decide」，可回復且無明確較優解的實質取捨同時適用兩句。改為先交裁決，「otherwise」才自主採用較優做法、難判斷時依可回復性；文字內容不增刪功能。靜態自審，未獨立複驗。
+
