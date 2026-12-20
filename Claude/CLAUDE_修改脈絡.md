@@ -18,7 +18,7 @@
 | `Claude/skills/custom-alignment-summary/` | 「整理對齊事項」，只能手動 `/custom-alignment-summary` | `~/.claude/skills/custom-alignment-summary/` |
 | `Claude/CLAUDE_修改脈絡.md` | 本檔，不部署 | — |
 
-部署：`Claude/skills/` 底下各資料夾部署到 `~/.claude/skills/`，其中正式交付技能依第十三章由共用正本提供；已有相容本機技能先核對再更新，不強制遷移。必要技能先確認可辨識、可取得，再將 `CLAUDE.md` 部署到 `~/.claude/CLAUDE.md`（已有內容先比對再合併）。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。重開 Claude Code 後以 `/memory` 確認記憶載入，輸入 `/` 或 `/skills` 確認七個技能出現。設定了 `CLAUDE_CONFIG_DIR` 則改放該目錄。
+部署：以 `deploy/Deploy-AgentConfig.ps1` 統一部署 Claude Code 與 Codex（第十五章），先加 `-DryRun` 檢查再正式執行；每次變更有唯一備份目錄，可用 `-Restore` 回復。腳本負責雜湊核對、Codex 共用技能連結及只退場本儲存庫的舊技能。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。部署後仍須重開 Claude Code 以 `/skills`、`/memory` 確認實際載入。設定了 `CLAUDE_CONFIG_DIR` 時腳本自動採用。
 
 ## 二、底本與依據
 
@@ -178,3 +178,33 @@
 **部署更新：** 先部署七個新名稱資料夾，重開後以 `/skills` 確認新名稱出現，再部署相同提交的 `CLAUDE.md`；確認後移除 `~/.claude/skills/` 下七個舊名稱資料夾，避免新舊技能同時被發現而重複觸發。Codex 改為直接連結同一正本目錄（見 `CODEX/AGENT_CONTEXT.md` 9.3）。雙機各自執行。
 
 **驗收界線：** 識別字以工具全文比對，確認現行文件無殘留舊名；未經獨立複驗、目標機辨識及行為實測。
+
+## 十五、PowerShell 部署腳本納入儲存庫（2026-12-20，版本號不變）
+
+使用者裁決：兩個 Agent 改以儲存庫內 PowerShell 腳本統一部署，日後更新全域指令、拆分技能或同步兩台電腦只執行更新後的腳本，不再逐次交付長篇部署指令。新增 `deploy/Deploy-AgentConfig.ps1`（v1.0）及 `deploy/legacy-hashes.json`。全域指令、技能內容、版本號、共用技能架構及既有專案均不變。
+
+腳本要求與對應：
+- 不先刪改目的端：技能先完整複製到同磁碟暫存區並核對雜湊，原目錄整個移入備份後才換上，不對現有目錄使用 `robocopy /MIR`。
+- 失敗即停：先完成全部檢查（來源檔、frontmatter、設定目錄、連結、磁碟）才變更；robocopy 回傳碼 ≥8、暫存或部署後雜湊不符、連結目標不符即停止後續相依步驟，並印出回復指令。
+- Junction：既有連結比對實際目標，目標不符即停止不處理。
+- 回復：每次有變更建立唯一時間戳備份目錄，變更前逐項寫入 `manifest.json`；`-Restore` 依相反順序回復部署前狀態，備份保留。
+- 實際設定目錄：依 `CLAUDE_CONFIG_DIR`、`CODEX_HOME` 或參數；設定目錄不存在即停止。舊技能僅在資料夾內容只有 `SKILL.md` 且正規化雜湊符合本儲存庫歷史版本時退場；Codex 舊連結須指向 Claude 舊技能目錄；其他自訂或第三方技能不動並列出略過原因。
+- 核心檔保護：現有 `CLAUDE.md`／`AGENTS.md` 非本儲存庫歷史版本或上次腳本部署內容時停止，須加 `-AllowUnknownCore` 才覆寫（仍備份）。
+- 三層驗證分開回報：檔案部署（位元組雜湊、連結目標）、技能辨識條件（靜態 frontmatter、名稱不重複、經連結可讀，不代表平台已辨識）、實際載入（重開後手動確認）。
+
+`legacy-hashes.json` 由儲存庫歷史產生（去 BOM、CRLF→LF 後的 SHA-256）；日後新增舊名稱退場時須重新產生。腳本檔為 UTF-8 含 BOM，供 Windows PowerShell 5.1 正確讀取中文。
+
+使用方式（任一台電腦，以固定提交確保兩台一致）：
+
+```powershell
+$Ref  = "main"   # 建議改為要部署的固定提交
+$Work = Join-Path $env:TEMP ("AGENT_CONFIG-" + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory $Work | Out-Null
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Invoke-WebRequest "https://github.com/neoggyy0814/AGENT_CONFIG/archive/$Ref.zip" -OutFile "$Work\src.zip" -UseBasicParsing
+Expand-Archive "$Work\src.zip" $Work
+$Src = (Get-ChildItem $Work -Directory | Select-Object -First 1).FullName
+powershell -NoProfile -ExecutionPolicy Bypass -File "$Src\deploy\Deploy-AgentConfig.ps1" -DryRun
+```
+
+**驗收界線：** 修訂環境無 PowerShell，腳本僅經靜態自審，未實際執行；首次使用須先以 `-DryRun` 在目標機確認檢查結果，再正式執行。未經獨立複驗。
