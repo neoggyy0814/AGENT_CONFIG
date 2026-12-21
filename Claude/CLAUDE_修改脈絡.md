@@ -95,6 +95,13 @@
 
 依 `自訂指令_修改脈絡.md` 5.1：原先先寫「when hard to judge, lean on reversibility」再寫「no-clear-winner trade-offs … for the user to decide」，可回復且無較優解的實質取捨同時適用兩句。改為先交裁決，「otherwise」才自主採用較優做法、難判斷時依可回復性；功能不增刪。
 
+### 4.5 技能去版本號與文件讀者分工（2026-12-21，版本號不變）
+
+- 依使用者裁決刪除所有技能內的版本號（上層指令、技能自身、種子來源）：不常更動，且易隨上層改版失準。
+- 使用者確認文件依讀者分工：`outputs` 給使用者，根目錄文件給 Agent，`README.md` 兩者兼用；讀者不同即有重疊的必要。共用技能「Minimum sufficient documents」補明此分工：同一事實以 Agent 側為主紀錄，使用者側只依用途改寫必要內容並引用，不複製清單或可變狀態。「交接事項」改為給接手者的說明，任務細節引用交接紀錄。
+- 「目前交付」原同時記於 `README.md`、交付索引及 `PROJECT_CONTEXT.md`；`PROJECT_CONTEXT.md` 改為只記最後驗收版本並引用索引（單一交付則其入口）。Codex `AGENTS.md`／`AGENTS_CN.md` 步驟 2 及種子同步，維持兩平台功能一致。
+- 修訂者五維自審通過，未經獨立審查。
+
 ## 五、版本歷程
 
 | 版本 | 日期 | 重點 |
