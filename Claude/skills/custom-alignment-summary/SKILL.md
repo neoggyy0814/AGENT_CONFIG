@@ -7,7 +7,7 @@ argument-hint: "[含歷史]"
 
 # 整理對齊事項
 
-Version: v1.0 | Revised: 2026-12-16 | Basis: 個人版自訂指令「整理對齊事項」
+Basis: 個人版自訂指令「整理對齊事項」
 
 Produce a concise summary the user can paste into a new conversation or session. Do not write to auto memory, `CLAUDE.md` or project records, and do not run `/compact` or shorten the current conversation.
 
