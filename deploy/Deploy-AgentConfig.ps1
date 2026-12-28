@@ -354,8 +354,8 @@ if ($legacy.legacySharedSkills) {
       $items = @(); if ($st -eq 'dir') { $items = @(Get-Tree $p) }
       $md = Join-Path $p 'SKILL.md'
       if ($st -eq 'dir' -and $items.Count -eq 1 -and $items[0].Rel -eq 'SKILL.md' -and -not $items[0].IsLink -and ($hashes -contains (Get-NormHash $md))) {
-        $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "舊無前綴技能 $name（$root）" })
-      } else { $skipped.Add("$p（與正式版 custom-$name 內容不同或含其他檔案，保留不動；請自行比對，避免重複觸發）") }
+        $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "已由共用技能取代的 $name（$root）" })
+      } else { $skipped.Add("$p（已由共用技能取代，但內容與已知版本不同或含其他檔案，保留不動；請自行比對，避免重複觸發）") }
     }
   }
 }
@@ -474,7 +474,7 @@ if ($discOk) { Ok 'frontmatter 名稱與資料夾一致、無重複名稱，Code
 
 Say '【三、實際載入（需手動確認）】'
 Say "  1. 重開 Claude Code：/skills 應有 $($srcSkills.Count) 個 custom- 技能、無舊名稱；/memory 應載入 $ClaudeDir\CLAUDE.md"
-Say "  2. 重開 Codex：技能清單應有 $($SharedSkills -join '、')，且無 formal-delivery、voice-dubbing 等舊名"
+Say "  2. 重開 Codex：技能清單應有 $($SharedSkills -join '、')，且無 formal-delivery、voice-dubbing、local-tts-voxcpm2 等舊名"
 Say '  3. 典型交付任務中確認技能確實被調用；純問答不應載入正文'
 
 if ($script:BackupDir) {

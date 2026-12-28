@@ -128,6 +128,15 @@
 - 部署腳本 v1.1：共用技能改為清單（`$SharedSkills`），逐一建立並核對 Codex 目錄連結；`legacy-hashes.json` 新增 `legacySharedSkills`，Claude 與 Codex 技能目錄中與正式版內容完全相同的舊 `voice-dubbing` 移入備份，內容不同者保留並提示使用者比對。修訂環境無 PowerShell，未實際執行；首次使用先 `-DryRun`。
 - 修訂者自審，未經獨立審查。
 
+### 4.9 整併 `local-tts-voxcpm2` 至 `custom-voice-dubbing`（2026-12-28）
+
+- 使用者裁決：汲取 Codex 端 `local-tts-voxcpm2`（使用者自建，僅 `SKILL.md`）的優點與 `voice-dubbing` 的製作經驗，整併為 `custom-voice-dubbing`，並取代 `local-tts-voxcpm2`。
+- 吸收：先讀環境指南與 TTS 工具的使用指引（講稿格式、角色狀態、聽音分工、存放位置以指引為準；工具操作依指引、流程與回饋依技能）；固定角色庫 `voices.json` 8 個角色，選角先查角色庫、合適即沿用；包裝腳本 `Invoke-VoxCPM2.ps1`、`Normalize-Voice.ps1` 優先使用，raw 與 final 分開、只重生指定句；不上傳講稿、不用未授權參考音、不改模型與角色參考音資料夾、新角色同意後入庫；不能聽音時不以數值分析宣稱聽感驗收；無顯示卡的電腦用既有 CPU 工作流；換電腦帶走角色庫。
+- 未照搬：機器專屬絕對路徑改為「環境指南為準，目前已知位置」；`VIDEO_STUFF\成果` 等存放位置改依專案交付配置與使用指引，避免與 `custom-formal-delivery` 衝突。
+- 保留：`voice-dubbing` 的七步流程、回饋格式與範例、讀稿與語氣規則、檢查規格、工具表、紀錄與換電腦，文字未改。
+- 部署：`legacy-hashes.json` 的 `legacySharedSkills` 加入 `local-tts-voxcpm2`（雜湊依使用者貼回的內容；檔案 1,516 bytes 與含 BOM、無結尾換行的重建結果一致），內容相同才移入備份，否則保留並提示比對。
+- 修訂者自審，未經獨立審查；腳本未在 Windows 實際執行。
+
 ## 五、版本歷程
 
 | 版本 | 日期 | 重點 |
