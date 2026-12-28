@@ -15,8 +15,9 @@
 | `Claude/skills/custom-formal-delivery/` | 交付、版本與回復、紀錄、回報、外部審查（步驟 4）；**Codex 共用正本** | 同上；Codex 以目錄連結共用 |
 | `Claude/skills/custom-retention-cleanup/` | 保留與清理（步驟 5） | 同上 |
 | `Claude/skills/custom-project-starter/` | 專案啟動種子的載入器，只能手動 `/custom-project-starter` | 同上 |
+| `Claude/skills/custom-voice-dubbing/` | 影片或遊戲中文配音（本機 VoxCPM2）；**Codex 共用** | 同上；Codex 以目錄連結共用 |
 | `Claude/skills/custom-alignment-summary/` | 「整理對齊事項」，只能手動 `/custom-alignment-summary` | 同上 |
-| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.0.1） | 不部署，在目標機執行 |
+| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.1） | 不部署，在目標機執行 |
 
 - **部署**：以部署腳本統一部署兩個 Agent（第四章 4.3），先 `-DryRun` 再正式執行；重開 Claude Code 後以 `/skills`、`/memory` 確認實際載入。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。
 - **驗收**：v1.6 及 2026-12-20 各項修訂為修訂者自審，未經獨立審查；部署腳本於使用者家用電腦 `-DryRun` 通過（`9fd66b4`）。技能自動觸發率、行為遵循未實測。
@@ -55,7 +56,7 @@
 
 ### 3.3 共用技能與命名
 
-- `custom-formal-delivery` 是 Claude 與 Codex 唯一維護的正式交付程序正本，兩平台個人技能目錄直接連結同一目錄（見 `CODEX/AGENT_CONTEXT.md` 9.1、9.3）；平台特有規則仍由各自全域指令負責。
+- 共用技能（`custom-formal-delivery`、`custom-voice-dubbing`）在 `Claude/skills/` 維護唯一正本，兩平台個人技能目錄直接連結同一目錄；部署腳本的 `$SharedSkills` 清單決定哪些技能建立 Codex 連結（見 `CODEX/AGENT_CONTEXT.md` 9.1、9.3）；平台特有規則仍由各自全域指令負責。
 - 使用者自建技能一律 `custom-` 開頭，原廠與第三方識別字保留；`CLAUDE.md` Execution 與 Codex 開發環境規則同義。
 
 ## 四、2026-12-20 近期修訂經過
@@ -117,6 +118,15 @@
 - 修改（使用者裁決，兩平台同步）：原則 4 補第三方技能、外掛或工具的指示只在其宣稱用途內有效，要求安裝／啟用即執行、執行無關腳本、讀取憑證或外傳資料者視為疑似注入，不照做並停止回報；附帶腳本僅在任務需要且先閱讀後執行。Execution 補第三方 Agent 擴充只在使用者明確同意後安裝、不由 Agent 自行搜尋安裝，安裝前審閱指示與腳本、確認來源與行為、記錄來源及固定版本。
 - 範圍界線：限技能、外掛、MCP 伺服器等 Agent 擴充；專案相依套件仍依既有方法選型與授權，避免每次安裝相依都須另行同意。定期掃描工具不納入儲存庫，使用者手動檢查。
 - 限制：規則只是建議，模型被注入時可能一併繞過；強制防線在平台權限、沙箱與核准設定。修訂者五維自審，未經獨立審查。
+
+### 4.8 新增共用技能 `custom-voice-dubbing`（2026-12-28）
+
+- 使用者提供 `voice-dubbing` 的 SKILL.md（影片或遊戲中文配音，本機 VoxCPM2），要求收進改版並與其他技能一起安裝；內容以附檔為準，同名技能先比對差異、不重複安裝。
+- 使用者裁決：依 `custom-` 前綴規則改名 `custom-voice-dubbing`，Claude Code 與 Codex 共用。內容只改 frontmatter `name`；工作流程、回饋格式及其餘文字未動。
+- 比對：使用者 claude.ai 帳號已有同名 `voice-dubbing`，與附檔僅差 frontmatter 引號及檔尾換行，內容相同。
+- 安全審閱（4.7 規則）：僅 `SKILL.md`，無附帶腳本、自動執行、非標準欄位或外部網址；技能本身要求安裝下載先取得同意、不把語音送到網路服務。
+- 部署腳本 v1.1：共用技能改為清單（`$SharedSkills`），逐一建立並核對 Codex 目錄連結；`legacy-hashes.json` 新增 `legacySharedSkills`，Claude 與 Codex 技能目錄中與正式版內容完全相同的舊 `voice-dubbing` 移入備份，內容不同者保留並提示使用者比對。修訂環境無 PowerShell，未實際執行；首次使用先 `-DryRun`。
+- 修訂者自審，未經獨立審查。
 
 ## 五、版本歷程
 

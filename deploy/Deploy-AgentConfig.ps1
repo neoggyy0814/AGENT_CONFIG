@@ -42,8 +42,8 @@ $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 的 param 預設值取不到腳本路徑，改在本體計算
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Source) { $Source = Split-Path -Parent $ScriptDir }
-$ScriptVersion = 'v1.0.1'
-$SharedSkill = 'custom-formal-delivery'
+$ScriptVersion = 'v1.1'
+$SharedSkills = @('custom-formal-delivery', 'custom-voice-dubbing')   # Claude 與 Codex 共用、由 Codex 目錄連結指向 Claude 正本
 
 # ---------- 共用函式 ----------
 function Say([string]$m)  { Write-Host $m }
@@ -232,7 +232,7 @@ foreach ($s in $srcSkills) {
   if (-not $fm -or $fm.Name -ne $s.Name -or -not $fm.HasDescription) { Fail "來源技能 frontmatter 不符（name 須等於資料夾名且有 description）：$($s.Name)" }
   if (@(Get-Tree $s.FullName | Where-Object { $_.IsLink }).Count -gt 0) { Fail "來源技能含連結：$($s.Name)" }
 }
-if (-not ($srcSkills | Where-Object { $_.Name -eq $SharedSkill })) { Fail "來源缺共用技能 $SharedSkill" }
+foreach ($sh in $SharedSkills) { if (-not ($srcSkills | Where-Object { $_.Name -eq $sh })) { Fail "來源缺共用技能 $sh" } }
 Ok "來源檔案齊全（技能 $($srcSkills.Count) 個）"
 
 if ((Get-State $ClaudeDir) -ne 'dir') { Fail "Claude 設定目錄不存在：$ClaudeDir（未安裝 Claude Code 或路徑不同，可用 -ClaudeDir 指定）" }
@@ -279,8 +279,11 @@ foreach ($c in @(@{ Src = $srcClaudeMd; Dst = (Join-Path $ClaudeDir 'CLAUDE.md')
 }
 
 # Codex 共用技能連結
+$linkPaths = @()
+foreach ($SharedSkill in $SharedSkills) {
 $linkPath = Join-Path $CodexSkillsDir $SharedSkill
 $linkTarget = Join-Path $ClaudeSkills $SharedSkill
+$linkPaths += $linkPath
 switch (Get-State $linkPath) {
   'missing' { $plan.Add([pscustomobject]@{ Kind = 'link'; Dst = $linkPath; Src = $linkTarget; Name = $SharedSkill }) }
   'link' {
@@ -289,6 +292,7 @@ switch (Get-State $linkPath) {
     else { Fail "$linkPath 已是連結但指向 $t，不是預期的 $linkTarget；請自行確認後處理" }
   }
   'dir' {
+    if ($SharedSkill -ne 'custom-formal-delivery') { Fail "$linkPath 是一般目錄，不是本腳本建立的連結；請自行比對後處理" }
     # 9.2 的舊 Codex 入口：只有 SKILL.md（已知版本）及 references\formal-delivery.md
     $items = @(Get-Tree $linkPath)
     $md = Join-Path $linkPath 'SKILL.md'
@@ -305,6 +309,7 @@ switch (Get-State $linkPath) {
     $plan.Add([pscustomobject]@{ Kind = 'link'; Dst = $linkPath; Src = $linkTarget; Name = $SharedSkill })
   }
   default { Fail "$linkPath 是檔案，不處理" }
+}
 }
 
 # 舊技能退場（只處理確認屬於本儲存庫者）
@@ -338,11 +343,28 @@ switch (Get-State $oldCodex) {
   default { $skipped.Add('Codex 技能 formal-delivery（非目錄，保留不動）') }
 }
 
+# 共用技能的舊無前綴副本（Claude 與 Codex 技能目錄）：內容與已知版本完全相同才退場
+if ($legacy.legacySharedSkills) {
+  foreach ($prop in $legacy.legacySharedSkills.PSObject.Properties) {
+    $name = $prop.Name; $hashes = @($prop.Value)
+    foreach ($root in @($ClaudeSkills, $CodexSkillsDir, (Join-Path $CodexHome 'skills'))) {
+      $p = Join-Path $root $name
+      $st = Get-State $p
+      if ($st -eq 'missing') { continue }
+      $items = @(); if ($st -eq 'dir') { $items = @(Get-Tree $p) }
+      $md = Join-Path $p 'SKILL.md'
+      if ($st -eq 'dir' -and $items.Count -eq 1 -and $items[0].Rel -eq 'SKILL.md' -and -not $items[0].IsLink -and ($hashes -contains (Get-NormHash $md))) {
+        $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "舊無前綴技能 $name（$root）" })
+      } else { $skipped.Add("$p（與正式版 custom-$name 內容不同或含其他檔案，保留不動；請自行比對，避免重複觸發）") }
+    }
+  }
+}
+
 # 依相依順序：技能 → Codex 連結 → 核心 → 退場
 $order = @{ skill = 1; retireEntry = 2; link = 3; core = 4; retire = 5 }
 $idx = 0
 $ordered = @($plan | ForEach-Object {
-    $k = $_.Kind; if ($k -eq 'retire' -and $_.Dst -eq $linkPath) { $k = 'retireEntry' }
+    $k = $_.Kind; if ($k -eq 'retire' -and ($linkPaths -contains $_.Dst)) { $k = 'retireEntry' }
     $idx++
     [pscustomobject]@{ O = $order[$k]; I = $idx; Item = $_ } } | Sort-Object O, I | ForEach-Object { $_.Item })
 
@@ -422,7 +444,10 @@ $deployOk = $true
 foreach ($s in $srcSkills) { if (-not (Test-SameTree $s.FullName (Join-Path $ClaudeSkills $s.Name))) { $deployOk = $false; Warn "雜湊不符：$($s.Name)" } }
 if ((Get-ByteHash (Join-Path $ClaudeDir 'CLAUDE.md')) -ne (Get-ByteHash $srcClaudeMd)) { $deployOk = $false; Warn 'CLAUDE.md 雜湊不符' }
 if ((Get-ByteHash (Join-Path $CodexHome 'AGENTS.md')) -ne (Get-ByteHash $srcAgentsMd)) { $deployOk = $false; Warn 'AGENTS.md 雜湊不符' }
-if ((Get-State $linkPath) -ne 'link' -or (Norm (Get-LinkTarget $linkPath)) -ne (Norm $linkTarget)) { $deployOk = $false; Warn 'Codex 連結不符' }
+foreach ($sh in $SharedSkills) {
+  $lp = Join-Path $CodexSkillsDir $sh; $lt = Join-Path $ClaudeSkills $sh
+  if ((Get-State $lp) -ne 'link' -or (Norm (Get-LinkTarget $lp)) -ne (Norm $lt)) { $deployOk = $false; Warn "Codex 連結不符：$sh" }
+}
 if ($deployOk) { Ok '全部檔案與來源雜湊一致，Codex 連結目標正確' }
 
 Say '【二、技能辨識條件（靜態）】'
@@ -440,14 +465,16 @@ foreach ($r in $roots) {
     else { $names[$fm.Name] = $d.Name }
   }
 }
-$viaLink = Join-Path $linkPath 'SKILL.md'
-$fm = $null; if ((Get-State $viaLink) -eq 'file') { $fm = Read-Frontmatter $viaLink }
-if (-not $fm -or $fm.Name -ne $SharedSkill) { $discOk = $false; Warn "經 Codex 連結讀不到正確的 $SharedSkill" }
+foreach ($sh in $SharedSkills) {
+  $viaLink = Join-Path (Join-Path $CodexSkillsDir $sh) 'SKILL.md'
+  $fm = $null; if ((Get-State $viaLink) -eq 'file') { $fm = Read-Frontmatter $viaLink }
+  if (-not $fm -or $fm.Name -ne $sh) { $discOk = $false; Warn "經 Codex 連結讀不到正確的 $sh" }
+}
 if ($discOk) { Ok 'frontmatter 名稱與資料夾一致、無重複名稱，Codex 可經連結讀取共用技能（不代表平台已實際辨識）' }
 
 Say '【三、實際載入（需手動確認）】'
 Say "  1. 重開 Claude Code：/skills 應有 $($srcSkills.Count) 個 custom- 技能、無舊名稱；/memory 應載入 $ClaudeDir\CLAUDE.md"
-Say "  2. 重開 Codex：技能清單應有 $SharedSkill，且無 formal-delivery"
+Say "  2. 重開 Codex：技能清單應有 $($SharedSkills -join '、')，且無 formal-delivery、voice-dubbing 等舊名"
 Say '  3. 典型交付任務中確認技能確實被調用；純問答不應載入正文'
 
 if ($script:BackupDir) {

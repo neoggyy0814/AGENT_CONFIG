@@ -1,5 +1,5 @@
 {
-  "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history of origin/main; regenerate when legacy names are added.",
+  "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history of origin/main; regenerate when legacy names are added. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical.",
   "generatedFrom": "512f929eeaf533f146cbc92c4ef9ea2c957b20d5",
   "legacyClaudeSkills": {
     "alignment-summary": [
@@ -144,6 +144,14 @@
       "f039c49e97bd867c2d33d7aca3fb27cf0f46ebc3b91f880dd78dc529c6078cfc",
       "f21a2ce8192f08d50953555ac5b900f229b326254b2cc5040e6e1ea3c9497f95",
       "fd6b54e56b7b08cc099d7f844dc3f2490a449dcaae21242893790ab865cf679d"
+    ]
+  },
+  "legacySharedSkills": {
+    "voice-dubbing": [
+      "0a128c301d005180bace1df520a0c4ffcccd23493847a36b0215b1fdd800ced2",
+      "2e4a05dd17cd918188f0e12bd87e93bd0d8d7c58668a7d371f7b992c5c97fcec",
+      "44a832faf245ed2c1ad47faf3cc1c267f473f2dffbeba2dbd98fd29b47f2618e",
+      "e487b05d47321baeb4ec8ab86f4bceedab467463b0a038958413eb64aabb6133"
     ]
   }
 }

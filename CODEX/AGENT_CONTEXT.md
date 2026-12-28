@@ -268,3 +268,7 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 
 依使用者裁決，Codex 核心原則 3 與執行規則補第三方 Agent 擴充的用途限定、疑似注入處理及安裝前審閱，與 `CLAUDE.md` 同義；細節及範圍界線見 `Claude/CLAUDE_修改脈絡.md` 4.7。v3.7 版本號不變，修訂者自審。
 
+### 9.7 新增共用技能 `custom-voice-dubbing`（2026-12-28）
+
+依使用者裁決，配音技能以 `custom-voice-dubbing` 收進 `Claude/skills/`，Codex 以目錄連結共用（與 `custom-formal-delivery` 相同方式）；部署腳本 v1.1 改為共用技能清單，並只退場內容完全相同的舊 `voice-dubbing`。Codex 另有第三方 `local-tts-voxcpm2`，兩者並存，觸發重疊時再依使用回報處理。細節見 `Claude/CLAUDE_修改脈絡.md` 4.8。
+
