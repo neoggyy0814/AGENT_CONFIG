@@ -1,6 +1,6 @@
 # 影音工具、技能與素材索引
 
-版本：v2.6｜整理日期：2026-12-30
+版本：v2.7｜整理日期：2026-12-30
 
 性質：跨 Agent 的選材知識，非指令、固定流程或安裝授權。與 [影音製作方法](Media_Production.md) 搭配選讀。以下是依功能與適用條件整理的候選組合，不是跨工具實測排名；設備實證、版本鎖定、權限及私有素材由設備指南與專案紀錄提供。表列技能與工具不限定 Agent；技能放置位置、外部技能寫死模型或外掛時的處理，以及能力確認方式，見[製作方法](Media_Production.md)開頭的跨 Agent 使用原則。
 
@@ -141,7 +141,7 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 | `T-gemini-tts` | [Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation)、[條款](https://ai.google.dev/gemini-api/terms) | 自然語言控制語氣、口音及角色 | 免費層資料使用、年齡及用戶端限制、費率與模型資格須核對；教師製作端與學生直接操作分開評估 | D |
 | `T-azure-speech` | [Azure Speech](https://learn.microsoft.com/azure/ai-services/speech-service/language-support?tabs=tts)、[定價](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/) | 台灣華語標準神經語音、SSML；進階音色候選 | 標準免費額度不必然涵蓋進階音色；區域、音色、計費及發布權利另查，不以 Edge 朗讀替代正式 API 證據 | D |
 | `T-rhubarb` | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | 命令列由 WAV／OGG 產生 2D 口型時間表（基本六口型 A～F，另有 G、H、X），輸出 TSV、XML、JSON，可匯入 Moho、OpenToonz、Spine 等 | 預設辨識器僅英語；中文用 phonetic 模式，精度較低，原速檢查閉唇與停頓。採用前核對授權與 Windows 發行檔 | D |
-| `T-sound-music` | ChatGPT Sound（依當前介面及工具能力） | 原創配樂生成；曾取得生成檔並用於經人工接受的教育解說成片 | 服務、可用性及使用權依實際配置與條款；生成通知不等於取檔成功，須取得可解碼、可試聽的音檔，測試代表混音；不要求安裝或使用特定服務（製作方法 §3.4.5） | A |
+| `T-sound-music` | ChatGPT Sound（依當前介面及工具能力） | 原創配樂生成；曾取得生成檔並用於經人工接受的教育解說成片 | 服務、可用性及使用權依實際配置與條款；生成通知不等於取檔成功，須取得可解碼、可試聽的音檔，測試代表混音；解說影片將採用音樂與混音納入最終試音頁；不要求安裝或使用特定服務（製作方法 §3.4.5） | A |
 | `T-librosa` | [librosa](https://librosa.org/) | 節拍與音訊特徵分析 | 拍點估計須抽聽；不提供音樂授權 | C |
 | `T-funasr` | [FunASR](https://github.com/modelscope/FunASR)（paraformer-zh） | 本機語音辨識；與已核可文案逐段比對、定位近音與可能漏音，支援局部重生成 | 實際工程用於查找旁白異常；結果不證明無漏字、口音或聽感；版本、模型權重、授權與硬體按需核對（製作方法 §3.4.4） | U |
 | `T-whisper` | [faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[WhisperX](https://github.com/m-bain/whisperX) | 語音辨識、字幕與詞級對齊 | 已有逐句 TTS 時碼時通常不必反向辨識以建立字幕，但辨識比對仍可輔助語音品質檢查；語言、模型及硬體另驗 | C |
@@ -179,7 +179,7 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 
 | 代號 | 成果 | 組合（工具／技能／素材） | 關鍵驗證 | 進階或高品質方案 | 證據 | 詳見 |
 |---|---|---|---|---|---|---|
-| `R-slide-explainer` | 類簡報、圖解解說、教材 | 前期 `S-video-scriptwriter`、`S-speak-human-tw`、`S-video-production`；按內容選用 `S-made-to-stick`、`S-data-storytelling`、`S-critical-thinking`；後期可借鑑 `S-video-storytelling`；HTML／SVG＋`T-gsap` 暫停時間軸或等效方案；音訊主時鐘驅動網頁播放；按需 `T-playwright-ffmpeg` 擷取合成；中期旁白 `R-tw-narration` 或 `R-offline-cpu-narration` 及按需合法配樂（如 `T-sound-music`）；元件 `A-shared-library` | 資訊揭露順序、閱讀停留、旁白節奏、字幕與聲音對應、前後尋址及實際播放器；完整有聲網頁仍依目的實機驗收 | 複雜動態排版、字幕、原創素材與音訊精修；`T-remotion-hyperframes` 或 `R-motion-graphics`；必要時 DaVinci Resolve（圖形介面） | A | [解說工作流](Explainer_Video_Workflow.md)、製作方法 §3.1 |
+| `R-slide-explainer` | 類簡報、圖解解說、教材 | 前期 `S-video-scriptwriter`、`S-speak-human-tw`、`S-video-production`；按內容選用 `S-made-to-stick`、`S-data-storytelling`、`S-critical-thinking`；後期可借鑑 `S-video-storytelling`；HTML／SVG＋`T-gsap` 暫停時間軸或等效方案；音訊主時鐘驅動網頁播放；按需 `T-playwright-ffmpeg` 擷取合成；中期旁白 `R-tw-narration` 或 `R-offline-cpu-narration` 及按需合法配樂（如 `T-sound-music`）；元件 `A-shared-library` | 中期兩次試音頁及使用者確認（解說工作流 §3.1）；資訊揭露順序、畫面閱讀停留、語音接續與提問後 1 秒停頓（工作流 §3.2）、字幕與聲音對應、前後尋址及實際播放器；完整有聲網頁仍依目的實機驗收 | 複雜動態排版、字幕、原創素材與音訊精修；`T-remotion-hyperframes` 或 `R-motion-graphics`；必要時 DaVinci Resolve（圖形介面） | A | [解說工作流](Explainer_Video_Workflow.md)、製作方法 §3.1 |
 | `R-motion-graphics` | 多媒材圖文、簡報式動畫、可重用元件 | `T-remotion-hyperframes`（HyperFrames）＋`S-hyperframes`＋`S-gsap-skills`＋`S-frontend-slides`；元件 `A-herk-edit-kit`、`A-hyperframes-registry`、`A-shared-library` | 單一主時間軸、可確定定位每格、元件授權及可編輯性 | — | D（整合未本機驗證） | [元件庫指南](Motion_Graphics_Library.md) §3、§3.1 |
 | `R-mixed-media` | 混合媒體教育影片 | `R-slide-explainer`＋合法照片、實拍或生成圖（`A-openverse`、`A-generated-images`）；可加 2D 導覽員 | 核可素材對應實際畫面、年代與來源標示、權利及虛實區別、語意轉場 | 高品質多軌剪輯、調色及音訊修復依需要選工具；生成式素材若足夠且不需精確可編輯控制，可作選項 | A | 製作方法 §2.1、§3.2 |
 | `R-whiteboard` | 白板手繪動畫 | SVG 路徑描繪＋手部圖層＋`T-gsap`＋旁白 | 筆順、揭露與旁白同步 | 專用白板動畫軟體（圖形介面） | C | 製作方法 §2.1 |
@@ -193,8 +193,8 @@ C++ 專用渲染的技能見 `S-code-to-video-cpp`、`S-cpp-3d-styles`；人物�
 | `R-precise-interaction` | 人物與物件精確互動、局部改位 | `T-filament`＋`T-blender-ik`（以 `T-bpy` 逐格烘焙） | 渲染端讀回矩陣量手物位移，殘差門檻 | — | A | 製作方法 §3.3.3 |
 | `R-blender-3d` | 一般 3D 動作、產品展示、物理鏡頭 | `T-bpy`＋EEVEE，必要時 Cycles；人物 `T-mpfb`＋`T-rigify`；材質 `A-poly-haven`；技能 `S-scenario-blender`、`S-blender-skills` | 低解析先驗鏡頭、重心、接觸、滑步、渲染成本 | Cycles 高取樣；擬真人物或複雜模擬依需求評估專業工具，不預先導入 Houdini 或 Unreal | U | 製作方法 §3.3 |
 | `R-building` | 實景建築外觀、可編輯固定場景 | 多視角照片＋`T-opencv-scipy`＋`T-bpy` 分件建模＋程序材質與 Cycles 烘焙；網頁展示 `T-threejs` | 結構先於外觀、近似鏡位比對、相對尺度標示 | 充分重疊影像時評估 `T-colmap`（未實測） | A | 製作方法 §3.3.4、[Web_Development.md](Web_Development.md) §3 |
-| `R-tw-narration` | 台灣華語旁白 | `T-voxcpm2` 完整本機模型＋文字聲音描述（不以參考音克隆口音）；從正式文案挑短句試音，含少用字、專名、數字；人工聽辨認可後接續生成整篇，再依自然停頓切段 | 生成後 `T-funasr` 等辨識輔助對照文案；有聽辨能力者實際試聽口音、字詞、接縫、語速 | 局部誤讀可試只在送入語音引擎的文字替換同音或替代字，依實際音訊及辨識比對確認（§3.4.4）；無合適硬體時見 `R-offline-cpu-narration` | A | 製作方法 §3.4.3–§3.4.4、[設計模板](Explainer_Video_Templates.md) §3.3 |
-| `R-offline-cpu-narration` | 無獨立顯示卡的離線旁白 | `T-audiocpp` 量化版（VoxCPM2 GGUF）；文字描述加固定 seed，依語意／語氣分段、依資源序列排程 | 逐角色及逐片試聽口音、接縫與異常段；先前短句對照口音不及完整模型，後續分段成片已人工接受；非單次長段驗證 | 改用 `R-tw-narration` | A | 製作方法 §3.4.1 |
+| `R-tw-narration` | 台灣華語旁白 | `T-voxcpm2` 完整本機模型＋文字聲音描述（不以參考音克隆口音）；從正式文案挑短句試音，含少用字、專名、數字；人工聽辨認可後接續生成整篇，再依自然停頓切段 | 生成後 `T-funasr` 等辨識輔助對照文案；有聽辨能力者實際試聽口音、字詞、接縫、語速；解說影片依工作流 §3.1 完成兩次試音頁確認 | 局部誤讀可試只在送入語音引擎的文字替換同音或替代字，依實際音訊及辨識比對確認（§3.4.4）；無合適硬體時見 `R-offline-cpu-narration` | A | 製作方法 §3.4.3–§3.4.4、[設計模板](Explainer_Video_Templates.md) §3.3 |
+| `R-offline-cpu-narration` | 無獨立顯示卡的離線旁白 | `T-audiocpp` 量化版（VoxCPM2 GGUF）；文字描述加固定 seed，依語意／語氣分段、依資源序列排程 | 逐角色及逐片試聽口音、接縫與異常段；解說影片依工作流 §3.1 完成兩次試音頁確認；先前短句對照口音不及完整模型，後續分段成片已人工接受；非單次長段驗證 | 改用 `R-tw-narration` | A | 製作方法 §3.4.1 |
 | `R-music-photo` | 音樂視覺化、照片配樂、回憶影片 | `T-playwright-ffmpeg`（FFmpeg 波形、頻譜、zoompan、xfade）＋`T-librosa` 拍點 | 拍點同步、音量、鏡頭長度、音樂授權 | 特徵驅動 C++ 或 Canvas 動態 | C | 製作方法 §2.1 |
 | `R-screen-tutorial` | 軟體操作教學 | 網頁：`T-playwright-ffmpeg` 自動操作並錄影；桌面：FFmpeg 螢幕擷取＋後製標註 | 操作真實、版本、游標與文字可讀 | 真人示範：`T-obs`（圖形介面） | C | 製作方法 §2.1 |
 | `R-live-edit` | 實拍剪輯、訪談、多機位 | FFmpeg 剪接＋`T-whisper` 字幕＋`T-opentimelineio` 時間軸 | 時碼、連續性、同步；原始素材唯讀 | 精修剪輯與調色交 DaVinci Resolve 等（圖形介面） | C | 製作方法 §2.1 |
