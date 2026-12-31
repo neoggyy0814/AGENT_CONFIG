@@ -10,7 +10,7 @@
 |---|---|
 | [Media_Production.md](Media_Production.md) | **影音入口**：開頭「依需求選讀」表把任務對應到五份影音文件的章節。本文負責依影片類型選路線（§2.1，含配方欄）、按需環境建置（§1.1）、各領域做法（2D、3D、建築重建、語音與配樂品管 §3.4.1–§3.4.5、共同時間軸 §3.1）及品質驗收與跨 Agent 接續（§4） |
 | [Explainer_Video_Workflow.md](Explainer_Video_Workflow.md) | 教育與知識解說的工作流：環境建置（§0）、階段與使用者確認總覽（§1）、前期（§2）、中期試音與後期製作（§3，語音節奏只在 §3.2 定義）、驗收（§4）、實測界線（§5） |
-| [Explainer_Video_Templates.md](Explainer_Video_Templates.md) | 解說策略（§2）、知識底稿與口語腳本（§3）、試音頁欄位（§3.3）、視聽分鏡與證據標示（§4）、理解檢核（§5） |
+| [Explainer_Video_Templates.md](Explainer_Video_Templates.md) | 解說策略（§2）、知識底稿與口語腳本（§3）、第一次試音頁（§3.3）、視聽分鏡與證據標示（§4）、理解檢核（§5） |
 | [Motion_Graphics_Library.md](Motion_Graphics_Library.md) | 動態圖文元件的選用與整合（§3、§3.1），以及共用素材庫的建置、索引、授權與回存（§4–§5） |
 | [Media_Tool_Index.md](Media_Tool_Index.md) | 影音查表中樞：技能（§2，`S-`）、工具（§3，`T-`）、素材與元件來源（§4，`A-`）、搭配配方（§5，`R-`），證據標記 C／D／U／A（§1）；缺少工具或技能時依 §6.1 選擇、安裝及驗證 |
 | [Web_Development.md](Web_Development.md) | 網站、離線教材、互動網頁、Three.js 與 3D 互動（§3）、GLB／材質烘焙與雙版交付（§3.1）、即時操作效能及畫質驗收（§3.2）、瀏覽器驗證 |
