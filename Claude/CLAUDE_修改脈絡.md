@@ -13,11 +13,11 @@
 | `Claude/skills/custom-task-handoff/` | 任務交接紀錄、長期脈絡、產物規劃、核心文件職責（步驟 1 接續、步驟 2） | 同上 |
 | `Claude/skills/custom-verify-acceptance/` | 驗證、診斷、實際交付驗證、驗收標記（步驟 3） | 同上 |
 | `Claude/skills/custom-formal-delivery/` | 交付、版本與回復、紀錄、回報、外部審查（步驟 4）；**Codex 共用正本** | 同上；Codex 以目錄連結共用 |
-| `Claude/skills/custom-retention-cleanup/` | 保留與清理（步驟 5） | 同上 |
+| `Claude/skills/custom-retention-cleanup/` | 保留與清理、結案盤點與釋放容量回報（步驟 5）；**Codex 共用** | 同上 |
 | `Claude/skills/custom-project-starter/` | 專案啟動種子的載入器，只能手動 `/custom-project-starter` | 同上 |
 | `Claude/skills/custom-voice-dubbing/` | 影片或遊戲中文配音（本機 VoxCPM2）；**Codex 共用** | 同上；Codex 以目錄連結共用 |
 | `Claude/skills/custom-alignment-summary/` | 「整理對齊事項」，只能手動 `/custom-alignment-summary` | 同上 |
-| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.2） | 不部署，在目標機執行 |
+| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.3） | 不部署，在目標機執行 |
 
 - **部署**：以部署腳本統一部署兩個 Agent（第四章 4.3），先 `-DryRun` 再正式執行；重開 Claude Code 後以 `/skills`、`/memory` 確認實際載入。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。
 - **驗收**：v1.6 及 2026-12-20 各項修訂為修訂者自審，未經獨立審查；部署腳本於使用者家用電腦 `-DryRun` 通過（`9fd66b4`）。技能自動觸發率、行為遵循未實測。
@@ -159,6 +159,16 @@
 - **發現二：** 執行部署的 Claude 未找到完整本機正本，另下載一份至 `C:\Users\USER\AGENT_CONFIG`。使用者裁決：正本只有 GitHub main，部署一律由固定提交 ZIP 執行；該副本刪除，不建 References 唯讀副本，不修改全域規則。（先前推測為 Codex 為讀 References 而下載，經使用者更正不成立。）
 - **發現三：** 雲端 claude.ai 專案讀不到本機 `CLAUDE.md` 與 custom- 技能。使用者裁決不另存技能到帳號（帳號副本不受部署腳本同步，易新舊不一）；帳號內舊 `voice-dubbing` 已落後 `custom-voice-dubbing`，另行處理。更正：雲端 Claude 專案經授權可直接讀寫使用者電腦上的資料夾，同樣會留下過渡檔，但不受本機 `CLAUDE.md` 與清理技能約束。做法：清理規則寫在各 claude.ai 專案的專案指示中（先前「雲端沒有電腦檔案可清」的說法不正確）。
 - 修訂者自審，v1.2 未實際執行。
+
+### 4.11 `custom-retention-cleanup` 共用化與結案盤點（2027-01-01，版本號不變）
+
+- 使用者裁決依評估修改，並補三點：移到待刪除或收納區不算釋放，回報分列「已釋放」與「待刪除」；未實際刪除者記待辦與位置，下次開工提醒一次；無產物配置的專案把候選項合成一張表一次裁決，決定後記成產物配置；指令範例含容量、雜湊比對重複檔，以及搜尋捷徑、啟動檔、HTML 與程式是否引用該路徑（本次最耗時的是程式依賴原路徑）。
+- 共用：Codex `AGENTS.md`／`AGENTS_CN.md` 步驟 5 移入共用技能 `custom-retention-cleanup`，核心只留載入觸發、辨識失敗時不刪除搬移覆寫、生命週期分類不構成授權；與步驟 4 相同模式。技能改寫為平台中立（宿主的交付、交接、產物規則）。部署腳本 v1.3 將其加入共用清單，`sharedSkillHistory` 補其歷史版本供 `CODEX_HOME\skills` 舊副本判斷。
+- 結案盤點必做：版本驗收或結案時一定盤點並回報，即使未刪除；刪除仍依授權（「必做」指盤點與回報）。有已確認產物配置者引用位置群組並清理已授權位置；無配置者一張表（項目、實測大小、刪除影響、建議）一次裁決，裁決即視為授權補建產物配置。
+- 移除前：搜尋候選路徑在程式、腳本、設定、HTML/CSS、套件與建置檔、捷徑、啟動與排程工作中的引用（正反斜線、相對與絕對路徑）；以雜湊確認重複，不以同名同大小判定。
+- 不附盤點程式：各專案配置寫法不一，通用解析易錯，且附帶腳本依 4.7 須先審閱；改為規定以工具量測並附 PowerShell 範例（非 Windows 用 `du`、`sha256sum`、`grep` 對應指令）。
+- 待刪除提醒：記錄在交接紀錄（位置、大小、原因、日期）；提醒動作由 Claude `custom-task-handoff` 進入規則與 Codex 步驟 2 交接紀錄規則執行，技能只定義記錄，避免雙重定義。
+- 修訂者五維自審：刪去原「例行清理補足持續的生命週期管理」一句（其意已由觸發與結案盤點涵蓋）；其餘預設保留、保護範圍、不以名稱等推定、產物配置既有裁決等均保留。未經獨立審查，v1.3 未實際執行。
 
 ## 五、版本歷程
 

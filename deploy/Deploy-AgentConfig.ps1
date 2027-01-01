@@ -42,8 +42,8 @@ $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 的 param 預設值取不到腳本路徑，改在本體計算
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Source) { $Source = Split-Path -Parent $ScriptDir }
-$ScriptVersion = 'v1.2'
-$SharedSkills = @('custom-formal-delivery', 'custom-voice-dubbing')   # Claude 與 Codex 共用、由 Codex 目錄連結指向 Claude 正本
+$ScriptVersion = 'v1.3'
+$SharedSkills = @('custom-formal-delivery', 'custom-voice-dubbing', 'custom-retention-cleanup')   # Claude 與 Codex 共用、由 Codex 目錄連結指向 Claude 正本
 
 # ---------- 共用函式 ----------
 function Say([string]$m)  { Write-Host $m }

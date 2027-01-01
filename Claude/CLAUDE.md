@@ -35,7 +35,7 @@ Load the skill whenever its trigger applies, even mid-task; it is the single def
 | `custom-task-handoff` | Starting, updating or resuming an engineering cycle in a confirmed project; first entry to a project in a new session; after interruption, restart or compaction; creating or updating README / AGENTS / ENVIRONMENT / PROJECT_CONTEXT; planning substantial artifacts |
 | `custom-verify-acceptance` | Before claiming any requirement is met; testing, debugging, verifying a deliverable, marking acceptance; before costly work that depends on unconfirmed quality |
 | `custom-formal-delivery` (shared with Codex) | Before starting a new work in a multi-work project, planning or changing delivery placement, version/recovery, substantive reports or extra documentary copies, packaging, formal delivery, pause/handoff, completion notices, user-facing artifact delivery or independent review; ordinary Q&A and routine progress do not trigger it |
-| `custom-retention-cleanup` | Any deletion, consolidation, move or retirement of files, environments or caches; a stable or accepted version with intermediates left; user asks to clean up |
+| `custom-retention-cleanup` (shared with Codex) | Any deletion, consolidation, move or retirement of files, environments or caches; version acceptance or project closure (closure inventory and freed-space report required); a stable version with intermediates left; user asks to clean up |
 | `/custom-project-starter` (manual) | User explicitly asks to initialize, take over, extend or diagnose a project setup with the seed |
 | `/custom-alignment-summary` (manual) | User asks 「整理對齊事項」 |
 
