@@ -275,5 +275,5 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 
 ### 9.8 家用電腦部署回報（2027-01-01）
 
-使用者於家用電腦以部署腳本 v1.1 部署 `780a6b1` 成功。發現 `CODEX_HOME\skills\custom-formal-delivery` 仍有 12-20 舊版，Codex 可能同時讀取；部署腳本 v1.2 改為一併處理該位置並合併檢查 Codex 兩個技能目錄的同名技能。正本只有 GitHub main，本機 `C:\Users\USER\AGENT_CONFIG` 不作為部署依據，去留待裁決。細節見 `Claude/CLAUDE_修改脈絡.md` 4.10。
+使用者於家用電腦以部署腳本 v1.1 部署 `780a6b1` 成功。發現 `CODEX_HOME\skills\custom-formal-delivery` 仍有 12-20 舊版，Codex 可能同時讀取；部署腳本 v1.2 改為一併處理該位置並合併檢查 Codex 兩個技能目錄的同名技能。正本只有 GitHub main；執行部署的 Claude 另下載的本機 `C:\Users\USER\AGENT_CONFIG` 依使用者裁決刪除，不建唯讀副本、不改全域規則。雲端 Claude 專案可經授權讀寫本機資料夾，其清理規則寫在各專案指示。細節見 `Claude/CLAUDE_修改脈絡.md` 4.10。
 

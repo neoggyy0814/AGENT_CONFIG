@@ -156,8 +156,8 @@
 
 - **使用回報（驗收證據）：** 2027-01-01 23:10 於家用電腦（NEWHWA-PC）以 `Deploy-AgentConfig.ps1` v1.1 部署 main（`780a6b1`）成功，內容未修改；Claude 技能 8 個，Codex 共用 `custom-formal-delivery`、`custom-voice-dubbing`；舊版備份 `C:\Users\USER\agent_config_backups\20270101-231024`。此為部署腳本首次在 Windows 正式執行（4.3、4.8 的「未實際執行」自此解除）。
 - **發現一：** `C:\Users\USER\.codex\skills\custom-formal-delivery` 存有 12-20 舊版實體副本，腳本不處理該位置，Codex 可能讀到舊規則。腳本升 v1.2：`CODEX_HOME\skills` 中與共用技能同名的實體副本，若 `SKILL.md`（及 `references\*.md`）皆為本儲存庫歷史版本則退場入備份，否則保留並提示；指向 Claude 正本的重複連結一併退場；驗證時合併檢查 Codex 兩個技能目錄的同名技能。`legacy-hashes.json` 新增 `sharedSkillHistory`（各共用技能及前身的全部提交版本）。
-- **發現二：** Codex 找不到完整本機正本，另下載一份至 `C:\Users\USER\AGENT_CONFIG`。裁決依據：正本只有 GitHub main；部署一律由固定提交 ZIP 執行，不以本機副本為準。該副本的去留及是否改為 References 唯讀鏡像，待使用者裁決（Codex 沙箱可能無網路，讀不到 GitHub 上的 References）。
-- **發現三：** 雲端 claude.ai 專案讀不到本機 `CLAUDE.md` 與 custom- 技能。評估：流程技能依賴 `CLAUDE.md` 核心與本機專案，雲端無對應情境，不另存；帳號內舊 `voice-dubbing` 已落後 `custom-voice-dubbing`，建議以最新版取代或移除；整理對齊事項已在個人版自訂指令內，不需技能。帳號副本不受部署腳本同步，份數越少越好。
+- **發現二：** 執行部署的 Claude 未找到完整本機正本，另下載一份至 `C:\Users\USER\AGENT_CONFIG`。使用者裁決：正本只有 GitHub main，部署一律由固定提交 ZIP 執行；該副本刪除，不建 References 唯讀副本，不修改全域規則。（先前推測為 Codex 為讀 References 而下載，經使用者更正不成立。）
+- **發現三：** 雲端 claude.ai 專案讀不到本機 `CLAUDE.md` 與 custom- 技能。使用者裁決不另存技能到帳號（帳號副本不受部署腳本同步，易新舊不一）；帳號內舊 `voice-dubbing` 已落後 `custom-voice-dubbing`，另行處理。更正：雲端 Claude 專案經授權可直接讀寫使用者電腦上的資料夾，同樣會留下過渡檔，但不受本機 `CLAUDE.md` 與清理技能約束。做法：清理規則寫在各 claude.ai 專案的專案指示中（先前「雲端沒有電腦檔案可清」的說法不正確）。
 - 修訂者自審，v1.2 未實際執行。
 
 ## 五、版本歷程
