@@ -272,3 +272,8 @@ B-02 屬憲法 v2.1 維度三第七項應檢出的問題，是本輪修訂者遺
 
 依使用者裁決，配音技能以 `custom-voice-dubbing` 收進 `Claude/skills/`，Codex 以目錄連結共用（與 `custom-formal-delivery` 相同方式）；部署腳本 v1.1 改為共用技能清單，並只退場內容完全相同的舊 `voice-dubbing`。Codex 另有第三方 `local-tts-voxcpm2`，兩者並存，觸發重疊時再依使用回報處理。細節見 `Claude/CLAUDE_修改脈絡.md` 4.8。
 - **整併（2026-12-28）：** 依使用者裁決，Codex 自建的 `local-tts-voxcpm2` 併入 `custom-voice-dubbing` 並由其取代；部署腳本只在內容與已知版本相同時將其移入備份。細節見 `Claude/CLAUDE_修改脈絡.md` 4.9。
+
+### 9.8 家用電腦部署回報（2027-01-01）
+
+使用者於家用電腦以部署腳本 v1.1 部署 `780a6b1` 成功。發現 `CODEX_HOME\skills\custom-formal-delivery` 仍有 12-20 舊版，Codex 可能同時讀取；部署腳本 v1.2 改為一併處理該位置並合併檢查 Codex 兩個技能目錄的同名技能。正本只有 GitHub main，本機 `C:\Users\USER\AGENT_CONFIG` 不作為部署依據，去留待裁決。細節見 `Claude/CLAUDE_修改脈絡.md` 4.10。
+

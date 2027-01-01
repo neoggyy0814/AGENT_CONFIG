@@ -1,5 +1,5 @@
 {
-  "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history of origin/main; regenerate when legacy names are added. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical.",
+  "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history of origin/main; regenerate when legacy names are added. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical. sharedSkillHistory: every committed version of each shared skill (and its predecessors), used to retire stale real-directory copies under CODEX_HOME\\skills.",
   "generatedFrom": "512f929eeaf533f146cbc92c4ef9ea2c957b20d5",
   "legacyClaudeSkills": {
     "alignment-summary": [
@@ -156,6 +156,58 @@
     "local-tts-voxcpm2": [
       "6f426be2b3636098d014a310e34304c99c7806dfae486f882e7e0e01c0ec67b0",
       "bcadc1f00a6c8c36ec319a110102fd4496167aec01e74e2f292e61f90d83aa1e"
+    ]
+  },
+  "sharedSkillHistory": {
+    "custom-formal-delivery": [
+      "0140e22ea20d7392fcc96c4bddad137d60c72b63849e489c95815decbe07f25d",
+      "1192de7bacca78670f4699b2b0af06fd5e53f2c8c8572da41e016e1a42e74a39",
+      "1dc43a599c73faa59a26b54520d29923236544733f41aa40c0bfaeec41a8c48d",
+      "222cf75e65c84f1fd9dd41283084739c486f6b2c80b3a307260bf9d06546d884",
+      "23f2d8b519d93b8a4bf1e064a52b9c6ec50467d71b7490f2a65e6451df442941",
+      "258582277a9de8a732503877a8fa41854cbd91200582649db7743d512fe97f0d",
+      "2e541839fa8317a8d155154bf6a8f4ee71e69b27d9b4aa6dbb78b65893135ba0",
+      "2f9355f061e652133b62b8545fac0b15d898e1ce54d281a198f6163cc7717c91",
+      "37964bb942451c18493289c3b358a98468a30199c89bbbbf0fdabb4d641a1481",
+      "4dbae4d9ba498ef81c771b312e71db885dc0e2f473b633f54f68debc7a37ae67",
+      "4e4a88fb0c8243aa069b343100a75870e5b10193426dff1e64a740aaf51386c3",
+      "4f122fe83377d43a27b960b5e88342c4b5b59f3cbc2f0015f52fcc6acc6948e1",
+      "5ebf36469a2842e24202143499fe80da35faf02361f951f94eec0f4b485b38f7",
+      "67327ffca5f6a7feadca94d6c764e41b662177c6f8501eefccab610cc2a207c6",
+      "7b1a6f81ad7ec5317737bd6d66e5fe9474804bf3b98954aa32b8662a7d077475",
+      "84da5816d2f226631463b8be844727faa3183f1269e1f1e9bf7b8eb137b38af6",
+      "86bb0956d12f2750bcbff8213c465855fc48bafce197b6f661005199cfaa2d8a",
+      "8baa640413e4ab9d6a79be520453ba0974ffb677dfc6ffa49521b45ce2bac66a",
+      "8cd1c3fa01ea6490472df7ce826c3416ca6c1a8f21ad0632f49122c5d694fd00",
+      "9339934f0fb8b54010d50d0bd90e364f7ca71a37b165738c6969f73c091b700c",
+      "98f7c57ebf10cc932ac949a29586332e7aba25386b4522bdd78b296b7b493f39",
+      "9a7849d176ec68c92cd57db3d50ba53d193a80550cca290ddddf7499ec3bd76e",
+      "a3e1f3740fa333cc51d2602ed08a7e052731db699f681a893be4f70108fbe716",
+      "a493875f3ae1daf664a00212aa23331c5ffdd82db7d4d8f0d8625b4aa4e4c80e",
+      "b08a41059c3f15b65af53034b9241272661c4f568c3e389081a87e5f9b989a01",
+      "c5542b48de6e6f09e2c2d9968b6d65b118e3e8bb951ec5f4b123566428f9270a",
+      "d010efc1592dc2f0b136df2691ba0dce7780a278422ad56dfe0d558492368b65",
+      "dc67b5f5469ee336806272bbd1fadddae6f3f49e27e29c1b97fca206224fe881",
+      "e651bfe4614036b5eb5fcea1d79761bac3542a583807d88249099352de50f08c",
+      "ef177375de487da0440a1aff38bd33dab9098e4d4db7d213f440a4c8ce25b35b",
+      "fa6ee4d2f96d1a680c7f87b63a61f33fa061fa358bbdbe2a35d3f3d476a16e97",
+      "ff269893e2f236ff8153aaa93cb14a97269dca697b842b73d18e5c45ed5b90a0"
+    ],
+    "custom-voice-dubbing": [
+      "0dd68c77b567e6a4f5b779e92cf3c686b9acbeca574d93c5aa413de7065a8e5d",
+      "14f78ebf4f25f0484cd71aa2209df719b2a184b56ac8798381d121f93a8c3ca1",
+      "205fe50be0eb6a9125633096b04bad29d383bb555ff375ad2a6a37af410ab45c",
+      "3feff0452534ccd97945608d3b9cc79ce65243ec2e926c291be29877959fd483",
+      "5c5fee830c09954d59b08eaf057d74a23153f3940200c55e0de6c57a05e3e8ee",
+      "5f8d81af6c55696d0055e2a1b0d6fda8a8940cd0d07d77234eabae63f07e1ef6",
+      "90cbfb39fb3cdbf751159791d812e0df7bf67e4a7a7c398ae35f575654e16250",
+      "96def63d86c9b217cb0c8fb98a9c5c0b26a76823a7ca9f65d8cdd8dd6addf6aa",
+      "a647447f3fd543b32217f3e083f04cdf80472f30debe6879f6d678d434632a38",
+      "c0fb87ae392852c9550d5bd6f94f09fc464054f5fefa87cc292142f902b4d58c",
+      "cd49c6f26db2d3b0c22c232c843b56130bf3f6cb38c3c43ec6517b31bd3ae583",
+      "cd6e80a8a720894f806f507a094341aa552efe0fbc4ba7448585b0ae91ac6b18",
+      "d7f0d903f21279fed52311338a5d7bf8dc342dcd98c95b00f76d43bc68156c13",
+      "f2adea46f3a568815889ffa26a4d0216f74832dcbccb453dba841f0a7c9ad7b2"
     ]
   }
 }

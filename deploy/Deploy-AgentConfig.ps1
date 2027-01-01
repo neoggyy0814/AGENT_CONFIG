@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 的 param 預設值取不到腳本路徑，改在本體計算
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Source) { $Source = Split-Path -Parent $ScriptDir }
-$ScriptVersion = 'v1.1'
+$ScriptVersion = 'v1.2'
 $SharedSkills = @('custom-formal-delivery', 'custom-voice-dubbing')   # Claude 與 Codex 共用、由 Codex 目錄連結指向 Claude 正本
 
 # ---------- 共用函式 ----------
@@ -360,6 +360,35 @@ if ($legacy.legacySharedSkills) {
   }
 }
 
+# CODEX_HOME\skills 中與共用技能同名的舊副本（Codex 可能同時讀取此位置而載入舊規則）
+$codexOld = Join-Path $CodexHome 'skills'
+if ($legacy.sharedSkillHistory -and (Get-State $codexOld) -eq 'dir') {
+  foreach ($sh in $SharedSkills) {
+    $p = Join-Path $codexOld $sh
+    $st = Get-State $p
+    if ($st -eq 'missing') { continue }
+    if ($st -eq 'link') {
+      $t = Get-LinkTarget $p
+      if ((Norm $t) -eq (Norm (Join-Path $ClaudeSkills $sh))) { $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "Codex 舊位置的重複連結 $sh" }) }
+      else { $skipped.Add("$p（與共用技能同名的連結，指向 $t；Codex 可能讀到舊規則，請自行確認後移除）") }
+      continue
+    }
+    $hashes = @($legacy.sharedSkillHistory.$sh)
+    $ok = ($st -eq 'dir') -and ((Get-State (Join-Path $p 'SKILL.md')) -eq 'file')
+    if ($ok) {
+      foreach ($i in @(Get-Tree $p)) {
+        if ($i.Rel -eq 'references' -and $i.IsDir -and -not $i.IsLink) { continue }
+        if ($i.IsDir) { $ok = $false; break }
+        if ($i.Rel -eq 'SKILL.md') { if ($i.IsLink -or ($hashes -notcontains (Get-NormHash $i.Full))) { $ok = $false; break }; continue }
+        if ($i.Rel -like 'references\*.md') { if ($i.IsLink -or ($hashes -contains (Get-NormHash $i.Full))) { continue } }
+        $ok = $false; break
+      }
+    }
+    if ($ok) { $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "Codex 舊位置的共用技能副本 $sh" }) }
+    else { $skipped.Add("$p（與共用技能同名，Codex 可能讀到舊規則；內容無法確認為本儲存庫版本，保留不動，請自行比對後移除）") }
+  }
+}
+
 # 依相依順序：技能 → Codex 連結 → 核心 → 退場
 $order = @{ skill = 1; retireEntry = 2; link = 3; core = 4; retire = 5 }
 $idx = 0
@@ -463,6 +492,19 @@ foreach ($r in $roots) {
     if (-not $fm) { continue }
     if ($names.ContainsKey($fm.Name)) { $discOk = $false; Warn "$r 內技能名稱重複：$($fm.Name)（$($names[$fm.Name]) 與 $($d.Name)）" }
     else { $names[$fm.Name] = $d.Name }
+  }
+}
+# Codex 兩個技能目錄合併檢查同名技能
+$codexNames = @{}
+foreach ($r in @($CodexSkillsDir, (Join-Path $CodexHome 'skills'))) {
+  if ((Get-State $r) -ne 'dir') { continue }
+  foreach ($d in @(Get-ChildItem -LiteralPath $r -Directory -Force)) {
+    $md = Join-Path $d.FullName 'SKILL.md'
+    if ((Get-State $md) -ne 'file') { continue }
+    $fm = Read-Frontmatter $md
+    if (-not $fm -or -not $fm.Name) { continue }
+    if ($codexNames.ContainsKey($fm.Name) -and $codexNames[$fm.Name] -ne $r) { $discOk = $false; Warn "Codex 兩個技能目錄都有 $($fm.Name)（$($codexNames[$fm.Name]) 與 $r），可能讀到舊規則" }
+    else { $codexNames[$fm.Name] = $r }
   }
 }
 foreach ($sh in $SharedSkills) {

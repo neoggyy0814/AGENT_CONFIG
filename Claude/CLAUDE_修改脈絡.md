@@ -17,7 +17,7 @@
 | `Claude/skills/custom-project-starter/` | 專案啟動種子的載入器，只能手動 `/custom-project-starter` | 同上 |
 | `Claude/skills/custom-voice-dubbing/` | 影片或遊戲中文配音（本機 VoxCPM2）；**Codex 共用** | 同上；Codex 以目錄連結共用 |
 | `Claude/skills/custom-alignment-summary/` | 「整理對齊事項」，只能手動 `/custom-alignment-summary` | 同上 |
-| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.1） | 不部署，在目標機執行 |
+| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.2） | 不部署，在目標機執行 |
 
 - **部署**：以部署腳本統一部署兩個 Agent（第四章 4.3），先 `-DryRun` 再正式執行；重開 Claude Code 後以 `/skills`、`/memory` 確認實際載入。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。
 - **驗收**：v1.6 及 2026-12-20 各項修訂為修訂者自審，未經獨立審查；部署腳本於使用者家用電腦 `-DryRun` 通過（`9fd66b4`）。技能自動觸發率、行為遵循未實測。
@@ -151,6 +151,14 @@
 - 處理：技能原寫「你通常聽不到聲音」，改為先確認能否實際聽音再分工；門檻寫在 §4「檢查」，選角與交付前驗收都引用。以能力撰寫，不指定模型。技能單獨部署，故與製作方法 §3.4.4 各保留一份。
 - 驗收改為整批錄完再聽、集中重錄：使用者觀察到錄一句聽一句的額度消耗較大。門檻不變，實際節省幅度未量測。
 - 需重新部署技能才會生效。
+
+### 4.10 家用電腦首次以 v1.1 部署及後續（2027-01-01）
+
+- **使用回報（驗收證據）：** 2027-01-01 23:10 於家用電腦（NEWHWA-PC）以 `Deploy-AgentConfig.ps1` v1.1 部署 main（`780a6b1`）成功，內容未修改；Claude 技能 8 個，Codex 共用 `custom-formal-delivery`、`custom-voice-dubbing`；舊版備份 `C:\Users\USER\agent_config_backups\20270101-231024`。此為部署腳本首次在 Windows 正式執行（4.3、4.8 的「未實際執行」自此解除）。
+- **發現一：** `C:\Users\USER\.codex\skills\custom-formal-delivery` 存有 12-20 舊版實體副本，腳本不處理該位置，Codex 可能讀到舊規則。腳本升 v1.2：`CODEX_HOME\skills` 中與共用技能同名的實體副本，若 `SKILL.md`（及 `references\*.md`）皆為本儲存庫歷史版本則退場入備份，否則保留並提示；指向 Claude 正本的重複連結一併退場；驗證時合併檢查 Codex 兩個技能目錄的同名技能。`legacy-hashes.json` 新增 `sharedSkillHistory`（各共用技能及前身的全部提交版本）。
+- **發現二：** Codex 找不到完整本機正本，另下載一份至 `C:\Users\USER\AGENT_CONFIG`。裁決依據：正本只有 GitHub main；部署一律由固定提交 ZIP 執行，不以本機副本為準。該副本的去留及是否改為 References 唯讀鏡像，待使用者裁決（Codex 沙箱可能無網路，讀不到 GitHub 上的 References）。
+- **發現三：** 雲端 claude.ai 專案讀不到本機 `CLAUDE.md` 與 custom- 技能。評估：流程技能依賴 `CLAUDE.md` 核心與本機專案，雲端無對應情境，不另存；帳號內舊 `voice-dubbing` 已落後 `custom-voice-dubbing`，建議以最新版取代或移除；整理對齊事項已在個人版自訂指令內，不需技能。帳號副本不受部署腳本同步，份數越少越好。
+- 修訂者自審，v1.2 未實際執行。
 
 ## 五、版本歷程
 
