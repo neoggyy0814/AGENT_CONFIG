@@ -1,6 +1,6 @@
 {
   "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history up to generatedFrom plus the files in the commit that updates this list; regenerate in the same commit whenever core files, shared skills or legacy names change. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical. sharedSkillHistory: every committed version of each shared skill (and its predecessors), used to retire stale real-directory copies under CODEX_HOME\\skills.",
-  "generatedFrom": "3a8be949cef9ae18fa561cbc95d004a9f15f4d6f",
+  "generatedFrom": "08bd3ca47a8dbb4949a9cd9795c3fd26940664b1",
   "legacyClaudeSkills": {
     "alignment-summary": [
       "b915b9bc6d03e952e382dc94ce97b986667f16c8ee05340fbf43cd9e1d919c21"
@@ -74,6 +74,7 @@
       "74a9169c7b8d1a04255a48f0c575e97e76f475a87b11b5970e0d907f850a2d8c",
       "80f6ab105234febfb974641a11ac8b205b094a60991adc410174226f678b58fd",
       "8b2cc9b84aac34470550d517ede0a13f59081d9b7d4e0b0760edc893fb87ad07",
+      "8f5a57e7039dc4c02dc3cafec99e04b1dccfb31647f9d49d82588f84117f6e02",
       "9edffdfac2f34a17e1f6233a560752576f13c29b89ed806b81b202091753ae99",
       "a82c74ec097e9c64b29a8f59f89d7fe454ed07f1d6f04a548720901095cb9844",
       "b2b63c07357381c5d381fd55dfffc87aa12255cb1b29ce66bcd63d8f5f1ffab7",
@@ -85,6 +86,7 @@
     ],
     "AGENTS.md": [
       "00c8baef274f0041b0aec214d7e6e4b0ce0bf269b41bd6eff687361ab4879c8e",
+      "045e067f9b42f59f9d733a1c7ce1a33167f3d1c1dfd44d6f00f5c7391d121b9f",
       "06039807a4256081c29c983e16092f679771e74c3ca95969a3756c4257c5595c",
       "06d312c49b48f42c6a7dcf6a9c23743716426d3f8b2d2dcf23759b2dc7c4e0e3",
       "079b774c688a1554fff8997b5fa06ac69c2aa52b8f3e6aed7857f87e1c03c43c",
@@ -222,6 +224,7 @@
     ],
     "custom-retention-cleanup": [
       "02c65e7ae30894f6868bfe8610b529dfd1905c7d133c5a6bd57b889b56677532",
+      "04a45cbc103207dd825eb2ee7268571c4a2fb4c3f883e3877eaf0ebabcbb6ebf",
       "058395a789b519a3db38780635cb5dfb6b6bd4a8815d5dfc980aa2e3c7b639c3",
       "130f637cc0ca968ede3649280821c5485a6f453ef7514488169e27e575c3f075",
       "1a96fb446c61149e560595cf98eb7fdd8598751cc421c802fe63a37d93027ba7",

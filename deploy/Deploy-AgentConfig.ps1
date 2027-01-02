@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 的 param 預設值取不到腳本路徑，改在本體計算
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Source) { $Source = Split-Path -Parent $ScriptDir }
-$ScriptVersion = 'v1.3'
+$ScriptVersion = 'v1.4'
 $SharedSkills = @('custom-formal-delivery', 'custom-voice-dubbing', 'custom-retention-cleanup')   # Claude 與 Codex 共用、由 Codex 目錄連結指向 Claude 正本
 
 # ---------- 共用函式 ----------
@@ -122,7 +122,7 @@ function Read-Frontmatter([string]$skillMd) {
   $fm = $m.Groups[1].Value
   $n = [regex]::Match($fm, '(?m)^name:\s*(.+?)\s*$')
   $d = [regex]::Match($fm, '(?m)^description:\s*(.+?)\s*$')
-  return [pscustomobject]@{ Name = $(if ($n.Success) { $n.Groups[1].Value } else { '' }); HasDescription = $d.Success }
+  return [pscustomobject]@{ Name = $(if ($n.Success) { $n.Groups[1].Value.Trim([char[]]@(34, 39)) } else { '' }); HasDescription = $d.Success }
 }
 
 # ---------- 備份與 manifest ----------
@@ -186,7 +186,11 @@ if ($Restore) {
   foreach ($e in $entries) {
     if ($e.backup) {
       $b = Join-Path $Restore $e.backup
-      if ((Get-State $b) -eq 'missing') { Fail "備份項目遺失：$b" }
+      if ((Get-State $b) -eq 'missing') {
+        # 先登記後移動：無備份但原位置仍在，表示當時尚未移動
+        if ((Get-State $e.path) -eq 'missing') { Fail "備份項目遺失：$b" }
+        Warn "$($e.path) 沒有備份，當時尚未變更，保留現狀"; continue
+      }
     }
     Remove-PathSafely $e.path
     switch ($e.prior) {
@@ -241,6 +245,7 @@ foreach ($p in @($ClaudeSkills, $CodexSkillsDir)) {
   $st = Get-State $p
   if ($st -ne 'dir' -and $st -ne 'missing') { Fail "$p 不是一般目錄（$st），不處理" }
 }
+if ((Norm $CodexSkillsDir) -eq (Norm (Join-Path $CodexHome 'skills'))) { Fail '-CodexSkillsDir 不可指定為 CODEX_HOME\skills（該位置只供退場舊副本）' }
 $root = [IO.Path]::GetPathRoot((Norm $BackupRoot))
 foreach ($p in @($ClaudeDir, $CodexHome, $CodexSkillsDir)) {
   if ([IO.Path]::GetPathRoot((Norm $p)) -ne $root) { Fail "$p 與備份根目錄不在同一磁碟，請以 -BackupRoot 指定同一磁碟的位置" }
@@ -300,7 +305,7 @@ switch (Get-State $linkPath) {
     foreach ($i in $items) {
       if ($i.Rel -eq 'SKILL.md' -or ($i.Rel -eq 'references' -and $i.IsDir -and -not $i.IsLink)) { continue }
       if ($i.Rel -eq 'references\formal-delivery.md' -and -not $i.IsDir) {
-        if ($i.IsLink -or (@($legacy.legacyClaudeSkills.'formal-delivery') -contains (Get-NormHash $i.Full))) { continue }
+        if (@($legacy.legacyClaudeSkills.'formal-delivery') -contains (Get-NormHash $i.Full)) { continue }
       }
       $okEntry = $false
     }
@@ -380,7 +385,7 @@ if ($legacy.sharedSkillHistory -and (Get-State $codexOld) -eq 'dir') {
         if ($i.Rel -eq 'references' -and $i.IsDir -and -not $i.IsLink) { continue }
         if ($i.IsDir) { $ok = $false; break }
         if ($i.Rel -eq 'SKILL.md') { if ($i.IsLink -or ($hashes -notcontains (Get-NormHash $i.Full))) { $ok = $false; break }; continue }
-        if ($i.Rel -like 'references\*.md') { if ($i.IsLink -or ($hashes -contains (Get-NormHash $i.Full))) { continue } }
+        if ($i.Rel -like 'references\*.md') { if ($hashes -contains (Get-NormHash $i.Full)) { continue } }
         $ok = $false; break
       }
     }
@@ -512,7 +517,7 @@ foreach ($sh in $SharedSkills) {
   $fm = $null; if ((Get-State $viaLink) -eq 'file') { $fm = Read-Frontmatter $viaLink }
   if (-not $fm -or $fm.Name -ne $sh) { $discOk = $false; Warn "經 Codex 連結讀不到正確的 $sh" }
 }
-if ($discOk) { Ok 'frontmatter 名稱與資料夾一致、無重複名稱，Codex 可經連結讀取共用技能（不代表平台已實際辨識）' }
+if ($discOk) { Ok '技能名稱無重複，Codex 可經連結讀取共用技能（不代表平台已實際辨識）' }
 
 Say '【三、實際載入（需手動確認）】'
 Say "  1. 重開 Claude Code：/skills 應有 $($srcSkills.Count) 個 custom- 技能、無舊名稱；/memory 應載入 $ClaudeDir\CLAUDE.md"
