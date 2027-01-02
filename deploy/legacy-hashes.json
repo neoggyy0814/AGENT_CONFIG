@@ -1,6 +1,6 @@
 {
-  "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history of origin/main; regenerate when legacy names are added. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical. sharedSkillHistory: every committed version of each shared skill (and its predecessors), used to retire stale real-directory copies under CODEX_HOME\\skills.",
-  "generatedFrom": "512f929eeaf533f146cbc92c4ef9ea2c957b20d5",
+  "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history up to generatedFrom plus the files in the commit that updates this list; regenerate in the same commit whenever core files, shared skills or legacy names change. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical. sharedSkillHistory: every committed version of each shared skill (and its predecessors), used to retire stale real-directory copies under CODEX_HOME\\skills.",
+  "generatedFrom": "3a8be949cef9ae18fa561cbc95d004a9f15f4d6f",
   "legacyClaudeSkills": {
     "alignment-summary": [
       "b915b9bc6d03e952e382dc94ce97b986667f16c8ee05340fbf43cd9e1d919c21"
@@ -66,9 +66,11 @@
     "CLAUDE.md": [
       "030b4c131e10bf543fc9761328dc1437cc98d6120d8941d3e9f49940912227cf",
       "12c419ec503a3ec7f4895914c891aa96ea246b7dfcb0fd66716246216bc47380",
+      "282da66e1e214e84614cab04061d2bb5982f2b2024939b32d31b520992079dba",
       "2c11fc4ba75886292fbd2d074e4d4274a347e97c00489651914effe235093416",
       "3a8e27edcc06cc1ac51a64b52472ca2486f9c6382d0a3c09bc20011da26af90e",
       "42a470079e1f60c49290221039e7fe109c700122ade97eb4254bbcbabed72d8d",
+      "450b0ad9a1d456fc376c74375faad81d72fa63fe32f91f8403668ab75bdfd16e",
       "74a9169c7b8d1a04255a48f0c575e97e76f475a87b11b5970e0d907f850a2d8c",
       "80f6ab105234febfb974641a11ac8b205b094a60991adc410174226f678b58fd",
       "8b2cc9b84aac34470550d517ede0a13f59081d9b7d4e0b0760edc893fb87ad07",
@@ -78,18 +80,22 @@
       "b2ef188d3cd31e1d4ede45d27087948b3fc2b8ec92bb8f746925922a2dddf02e",
       "e44566bf012bf4af99c9d60dc2d615e1b312bfa92c974d3c98d7f64ec444b2c4",
       "ec312450b19deca1e4f1629c90ca2835677acb94732d76e9e6df2019728b40a0",
+      "ecfd051488799316ba59913528452575b555b08c7dcb532178f30c8a55935921",
       "fa881d1929936f6fa878cd2bd32d36f90f213a644bcfe6682779c74d0aa1b863"
     ],
     "AGENTS.md": [
       "00c8baef274f0041b0aec214d7e6e4b0ce0bf269b41bd6eff687361ab4879c8e",
       "06039807a4256081c29c983e16092f679771e74c3ca95969a3756c4257c5595c",
+      "06d312c49b48f42c6a7dcf6a9c23743716426d3f8b2d2dcf23759b2dc7c4e0e3",
       "079b774c688a1554fff8997b5fa06ac69c2aa52b8f3e6aed7857f87e1c03c43c",
+      "08045e8a61ebd25b3924eac91b3b57fb873b1dec7f46bac439dfc55a4a67039b",
       "0b28a3e8f61a59e9c7a01d06a4d7ce6e05a23848286e344f4b090e7428c14c3a",
       "0b6e1d55ce4f46691a3e9714e975c19e853139dfaa25abf209d8e8a59a34148b",
       "116aba450861445713352e5269b97cf897ed389cb2faa6719dc114f576a6b0b1",
       "184a518157e0d9753b06c7d8d24a956de3bad30f0ec189f5630022ed89d06af8",
       "19273a00fd045cf36857accdef922adf78860b0cd5a814572f6bbf6b49cd22fb",
       "192a9afd3005822908e3330a9e2c22412e30ea73faca2dd1ce038d8a6651c9de",
+      "1a47746fb746d347e11633bd6764e5a7d242cd3e720864efa171a3495923059e",
       "1de6b62326befd67cac5d0959251da25bac9e69da351d3319bb0dbec0d2fe693",
       "1e44722ce911914674cc011c0697d7644b9218cf87337b14c67b0b22329999aa",
       "232ba96563ac0e0dde379d5b367256aa0a3796e8dc7b34145c832251ee7f5a52",
@@ -107,10 +113,13 @@
       "5b70b7b9d5aaf10c4e969045e7b44b57ad6e5e97696097ffb25c650c3f097b45",
       "5c66900c8046dbca0d06161bf13605d10b8490d7cc4435aa33b2d7ecc8f00075",
       "5e19f8438ea73abc1157b2bac7842a61594e85ab4758f0a71e9524fdfc8396c6",
+      "5f00d80e8d82a95c70ed25371c221481992f423382df83679b9d84765b0773ae",
       "5fa1f443179c35c50f4d8c4a928e7ca73f5d87a01a9cbcf1d0e41ea45c40a0b8",
+      "6244219f77aa985adfacd4749fca89b492374754cb0f659e0fe28ac8f85f196b",
       "63e56ea77824b3283e8f33c6c64a768239ef7e96088bdb6938b8170c03f8f4d8",
       "653ede6870656cf324ec2e94d0f306124951f75d62da621cc9cf09bc515abbab",
       "75ad00246087c0e9f66d84caf0174735af07ab5a415ef345cae677402d12ea69",
+      "7641ecb1e11ac0e2fc13188d86bb87cfc2a016be7dbdb8284533cf5c09f65fce",
       "7a93570a49078f4f06af4df7bca9503a80e09c0ffff8792f27a10992be86d6a7",
       "7ef2092e883baee10c17b7719a71c125c6b22f7ea1f71df579faf3cc52fa155d",
       "86e69b21158eed39b609fc4b9fbbc2660fa31ba9e0fbbd7bc8287385e5c745ec",
@@ -119,6 +128,7 @@
       "9a49d0327c4c5740f8c5a831dc8322a4a5b3302db02cb81516ff7830de1a9bbb",
       "9a85748dcedc77dfa32b4ef4e3627ffb9c3a0f0c6c23c7bab7b20ed5a639315a",
       "a6c253c7403466e4e46ad21fa4394238ff3cbf3a8ae367e30e42d8d85c005e5e",
+      "a9aba47d8822529c2b334c82b40c861c18192a2c479355687fd7bbf105c8c84c",
       "aac4f6c69f20026f80cb0168d42716c68e1fd35bed11039dc0dc060f26955d3a",
       "ae336072552a7b53e0b35f1d4a9c67f20fd5834c3fe2af18420e9962c3939058",
       "aef566fa40e37bd55711bb1453fc569aaf24531a30c99ca0d8e09264fb285fb1",
@@ -126,6 +136,7 @@
       "b59cd931b774bfb37ec695da078ff0df0617ee6140446ef321c2c66d19cc3f6c",
       "b7dd3c3c07d5ef56bdf8708ae1c12ef215d9104252fd39dcf1066a3c140ccfe4",
       "c26bb4b3b7f78ea529b00c96b1c2a65ab4ac90165cfb38be6fdead9ec73b548e",
+      "c502692a0b05b7e60f322d914d494cf7252bd59100dfbb10477554a70c491b10",
       "c60bede16efd137d36275bbbf8146381b7635fb156b5cd21fd58f21ce325a205",
       "c822622e121a6d3802d1078d0c0ff19a27e78d49d202b1c677a9e5a2d5f4fdb2",
       "c975ea70bf0975ea7ed6811f955b115315debfb6e9cad9a5ab74152352df1188",
@@ -229,6 +240,7 @@
       "c665a0e88b7de34d3da69d3333c402adf6f32d112369c1a90ecf125e3b661e1e",
       "d1b155c895f7a9316000a83d54419a986289a6d02cd33e1f3d3a3e3c70705e1c",
       "d29cc128fc5ddc94c16853f911985e24758ca4ed06a3bf7eebc266a270da8773",
+      "d59f77a47cf1ca7d457ccb901e9dc6dedf23029217cc1ce75ba6cca0db3f32e3",
       "e71db04a98849af3a11e8a26771de19a0dca7094b443624a46fc2b79da1eac9f"
     ]
   }

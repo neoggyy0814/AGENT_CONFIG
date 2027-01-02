@@ -1,6 +1,6 @@
 # Claude Code 指令｜設計與修改脈絡
 
-> 版本：v1.6｜最後更新：2026-12-20（台灣時間）
+> 版本：v1.6｜最後更新：2027-01-02（台灣時間）
 > 性質：設計依據、與 Codex 的對照、部署方式及驗收狀態。**不參與 Agent 執行，不構成第二套規則權威**；以 `Claude/` 內正式指令及使用者最新裁決為準。
 > 整理說明：2026-12-20 依使用者指示重構。v1.1～v1.5 逐章紀錄（歷史決策對照表、Codex v3.5 驗收核對表、v1.5 逐條同步表）改為版本歷程與仍有效的裁決；近期修訂保留完整經過。重構前全文見 [`0e5aa38` 時的本檔](https://github.com/neoggyy0814/AGENT_CONFIG/blob/0e5aa38/Claude/CLAUDE_%E4%BF%AE%E6%94%B9%E8%84%88%E7%B5%A1.md)及 Git 歷史。舊文引用的 `CODEX/AGENT_CONTEXT.md` 5.x 節次指提交 `2affc90` 的版本。
 
@@ -17,10 +17,10 @@
 | `Claude/skills/custom-project-starter/` | 專案啟動種子的載入器，只能手動 `/custom-project-starter` | 同上 |
 | `Claude/skills/custom-voice-dubbing/` | 影片或遊戲中文配音（本機 VoxCPM2）；**Codex 共用** | 同上；Codex 以目錄連結共用 |
 | `Claude/skills/custom-alignment-summary/` | 「整理對齊事項」，只能手動 `/custom-alignment-summary` | 同上 |
-| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（v1.3） | 不部署，在目標機執行 |
+| `deploy/Deploy-AgentConfig.ps1`、`deploy/legacy-hashes.json` | Claude Code 與 Codex 共用部署腳本（版本見腳本 `$ScriptVersion`） | 不部署，在目標機執行 |
 
 - **部署**：以部署腳本統一部署兩個 Agent（第四章 4.3），先 `-DryRun` 再正式執行；重開 Claude Code 後以 `/skills`、`/memory` 確認實際載入。五個流程技能與 `CLAUDE.md` 是同一套全域指令，必須一起部署、一起更新。
-- **驗收**：v1.6 及 2026-12-20 各項修訂為修訂者自審，未經獨立審查；部署腳本於使用者家用電腦 `-DryRun` 通過（`9fd66b4`）。技能自動觸發率、行為遵循未實測。
+- **驗收**：2026-12-20 各項修訂（至 `815b329`）為修訂者自審，未經獨立審查；`815b329` → `0bd86b8` 經 ChatGPT 獨立審查通過（4.6）；其後修訂（4.7 起）僅修訂者自審。部署腳本 v1.1 已於使用者家用電腦正式執行（4.12），v1.2、v1.3 未實際執行。技能自動觸發率、行為遵循未實測。
 
 ## 二、底本與平台依據
 
@@ -88,7 +88,7 @@
 | 核心檔保護 | 現有 `CLAUDE.md`／`AGENTS.md` 非儲存庫歷史版本或上次部署內容時停止，`-AllowUnknownCore` 才覆寫（仍備份） |
 | 三層驗證 | 檔案部署（雜湊、連結目標）、技能辨識條件（靜態 frontmatter、名稱不重複，不代表平台已辨識）、實際載入（重開後手動確認）分開回報 |
 
-- `legacy-hashes.json` 由儲存庫歷史產生（去 BOM、CRLF→LF 後 SHA-256）；新增舊名稱退場時須重新產生。腳本為 UTF-8 含 BOM，供 Windows PowerShell 5.1 讀取中文。
+- `legacy-hashes.json` 由儲存庫歷史產生（去 BOM、CRLF→LF 後 SHA-256）；核心檔、共用技能或退場名稱有變更時，於同一提交重新產生（4.14）。腳本為 UTF-8 含 BOM，供 Windows PowerShell 5.1 讀取中文。
 - v1.0.1：使用者首次 `-DryRun` 發現 PowerShell 5.1 在 param 預設值內 `$PSScriptRoot` 為空，參數繫結即失敗（未做任何變更）；改在腳本本體推得路徑。修正後 `-DryRun` 正常。
 - 使用方式：下載指定提交 ZIP、解壓、執行 `deploy\Deploy-AgentConfig.ps1 -DryRun`，確認後去掉 `-DryRun` 再執行；以固定提交確保兩台電腦一致。
 
@@ -101,7 +101,7 @@
 - 依使用者裁決刪除所有技能內的版本號（上層指令、技能自身、種子來源）：不常更動，且易隨上層改版失準。
 - 使用者確認文件依讀者分工：`outputs` 給使用者，根目錄文件給 Agent，`README.md` 兩者兼用；讀者不同即有重疊的必要。共用技能「Minimum sufficient documents」補明此分工：同一事實以 Agent 側為主紀錄，使用者側只依用途改寫必要內容並引用，不複製清單或可變狀態。「交接事項」改為給接手者的說明，任務細節引用交接紀錄。
 - 「目前交付」原同時記於 `README.md`、交付索引及 `PROJECT_CONTEXT.md`；`PROJECT_CONTEXT.md` 改為只記最後驗收版本並引用索引（單一交付則其入口）。Codex `AGENTS.md`／`AGENTS_CN.md` 步驟 2 及種子同步，維持兩平台功能一致。
-- 修訂者五維自審通過，未經獨立審查。
+- 修訂者五維自審通過；已納入 4.6 所列 ChatGPT 獨立審查範圍。
 
 ### 4.6 產物配置：初始化時標記可清理位置（2026-12-21，版本號不變）
 
@@ -109,7 +109,7 @@
 - 修改：已確認專案在交付配置所在紀錄（預設根目錄 `AGENTS.md`）維護產物配置，按位置分「保留／可重建／過渡／共用受保護」並記清理時機（過渡與可重建預設驗收後）；初始化時規劃並與交付配置一併經使用者確認，新類型產物首次出現時建立前增補並回報待確認；過渡產物只放過渡位置。清理技能：經確認的產物配置即為其過渡與可重建位置的清理授權，時機成立直接清理，只核對內容仍符類別；配置中的位置類別是既有裁決，不屬「以位置推定可拋棄」；未記載位置的檔案回報不刪。既有專案不追溯。
 - 精簡要求：使用者提問配置放在每次載入的 `AGENTS.md` 是否恰當。判斷：位置在建檔與交付前就須知道，且 Codex 幾乎每輪交付，宜常駐；成本在篇幅，故補「每個位置一行、只記非預設清理時機，程序與清單放按需文件」。
 - ChatGPT 獨立審查（`815b329` → `0bd86b8`）：五維通過、無必要修正，可試行；採用兩項可選改善：種子「預先分類不構成清理授權」補「未經使用者確認」，清理規則的候選清單註明已確認配置直接引用位置群組、不另建清冊。
-- 範圍：`custom-task-handoff`、`custom-retention-cleanup`、Codex `AGENTS.md`／`AGENTS_CN.md` 步驟 2、5、專案啟動種子（含修正錯指的 3.3 引用）。使用者裁決先試行。修訂者五維自審通過，未經獨立審查。
+- 範圍：`custom-task-handoff`、`custom-retention-cleanup`、Codex `AGENTS.md`／`AGENTS_CN.md` 步驟 2、5、專案啟動種子（含修正錯指的 3.3 引用）。使用者裁決先試行。
 
 ### 4.7 防範技能提示詞注入（2026-12-22，版本號不變）
 
@@ -152,15 +152,15 @@
 - 驗收改為整批錄完再聽、集中重錄：使用者觀察到錄一句聽一句的額度消耗較大。門檻不變，實際節省幅度未量測。
 - 需重新部署技能才會生效。
 
-### 4.10 家用電腦首次以 v1.1 部署及後續（2027-01-01）
+### 4.12 家用電腦首次以 v1.1 部署及後續（2027-01-01）
 
-- **使用回報（驗收證據）：** 2027-01-01 23:10 於家用電腦（NEWHWA-PC）以 `Deploy-AgentConfig.ps1` v1.1 部署 main（`780a6b1`）成功，內容未修改；Claude 技能 8 個，Codex 共用 `custom-formal-delivery`、`custom-voice-dubbing`；舊版備份 `C:\Users\USER\agent_config_backups\20270101-231024`。此為部署腳本首次在 Windows 正式執行（4.3、4.8 的「未實際執行」自此解除）。
-- **發現一：** `C:\Users\USER\.codex\skills\custom-formal-delivery` 存有 12-20 舊版實體副本，腳本不處理該位置，Codex 可能讀到舊規則。腳本升 v1.2：`CODEX_HOME\skills` 中與共用技能同名的實體副本，若 `SKILL.md`（及 `references\*.md`）皆為本儲存庫歷史版本則退場入備份，否則保留並提示；指向 Claude 正本的重複連結一併退場；驗證時合併檢查 Codex 兩個技能目錄的同名技能。`legacy-hashes.json` 新增 `sharedSkillHistory`（各共用技能及前身的全部提交版本）。
-- **發現二：** 執行部署的 Claude 未找到完整本機正本，另下載一份至 `C:\Users\USER\AGENT_CONFIG`。使用者裁決：正本只有 GitHub main，部署一律由固定提交 ZIP 執行；該副本刪除，不建 References 唯讀副本，不修改全域規則。（先前推測為 Codex 為讀 References 而下載，經使用者更正不成立。）
+- **使用回報（驗收證據）：** 2027-01-01 23:10 於家用電腦以 `Deploy-AgentConfig.ps1` v1.1 部署 main（`780a6b1`）成功，內容未修改；Claude 技能 8 個，Codex 共用 `custom-formal-delivery`、`custom-voice-dubbing`；舊版備份 `%USERPROFILE%\agent_config_backups\20270101-231024`。此為部署腳本首次在 Windows 正式執行（4.3、4.8 的「未實際執行」自此解除）。
+- **發現一：** `%USERPROFILE%\.codex\skills\custom-formal-delivery` 存有 12-20 舊版實體副本，腳本不處理該位置，Codex 可能讀到舊規則。腳本升 v1.2：`CODEX_HOME\skills` 中與共用技能同名的實體副本，若 `SKILL.md`（及 `references\*.md`）皆為本儲存庫歷史版本則退場入備份，否則保留並提示；指向 Claude 正本的重複連結一併退場；驗證時合併檢查 Codex 兩個技能目錄的同名技能。`legacy-hashes.json` 新增 `sharedSkillHistory`（各共用技能及前身的全部提交版本）。
+- **發現二：** 執行部署的 Claude 未找到完整本機正本，另下載一份至 `%USERPROFILE%\AGENT_CONFIG`。使用者裁決：正本只有 GitHub main，部署一律由固定提交 ZIP 執行；該副本刪除，不建 References 唯讀副本，不修改全域規則。（先前推測為 Codex 為讀 References 而下載，經使用者更正不成立。）
 - **發現三：** 雲端 claude.ai 專案讀不到本機 `CLAUDE.md` 與 custom- 技能。使用者裁決不另存技能到帳號（帳號副本不受部署腳本同步，易新舊不一）；帳號內舊 `voice-dubbing` 已落後 `custom-voice-dubbing`，另行處理。更正：雲端 Claude 專案經授權可直接讀寫使用者電腦上的資料夾，同樣會留下過渡檔，但不受本機 `CLAUDE.md` 與清理技能約束。做法：清理規則寫在各 claude.ai 專案的專案指示中（先前「雲端沒有電腦檔案可清」的說法不正確）。
 - 修訂者自審，v1.2 未實際執行。
 
-### 4.11 `custom-retention-cleanup` 共用化與結案盤點（2027-01-01，版本號不變）
+### 4.13 `custom-retention-cleanup` 共用化與結案盤點（2027-01-01，版本號不變）
 
 - 使用者裁決依評估修改，並補三點：移到待刪除或收納區不算釋放，回報分列「已釋放」與「待刪除」；未實際刪除者記待辦與位置，下次開工提醒一次；無產物配置的專案把候選項合成一張表一次裁決，決定後記成產物配置；指令範例含容量、雜湊比對重複檔，以及搜尋捷徑、啟動檔、HTML 與程式是否引用該路徑（本次最耗時的是程式依賴原路徑）。
 - 共用：Codex `AGENTS.md`／`AGENTS_CN.md` 步驟 5 移入共用技能 `custom-retention-cleanup`，核心只留載入觸發、辨識失敗時不刪除搬移覆寫、生命週期分類不構成授權；與步驟 4 相同模式。技能改寫為平台中立（宿主的交付、交接、產物規則）。部署腳本 v1.3 將其加入共用清單，`sharedSkillHistory` 補其歷史版本供 `CODEX_HOME\skills` 舊副本判斷。
@@ -169,6 +169,16 @@
 - 不附盤點程式：各專案配置寫法不一，通用解析易錯，且附帶腳本依 4.7 須先審閱；改為規定以工具量測並附 PowerShell 範例（非 Windows 用 `du`、`sha256sum`、`grep` 對應指令）。
 - 待刪除提醒：記錄在交接紀錄（位置、大小、原因、日期）；提醒動作由 Claude `custom-task-handoff` 進入規則與 Codex 步驟 2 交接紀錄規則執行，技能只定義記錄，避免雙重定義。
 - 修訂者五維自審：刪去原「例行清理補足持續的生命週期管理」一句（其意已由觸發與結案盤點涵蓋）；其餘預設保留、保護範圍、不以名稱等推定、產物配置既有裁決等均保留。未經獨立審查，v1.3 未實際執行。
+
+### 4.14 獨立審查前的同版勘誤（2027-01-02，版本號不變）
+
+- 起因：接續工作時核對儲存庫實際狀態，發現下列不一致；使用者指示依憲法原則修正後送 Codex 審查。規則功能及腳本邏輯未變更。
+- **已知版本清單：** `legacy-hashes.json` 的 `knownCore` 漏收 `CLAUDE.md`、`AGENTS.md` 數個已提交版本，未留下部署狀態檔的電腦可能被誤判為本機修改而停止。根因是再生時機只寫「新增舊名稱退場時」。已依 Git 歷史補齊，只增不刪；再生時機改為核心檔、共用技能或退場名稱變更時於同一提交處理，正式定義在 4.3。
+- **單一事實來源：** 腳本說明不再另寫版本號及共用技能名稱，改引用 `$ScriptVersion`、`$SharedSkills`；兩份脈絡的腳本版本改為引用腳本。`CODEX/AGENT_CONTEXT.md` 1.1 刪除大小欄（可由檔案直接取得，每次修訂即過時）及技能版本號（4.5 裁決技能不記版本）。
+- **脈絡：** 重複的 4.10、4.11 後兩節改為 4.12、4.13 並同步引用；更新過時的驗收與待觀察狀態；依公開範圍裁決移除電腦名稱，使用者目錄改為 `%USERPROFILE%`（Git 歷史仍保留舊文字）。
+- **Codex 核心：** 英文版原則 5 的必要全域技能改為複數，與開頭及步驟 4、5 一致；中文版語意原已涵蓋，不需修改。
+- **模擬驗證：** 於 Linux PowerShell 7.4.6 解析腳本無語法錯誤；以暫時目錄模擬「已部署 `780a6b1`、無部署狀態檔、`CODEX_HOME\skills` 留有舊副本」執行 `-DryRun`，補齊前誤停，補齊後正確列出 6 項變更（含舊副本退場），核心檔另有修改時仍停止。未驗證 Windows、PowerShell 5.1、正式執行與 `-Restore`。
+- 修訂者五維自審，待獨立審查。
 
 ## 五、版本歷程
 
@@ -185,6 +195,6 @@
 ## 六、待觀察
 
 - 技能自動載入是否在對應時機發生，特別是交付決策前載入 `custom-formal-delivery`，以及純問答不載入正文。
-- 部署腳本的正式執行、`-Restore` 回復及學校電腦部署結果；Windows Junction 在兩台電腦的辨識與載入。
+- 部署腳本 v1.2 以後版本的執行、`-Restore` 回復及學校電腦部署結果；Windows Junction 在兩台電腦的辨識與載入。
 - 核心規則的行為遵循；與專案 `AGENTS.md` 併用情形。
 - Codex 全域或種子修訂時，核對 3.1 對照與核心改寫文字是否仍一致。

@@ -3,10 +3,10 @@
   部署 AGENT_CONFIG 的 Claude Code 與 Codex 全域指令及自訂技能（可重複執行、可回復）。
 
 .DESCRIPTION
-  版本 v1.0（2026-12-20）。Windows PowerShell 5.1 及 PowerShell 7 皆可執行。
+  版本見 $ScriptVersion。Windows PowerShell 5.1 及 PowerShell 7 皆可執行。
   - 部署：Claude/skills/* → Claude 技能目錄；Claude/CLAUDE.md → Claude 設定目錄；
-    CODEX/AGENTS.md → Codex 設定目錄；Codex 技能目錄的 custom-formal-delivery 以目錄連結（Junction）指向 Claude 端同一正本。
-  - 退場：legacy-hashes.json 列出的舊技能，只在內容雜湊與本儲存庫歷史版本相符時移到備份；其他技能一律不動。
+    CODEX/AGENTS.md → Codex 設定目錄；$SharedSkills 所列共用技能在 Codex 技能目錄以目錄連結（Junction）指向 Claude 端同一正本。
+  - 退場：legacy-hashes.json 列出的舊技能，只在內容雜湊與已知版本相符時移到備份；其他技能一律不動。
   - 每次有變更就建立唯一備份目錄並寫入 manifest.json；以 -Restore 指定該目錄即可回復。
   - 先完成全部檢查才變更；任何複製、雜湊或連結核對失敗即停止後續相依步驟，並提示回復指令。
 
