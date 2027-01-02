@@ -1,6 +1,6 @@
 {
   "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history up to generatedFrom plus the files in the commit that updates this list; regenerate in the same commit whenever core files, shared skills or legacy names change. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical. sharedSkillHistory: every committed version of each shared skill (and its predecessors), used to retire stale real-directory copies under CODEX_HOME\\skills.",
-  "generatedFrom": "08bd3ca47a8dbb4949a9cd9795c3fd26940664b1",
+  "generatedFrom": "dad51cc9a670e2d337a49a8532978ccfd46cbf3a",
   "legacyClaudeSkills": {
     "alignment-summary": [
       "b915b9bc6d03e952e382dc94ce97b986667f16c8ee05340fbf43cd9e1d919c21"
@@ -216,6 +216,7 @@
       "90cbfb39fb3cdbf751159791d812e0df7bf67e4a7a7c398ae35f575654e16250",
       "96def63d86c9b217cb0c8fb98a9c5c0b26a76823a7ca9f65d8cdd8dd6addf6aa",
       "a647447f3fd543b32217f3e083f04cdf80472f30debe6879f6d678d434632a38",
+      "beb26d40bc8ebc5bf184e3130573a528eb2dcf48fc372b52346369e6c30fd7c3",
       "c0fb87ae392852c9550d5bd6f94f09fc464054f5fefa87cc292142f902b4d58c",
       "cd49c6f26db2d3b0c22c232c843b56130bf3f6cb38c3c43ec6517b31bd3ae583",
       "cd6e80a8a720894f806f507a094341aa552efe0fbc4ba7448585b0ae91ac6b18",
@@ -237,6 +238,7 @@
       "77b892ce665981ddbefafe9bf87c38d75889fc395acea82ac0afcbb3b6b5744a",
       "82ffd220dfba76ac5d61b08e27b85941d03ff45bc52be1f07c7173ef2828f7c5",
       "842ab229796c260837a622e6cf7bd28267756ac324c020c5625c696c1341fcf0",
+      "99ad42ff8f0a80c25e2e0c256a41ce5de0064940167097013e0339f57ca21b8e",
       "9f8d1cab67abd74cdd062255db3bf257ce7b0f2f86514d271a97a4305bace920",
       "a27e1eaa97c6296c29421db162e559ae504193326b7dbe2311670a829f8b59c3",
       "c4b30803ae0eecfe1f2bf20c3600582afe0870504e4fa29a68d6a50334084abc",
