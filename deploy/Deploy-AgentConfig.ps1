@@ -6,7 +6,6 @@
   版本見 $ScriptVersion。Windows PowerShell 5.1 及 PowerShell 7 皆可執行。
   - 部署：Claude/skills/* → Claude 技能目錄；Claude/CLAUDE.md → Claude 設定目錄；
     CODEX/AGENTS.md → Codex 設定目錄；$SharedSkills 所列共用技能在 Codex 技能目錄以目錄連結（Junction）指向 Claude 端同一正本。
-  - 退場：legacy-hashes.json 列出的舊技能，只在內容雜湊與已知版本相符時移到備份；其他技能一律不動。
   - 每次有變更就建立唯一備份目錄並寫入 manifest.json；以 -Restore 指定該目錄即可回復。
   - 先完成全部檢查才變更；任何複製、雜湊或連結核對失敗即停止後續相依步驟，並提示回復指令。
 
@@ -42,7 +41,7 @@ $ErrorActionPreference = 'Stop'
 # Windows PowerShell 5.1 的 param 預設值取不到腳本路徑，改在本體計算
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Source) { $Source = Split-Path -Parent $ScriptDir }
-$ScriptVersion = 'v1.4'
+$ScriptVersion = 'v1.5'
 $SharedSkills = @('custom-formal-delivery', 'custom-voice-dubbing', 'custom-retention-cleanup')   # Claude 與 Codex 共用、由 Codex 目錄連結指向 Claude 正本
 
 # ---------- 共用函式 ----------
@@ -243,7 +242,6 @@ foreach ($p in @($ClaudeSkills, $CodexSkillsDir)) {
   $st = Get-State $p
   if ($st -ne 'dir' -and $st -ne 'missing') { Fail "$p 不是一般目錄（$st），不處理" }
 }
-if ((Norm $CodexSkillsDir) -eq (Norm (Join-Path $CodexHome 'skills'))) { Fail '-CodexSkillsDir 不可指定為 CODEX_HOME\skills（該位置只供退場舊副本）' }
 $root = [IO.Path]::GetPathRoot((Norm $BackupRoot))
 foreach ($p in @($ClaudeDir, $CodexHome, $CodexSkillsDir)) {
   if ([IO.Path]::GetPathRoot((Norm $p)) -ne $root) { Fail "$p 與備份根目錄不在同一磁碟，請以 -BackupRoot 指定同一磁碟的位置" }
@@ -282,11 +280,9 @@ foreach ($c in @(@{ Src = $srcClaudeMd; Dst = (Join-Path $ClaudeDir 'CLAUDE.md')
 }
 
 # Codex 共用技能連結
-$linkPaths = @()
 foreach ($SharedSkill in $SharedSkills) {
 $linkPath = Join-Path $CodexSkillsDir $SharedSkill
 $linkTarget = Join-Path $ClaudeSkills $SharedSkill
-$linkPaths += $linkPath
 switch (Get-State $linkPath) {
   'missing' { $plan.Add([pscustomobject]@{ Kind = 'link'; Dst = $linkPath; Src = $linkTarget; Name = $SharedSkill }) }
   'link' {
@@ -294,112 +290,17 @@ switch (Get-State $linkPath) {
     if ((Norm $t) -eq (Norm $linkTarget)) { Ok "Codex 連結目標正確：$t" }
     else { Fail "$linkPath 已是連結但指向 $t，不是預期的 $linkTarget；請自行確認後處理" }
   }
-  'dir' {
-    if ($SharedSkill -ne 'custom-formal-delivery') { Fail "$linkPath 是一般目錄，不是本腳本建立的連結；請自行比對後處理" }
-    # 9.2 的舊 Codex 入口：只有 SKILL.md（已知版本）及 references\formal-delivery.md
-    $items = @(Get-Tree $linkPath)
-    $md = Join-Path $linkPath 'SKILL.md'
-    $okEntry = ((Get-State $md) -eq 'file') -and (@($legacy.legacyCodexEntry) -contains (Get-NormHash $md))
-    foreach ($i in $items) {
-      if ($i.Rel -eq 'SKILL.md' -or ($i.Rel -eq 'references' -and $i.IsDir -and -not $i.IsLink)) { continue }
-      if ($i.Rel -eq 'references\formal-delivery.md' -and -not $i.IsDir) {
-        if (@($legacy.legacyClaudeSkills.'formal-delivery') -contains (Get-NormHash $i.Full)) { continue }
-      }
-      $okEntry = $false
-    }
-    if (-not $okEntry) { Fail "$linkPath 是一般目錄且無法確認為本儲存庫的舊入口，不處理" }
-    $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $linkPath; Name = "Codex 舊入口 $SharedSkill" })
-    $plan.Add([pscustomobject]@{ Kind = 'link'; Dst = $linkPath; Src = $linkTarget; Name = $SharedSkill })
-  }
+  'dir' { Fail "$linkPath 是一般目錄，不是本腳本建立的連結；請自行比對後處理" }
   default { Fail "$linkPath 是檔案，不處理" }
 }
 }
 
-# 舊技能退場（只處理確認屬於本儲存庫者）
-$skipped = New-Object System.Collections.Generic.List[string]
-foreach ($prop in $legacy.legacyClaudeSkills.PSObject.Properties) {
-  $name = $prop.Name; $hashes = @($prop.Value)
-  $p = Join-Path $ClaudeSkills $name
-  $st = Get-State $p
-  if ($st -eq 'missing') { continue }
-  $items = @(); if ($st -eq 'dir') { $items = @(Get-Tree $p) }
-  $md = Join-Path $p 'SKILL.md'
-  if ($st -eq 'dir' -and $items.Count -eq 1 -and $items[0].Rel -eq 'SKILL.md' -and -not $items[0].IsLink -and ($hashes -contains (Get-NormHash $md))) {
-    $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "Claude 舊技能 $name" })
-  } else { $skipped.Add("Claude 技能 $name（內容不是本儲存庫已知版本或含其他檔案，保留不動）") }
-}
-foreach ($oldCodex in @((Join-Path $CodexSkillsDir 'formal-delivery'), (Join-Path (Join-Path $CodexHome 'skills') 'formal-delivery'))) {
-switch (Get-State $oldCodex) {
-  'missing' { }
-  'link' {
-    $t = Get-LinkTarget $oldCodex
-    if ((Norm $t) -eq (Norm (Join-Path $ClaudeSkills 'formal-delivery'))) { $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $oldCodex; Name = 'Codex 舊連結 formal-delivery' }) }
-    else { $skipped.Add("$oldCodex（連結指向 $t，非本儲存庫部署，保留不動）") }
-  }
-  'dir' {
-    $items = @(Get-Tree $oldCodex)
-    $md = Join-Path $oldCodex 'SKILL.md'
-    if ($items.Count -eq 1 -and $items[0].Rel -eq 'SKILL.md' -and -not $items[0].IsLink -and (@($legacy.legacyClaudeSkills.'formal-delivery') -contains (Get-NormHash $md))) {
-      $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $oldCodex; Name = 'Codex 舊技能 formal-delivery' })
-    } else { $skipped.Add("$oldCodex（內容無法確認，保留不動）") }
-  }
-  default { $skipped.Add("$oldCodex（非目錄，保留不動）") }
-}
-}
-
-# 共用技能的舊無前綴副本（Claude 與 Codex 技能目錄）：內容與已知版本完全相同才退場
-if ($legacy.legacySharedSkills) {
-  foreach ($prop in $legacy.legacySharedSkills.PSObject.Properties) {
-    $name = $prop.Name; $hashes = @($prop.Value)
-    foreach ($root in @($ClaudeSkills, $CodexSkillsDir, (Join-Path $CodexHome 'skills'))) {
-      $p = Join-Path $root $name
-      $st = Get-State $p
-      if ($st -eq 'missing') { continue }
-      $items = @(); if ($st -eq 'dir') { $items = @(Get-Tree $p) }
-      $md = Join-Path $p 'SKILL.md'
-      if ($st -eq 'dir' -and $items.Count -eq 1 -and $items[0].Rel -eq 'SKILL.md' -and -not $items[0].IsLink -and ($hashes -contains (Get-NormHash $md))) {
-        $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "已由共用技能取代的 $name（$root）" })
-      } else { $skipped.Add("$p（已由共用技能取代，但內容與已知版本不同或含其他檔案，保留不動；請自行比對，避免重複觸發）") }
-    }
-  }
-}
-
-# CODEX_HOME\skills 中與共用技能同名的舊副本（Codex 可能同時讀取此位置而載入舊規則）
-$codexOld = Join-Path $CodexHome 'skills'
-if ($legacy.sharedSkillHistory -and (Get-State $codexOld) -eq 'dir') {
-  foreach ($sh in $SharedSkills) {
-    $p = Join-Path $codexOld $sh
-    $st = Get-State $p
-    if ($st -eq 'missing') { continue }
-    if ($st -eq 'link') {
-      $t = Get-LinkTarget $p
-      if ((Norm $t) -eq (Norm (Join-Path $ClaudeSkills $sh))) { $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "Codex 舊位置的重複連結 $sh" }) }
-      else { $skipped.Add("$p（與共用技能同名的連結，指向 $t；Codex 可能讀到舊規則，請自行確認後移除）") }
-      continue
-    }
-    $hashes = @($legacy.sharedSkillHistory.$sh)
-    $ok = ($st -eq 'dir') -and ((Get-State (Join-Path $p 'SKILL.md')) -eq 'file')
-    if ($ok) {
-      foreach ($i in @(Get-Tree $p)) {
-        if ($i.Rel -eq 'references' -and $i.IsDir -and -not $i.IsLink) { continue }
-        if ($i.IsDir) { $ok = $false; break }
-        if ($i.Rel -eq 'SKILL.md') { if ($i.IsLink -or ($hashes -notcontains (Get-NormHash $i.Full))) { $ok = $false; break }; continue }
-        if ($i.Rel -like 'references\*.md') { if ($hashes -contains (Get-NormHash $i.Full)) { continue } }
-        $ok = $false; break
-      }
-    }
-    if ($ok) { $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "Codex 舊位置的共用技能副本 $sh" }) }
-    else { $skipped.Add("$p（與共用技能同名，Codex 可能讀到舊規則；內容無法確認為本儲存庫版本，保留不動，請自行比對後移除）") }
-  }
-}
-
-# 依相依順序：技能 → Codex 連結 → 核心 → 退場
-$order = @{ skill = 1; retireEntry = 2; link = 3; core = 4; retire = 5 }
+# 依相依順序：技能 → Codex 連結 → 核心
+$order = @{ skill = 1; link = 2; core = 3 }
 $idx = 0
 $ordered = @($plan | ForEach-Object {
-    $k = $_.Kind; if ($k -eq 'retire' -and ($linkPaths -contains $_.Dst)) { $k = 'retireEntry' }
     $idx++
-    [pscustomobject]@{ O = $order[$k]; I = $idx; Item = $_ } } | Sort-Object O, I | ForEach-Object { $_.Item })
+    [pscustomobject]@{ O = $order[$_.Kind]; I = $idx; Item = $_ } } | Sort-Object O, I | ForEach-Object { $_.Item })
 
 Say ''
 if ($ordered.Count -eq 0) { Say '無須變更。' }
@@ -407,7 +308,6 @@ else {
   Say "將執行 $($ordered.Count) 項變更："
   foreach ($x in $ordered) { Say "  - [$($x.Kind)] $($x.Name) → $($x.Dst)" }
 }
-foreach ($s in $skipped) { Warn "略過：$s" }
 
 # ---------- 第 1–4 階段：變更 ----------
 $changed = $false
@@ -445,11 +345,6 @@ if (-not $DryRun -and $ordered.Count -gt 0) {
           $t = Get-LinkTarget $x.Dst
           if ((Norm $t) -ne (Norm $x.Src)) { Fail "連結建立後目標不符：$t" }
           Ok "已建立 Codex 連結 $($x.Dst) → $t"
-        }
-        'retire' {
-          $bk = Register-Change $x.Dst 'retire'
-          if ($bk) { Move-Item -LiteralPath $x.Dst -Destination $bk } else { Remove-PathSafely $x.Dst }
-          Ok "已退場（保留於備份）：$($x.Name)"
         }
       }
       $changed = $true
@@ -520,7 +415,7 @@ if ($discOk) { Ok '技能名稱無重複，Codex 可經連結讀取共用技能�
 
 Say '【三、實際載入（需手動確認）】'
 Say "  1. 重開 Claude Code：/skills 應有 $($srcSkills.Count) 個 custom- 技能、無舊名稱；/memory 應載入 $ClaudeDir\CLAUDE.md"
-Say "  2. 重開 Codex：技能清單應有 $($SharedSkills -join '、')，且無 formal-delivery、voice-dubbing、local-tts-voxcpm2 等舊名"
+Say "  2. 重開 Codex：技能清單應有 $($SharedSkills -join '、')"
 Say '  3. 典型交付任務中確認技能確實被調用；純問答不應載入正文'
 
 if ($script:BackupDir) {
