@@ -1,6 +1,6 @@
 {
   "_note": "SHA-256 of UTF-8 text with CRLF normalized to LF and BOM removed, for every committed version. Generated from git history up to generatedFrom plus the files in the commit that updates this list; regenerate in the same commit whenever core files, shared skills or legacy names change. legacySharedSkills: earlier unprefixed copies of shared skills, retired from Claude and Codex skill roots only when identical. sharedSkillHistory: every committed version of each shared skill (and its predecessors), used to retire stale real-directory copies under CODEX_HOME\\skills.",
-  "generatedFrom": "dad51cc9a670e2d337a49a8532978ccfd46cbf3a",
+  "generatedFrom": "f3c1b2381714745a3bb82b436e155c04ad603d4b",
   "legacyClaudeSkills": {
     "alignment-summary": [
       "b915b9bc6d03e952e382dc94ce97b986667f16c8ee05340fbf43cd9e1d919c21"
@@ -66,6 +66,7 @@
     "CLAUDE.md": [
       "030b4c131e10bf543fc9761328dc1437cc98d6120d8941d3e9f49940912227cf",
       "12c419ec503a3ec7f4895914c891aa96ea246b7dfcb0fd66716246216bc47380",
+      "272820e1a65118cc417e1525da56c2aafdbbf014957b70eb65957ae6075529d1",
       "282da66e1e214e84614cab04061d2bb5982f2b2024939b32d31b520992079dba",
       "2c11fc4ba75886292fbd2d074e4d4274a347e97c00489651914effe235093416",
       "3a8e27edcc06cc1ac51a64b52472ca2486f9c6382d0a3c09bc20011da26af90e",
@@ -101,6 +102,7 @@
       "1de6b62326befd67cac5d0959251da25bac9e69da351d3319bb0dbec0d2fe693",
       "1e44722ce911914674cc011c0697d7644b9218cf87337b14c67b0b22329999aa",
       "232ba96563ac0e0dde379d5b367256aa0a3796e8dc7b34145c832251ee7f5a52",
+      "23d46321a67414e2dc07b581a89ad813d6cd7074e7595ac1d514d9c57d98e21f",
       "283fc897daa758ac39b37fafaf962d37b5adde2b0199c2ed6028539a05686054",
       "2c4a51b2e1c2001aa8a7c61d5107ae6a0ace6d531ea67775e619d93e5d198a3f",
       "31d2ad70827d41b1c3f4170ba49b2f0b0d542a060858d7a23ca447f600e36bc2",
@@ -220,6 +222,7 @@
       "c0fb87ae392852c9550d5bd6f94f09fc464054f5fefa87cc292142f902b4d58c",
       "cd49c6f26db2d3b0c22c232c843b56130bf3f6cb38c3c43ec6517b31bd3ae583",
       "cd6e80a8a720894f806f507a094341aa552efe0fbc4ba7448585b0ae91ac6b18",
+      "d526209a4eaa6c236c6a9178b706c14061c8beee6493aac09da656f81978eb00",
       "d7f0d903f21279fed52311338a5d7bf8dc342dcd98c95b00f76d43bc68156c13",
       "f2adea46f3a568815889ffa26a4d0216f74832dcbccb453dba841f0a7c9ad7b2"
     ],

@@ -183,14 +183,11 @@ if ($Restore) {
   $entries = @($m.entries)
   [array]::Reverse($entries)
   Say "回復 $Restore（共 $($entries.Count) 項，依相反順序）"
+  $unsure = 0
   foreach ($e in $entries) {
     if ($e.backup) {
       $b = Join-Path $Restore $e.backup
-      if ((Get-State $b) -eq 'missing') {
-        # 先登記後移動：無備份但原位置仍在，表示當時尚未移動
-        if ((Get-State $e.path) -eq 'missing') { Fail "備份項目遺失：$b" }
-        Warn "$($e.path) 沒有備份，當時尚未變更，保留現狀"; continue
-      }
+      if ((Get-State $b) -eq 'missing') { $unsure++; Warn "$($e.path) 沒有備份，無法確認是否已變更，保留現狀"; continue }
     }
     Remove-PathSafely $e.path
     switch ($e.prior) {
@@ -204,6 +201,7 @@ if ($Restore) {
     }
     Ok "$($e.path) → 部署前狀態（$($e.prior)）"
   }
+  if ($unsure) { Warn "回復不完整：$unsure 項沒有備份，請自行確認上列位置。備份目錄保留未刪。"; exit 2 }
   Say "回復完成。備份目錄保留未刪。請重開 Claude Code 與 Codex。"
   return
 }
@@ -330,22 +328,23 @@ foreach ($prop in $legacy.legacyClaudeSkills.PSObject.Properties) {
     $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $p; Name = "Claude 舊技能 $name" })
   } else { $skipped.Add("Claude 技能 $name（內容不是本儲存庫已知版本或含其他檔案，保留不動）") }
 }
-$oldCodex = Join-Path $CodexSkillsDir 'formal-delivery'
+foreach ($oldCodex in @((Join-Path $CodexSkillsDir 'formal-delivery'), (Join-Path (Join-Path $CodexHome 'skills') 'formal-delivery'))) {
 switch (Get-State $oldCodex) {
   'missing' { }
   'link' {
     $t = Get-LinkTarget $oldCodex
     if ((Norm $t) -eq (Norm (Join-Path $ClaudeSkills 'formal-delivery'))) { $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $oldCodex; Name = 'Codex 舊連結 formal-delivery' }) }
-    else { $skipped.Add("Codex 技能 formal-delivery（連結指向 $t，非本儲存庫部署，保留不動）") }
+    else { $skipped.Add("$oldCodex（連結指向 $t，非本儲存庫部署，保留不動）") }
   }
   'dir' {
     $items = @(Get-Tree $oldCodex)
     $md = Join-Path $oldCodex 'SKILL.md'
     if ($items.Count -eq 1 -and $items[0].Rel -eq 'SKILL.md' -and -not $items[0].IsLink -and (@($legacy.legacyClaudeSkills.'formal-delivery') -contains (Get-NormHash $md))) {
       $plan.Add([pscustomobject]@{ Kind = 'retire'; Dst = $oldCodex; Name = 'Codex 舊技能 formal-delivery' })
-    } else { $skipped.Add('Codex 技能 formal-delivery（內容無法確認，保留不動）') }
+    } else { $skipped.Add("$oldCodex（內容無法確認，保留不動）") }
   }
-  default { $skipped.Add('Codex 技能 formal-delivery（非目錄，保留不動）') }
+  default { $skipped.Add("$oldCodex（非目錄，保留不動）") }
+}
 }
 
 # 共用技能的舊無前綴副本（Claude 與 Codex 技能目錄）：內容與已知版本完全相同才退場
